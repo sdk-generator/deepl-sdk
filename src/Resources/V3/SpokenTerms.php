@@ -51,7 +51,7 @@ final class SpokenTerms extends \DeepLSDK\Client
     public function get(): \DeepLSDK\Responses\V3\SpokenTerms\Get
     {
         /** @var \DeepLSDK\Responses\V3\SpokenTerms\Get $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 
@@ -126,10 +126,10 @@ final class SpokenTerms extends \DeepLSDK\Client
      *
      * Create a new Spoken Terms collection with one or more term lists. Each term list contains terms for a single language. The number of collections per account is limited by your plan.
      */
-    public function post(\DeepLSDK\DTOs\Create\SpokenTermsParameters $payload): \DeepLSDK\DTOs\SpokenTerms
+    public function post(\DeepLSDK\DTOs\Create\SpokenTermsParameters $body): \DeepLSDK\DTOs\SpokenTerms
     {
         /** @var \DeepLSDK\DTOs\SpokenTerms $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -182,7 +182,7 @@ final class SpokenTerms extends \DeepLSDK\Client
      */
     public function deleteBySpokenTermsId(string $spoken_terms_id): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_SPOKEN_TERMS_ID), path: ['spoken_terms_id' => $spoken_terms_id]);
+        $this->executeInputs(self::operation(self::DELETE_BY_SPOKEN_TERMS_ID), path: ['spoken_terms_id' => $spoken_terms_id]);
         return;
     }
 
@@ -241,7 +241,7 @@ final class SpokenTerms extends \DeepLSDK\Client
     public function getBySpokenTermsId(string $spoken_terms_id): \DeepLSDK\DTOs\SpokenTerms
     {
         /** @var \DeepLSDK\DTOs\SpokenTerms $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_SPOKEN_TERMS_ID), path: ['spoken_terms_id' => $spoken_terms_id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SPOKEN_TERMS_ID), path: ['spoken_terms_id' => $spoken_terms_id]);
         return $result;
     }
 
@@ -313,10 +313,10 @@ final class SpokenTerms extends \DeepLSDK\Client
      *
      * Update the name of a Spoken Terms collection or merge new entries into an existing term list.
      */
-    public function patchBySpokenTermsId(string $spoken_terms_id, \DeepLSDK\DTOs\PatchSpokenTermsParameters $payload): \DeepLSDK\DTOs\SpokenTerms
+    public function patchBySpokenTermsId(string $spoken_terms_id, \DeepLSDK\DTOs\PatchSpokenTermsParameters $body): \DeepLSDK\DTOs\SpokenTerms
     {
         /** @var \DeepLSDK\DTOs\SpokenTerms $result */
-        $result = $this->executeBody(self::operation(self::PATCH_BY_SPOKEN_TERMS_ID), $payload, path: ['spoken_terms_id' => $spoken_terms_id]);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_SPOKEN_TERMS_ID), path: ['spoken_terms_id' => $spoken_terms_id], body: $body);
         return $result;
     }
 }

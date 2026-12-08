@@ -135,10 +135,10 @@ final class Document extends \DeepLSDK\Client
      * them to poll the document status and download the translated file. Translation is
      * asynchronous: the upload response confirms the request, not a finished translation.
      */
-    public function post(\DeepLSDK\Requests\V2\Document\Post $payload): \DeepLSDK\Responses\V2\Document\Post
+    public function post(\DeepLSDK\DTOs\V2\Document\Post $body): \DeepLSDK\Responses\V2\Document\Post
     {
         /** @var \DeepLSDK\Responses\V2\Document\Post $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -222,10 +222,10 @@ final class Document extends \DeepLSDK\Client
      * status is `done`, then download the result. The response includes an estimated
      * remaining time while the document is still translating.
      */
-    public function postByDocumentId(string $document_id, \DeepLSDK\DTOs\DocumentKey $payload): \DeepLSDK\Responses\V2\Document\ByDocumentId\Post
+    public function postByDocumentId(string $document_id, \DeepLSDK\DTOs\DocumentKey $body): \DeepLSDK\Responses\V2\Document\ByDocumentId\Post
     {
         /** @var \DeepLSDK\Responses\V2\Document\ByDocumentId\Post $result */
-        $result = $this->executeBody(self::operation(self::POST_BY_DOCUMENT_ID), $payload, path: ['document_id' => $document_id]);
+        $result = $this->executeInputs(self::operation(self::POST_BY_DOCUMENT_ID), path: ['document_id' => $document_id], body: $body);
         return $result;
     }
 }

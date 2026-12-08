@@ -82,10 +82,10 @@ final class Languages extends \DeepLSDK\Client
      *
      * @deprecated
      */
-    public function get(?\DeepLSDK\GetParams\V2\Languages $params = null): \DeepLSDK\Collections\V2\Languages\Get\LanguagesCollection
+    public function get(?\DeepLSDK\Params\Query\V2\Languages\Get $query = null): \DeepLSDK\Collections\V2\Languages\Get\LanguagesCollection
     {
         /** @var \DeepLSDK\Collections\V2\Languages\Get\LanguagesCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

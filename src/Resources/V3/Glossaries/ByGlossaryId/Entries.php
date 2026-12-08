@@ -88,10 +88,13 @@ final class Entries extends \DeepLSDK\Client
      *
      * List the entries of a single glossary in tsv format.
      */
-    public function get(string $glossary_id, \DeepLSDK\GetParams\V3\Glossaries\ByGlossaryId\Entries $params): \DeepLSDK\Responses\V3\Glossaries\ByGlossaryId\Entries\Get
+    public function get(string $glossary_id, ?\DeepLSDK\Params\Query\V3\Glossaries\ByGlossaryId\Entries\Get $query = null): \DeepLSDK\Responses\V3\Glossaries\ByGlossaryId\Entries\Get
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \DeepLSDK\Responses\V3\Glossaries\ByGlossaryId\Entries\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['glossary_id' => $glossary_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['glossary_id' => $glossary_id], query: $query);
         return $result;
     }
 }

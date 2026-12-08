@@ -77,7 +77,7 @@ final class Jobs extends \DeepLSDK\Client
     public function getByJobId(string $job_id): \DeepLSDK\DTOs\TranslationMemory\Job
     {
         /** @var \DeepLSDK\DTOs\TranslationMemory\Job $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_JOB_ID), path: ['job_id' => $job_id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_JOB_ID), path: ['job_id' => $job_id]);
         return $result;
     }
 }

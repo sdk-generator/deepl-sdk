@@ -47,7 +47,7 @@ final class Limits extends \DeepLSDK\Client
             ],
         ],
         'requestBody' => [
-            'type' => '\\DeepLSDK\\Requests\\V2\\Admin\\DeveloperKeys\\Limits\\Put',
+            'type' => '\\DeepLSDK\\DTOs\\V2\\Admin\\DeveloperKeys\\Limits\\Put',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -61,10 +61,10 @@ final class Limits extends \DeepLSDK\Client
      * speech-to-speech milliseconds. Requests made with the key fail with HTTP 456
      * once a limit is reached. Requires an Admin API key.
      */
-    public function put(\DeepLSDK\Requests\V2\Admin\DeveloperKeys\Limits\Put $payload): \DeepLSDK\DTOs\ApiKey
+    public function put(\DeepLSDK\DTOs\V2\Admin\DeveloperKeys\Limits\Put $body): \DeepLSDK\DTOs\ApiKey
     {
         /** @var \DeepLSDK\DTOs\ApiKey $result */
-        $result = $this->executeBody(self::operation(self::PUT), $payload);
+        $result = $this->executeInputs(self::operation(self::PUT), body: $body);
         return $result;
     }
 }

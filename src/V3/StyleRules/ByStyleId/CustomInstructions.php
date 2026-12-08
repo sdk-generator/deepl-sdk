@@ -13,9 +13,9 @@ final class CustomInstructions extends \DeepLSDK\DeepLAPIDocumentationSDK
      * Add a custom instruction to a style rule list to express a style preference that the
      * predefined rules do not cover. Instructions apply to text in the given source language.
      */
-    public static function post(string $style_id, \DeepLSDK\Requests\V3\StyleRules\ByStyleId\CustomInstructions\Post $payload): \DeepLSDK\DTOs\CustomInstruction
+    public static function post(string $style_id, \DeepLSDK\DTOs\V3\StyleRules\ByStyleId\CustomInstructions\Post $body): \DeepLSDK\DTOs\CustomInstruction
     {
-        return self::client()->resource(\DeepLSDK\Resources\V3\StyleRules\ByStyleId\CustomInstructions::class)->post($style_id, $payload);
+        return self::client()->resource(\DeepLSDK\Resources\V3\StyleRules\ByStyleId\CustomInstructions::class)->post($style_id, $body);
     }
 
     /** DELETE /v3/style_rules/{style_id}/custom_instructions/{instruction_id} [operationId: deleteCustomInstruction] */
@@ -47,8 +47,8 @@ final class CustomInstructions extends \DeepLSDK\DeepLAPIDocumentationSDK
      * Replace a custom instruction. Send every field you want to keep, because omitted
      * fields are overwritten.
      */
-    public static function putByInstructionId(\DeepLSDK\PathParams\V3\StyleRules\ByStyleId\CustomInstructions\ByInstructionId $identifier, \DeepLSDK\Requests\V3\StyleRules\ByStyleId\CustomInstructions\ByInstructionId\Put $payload): \DeepLSDK\DTOs\CustomInstruction
+    public static function putByInstructionId(\DeepLSDK\PathParams\V3\StyleRules\ByStyleId\CustomInstructions\ByInstructionId $identifier, \DeepLSDK\DTOs\V3\StyleRules\ByStyleId\CustomInstructions\ByInstructionId\Put $body): \DeepLSDK\DTOs\CustomInstruction
     {
-        return self::client()->resource(\DeepLSDK\Resources\V3\StyleRules\ByStyleId\CustomInstructions::class)->putByInstructionId($identifier, $payload);
+        return self::client()->resource(\DeepLSDK\Resources\V3\StyleRules\ByStyleId\CustomInstructions::class)->putByInstructionId($identifier, $body);
     }
 }

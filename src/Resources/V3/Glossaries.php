@@ -91,7 +91,7 @@ final class Glossaries extends \DeepLSDK\Client
     public function get(): \DeepLSDK\Responses\V3\Glossaries\Get
     {
         /** @var \DeepLSDK\Responses\V3\Glossaries\Get $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 
@@ -188,10 +188,10 @@ final class Glossaries extends \DeepLSDK\Client
      * single source and target language pair. Use the returned `glossary_id` with the
      * translation endpoints to apply your own preferred translations.
      */
-    public function post(\DeepLSDK\DTOs\Create\MultilingualGlossaryParameters $payload): \DeepLSDK\DTOs\MultilingualGlossary
+    public function post(\DeepLSDK\DTOs\Create\MultilingualGlossaryParameters $body): \DeepLSDK\DTOs\MultilingualGlossary
     {
         /** @var \DeepLSDK\DTOs\MultilingualGlossary $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -274,7 +274,7 @@ final class Glossaries extends \DeepLSDK\Client
      */
     public function deleteByGlossaryId(string $glossary_id): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_GLOSSARY_ID), path: ['glossary_id' => $glossary_id]);
+        $this->executeInputs(self::operation(self::DELETE_BY_GLOSSARY_ID), path: ['glossary_id' => $glossary_id]);
         return;
     }
 
@@ -363,7 +363,7 @@ final class Glossaries extends \DeepLSDK\Client
     public function getByGlossaryId(string $glossary_id): \DeepLSDK\DTOs\MultilingualGlossary
     {
         /** @var \DeepLSDK\DTOs\MultilingualGlossary $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_GLOSSARY_ID), path: ['glossary_id' => $glossary_id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_GLOSSARY_ID), path: ['glossary_id' => $glossary_id]);
         return $result;
     }
 
@@ -455,10 +455,10 @@ final class Glossaries extends \DeepLSDK\Client
      *
      * Edit glossary details, such as name or a dictionary for a source and target language.
      */
-    public function patchByGlossaryId(string $glossary_id, \DeepLSDK\DTOs\PatchMultilingualGlossaryParameters $payload): \DeepLSDK\DTOs\MultilingualGlossary
+    public function patchByGlossaryId(string $glossary_id, \DeepLSDK\DTOs\PatchMultilingualGlossaryParameters $body): \DeepLSDK\DTOs\MultilingualGlossary
     {
         /** @var \DeepLSDK\DTOs\MultilingualGlossary $result */
-        $result = $this->executeBody(self::operation(self::PATCH_BY_GLOSSARY_ID), $payload, path: ['glossary_id' => $glossary_id]);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_GLOSSARY_ID), path: ['glossary_id' => $glossary_id], body: $body);
         return $result;
     }
 }

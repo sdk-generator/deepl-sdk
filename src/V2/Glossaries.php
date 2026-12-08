@@ -26,9 +26,9 @@ final class Glossaries extends \DeepLSDK\DeepLAPIDocumentationSDK
      *
      * Create a glossary for one source and target language pair and return its `glossary_id`.
      */
-    public static function post(\DeepLSDK\DTOs\Create\GlossaryParameters $payload): \DeepLSDK\DTOs\MonolingualGlossary
+    public static function post(\DeepLSDK\DTOs\Create\GlossaryParameters $body): \DeepLSDK\DTOs\MonolingualGlossary
     {
-        return self::client()->resource(\DeepLSDK\Resources\V2\Glossaries::class)->post($payload);
+        return self::client()->resource(\DeepLSDK\Resources\V2\Glossaries::class)->post($body);
     }
 
     /** DELETE /v2/glossaries/{glossary_id} [operationId: deleteGlossary] */

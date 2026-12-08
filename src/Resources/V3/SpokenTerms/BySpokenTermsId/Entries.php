@@ -58,10 +58,13 @@ final class Entries extends \DeepLSDK\Client
      *
      * Retrieve the actual terms for a specific language from a Spoken Terms collection.
      */
-    public function get(string $spoken_terms_id, \DeepLSDK\GetParams\V3\SpokenTerms\BySpokenTermsId\Entries $params): \DeepLSDK\DTOs\SpokenTerms\Entries
+    public function get(string $spoken_terms_id, ?\DeepLSDK\Params\Query\V3\SpokenTerms\BySpokenTermsId\Entries\Get $query = null): \DeepLSDK\DTOs\SpokenTerms\Entries
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \DeepLSDK\DTOs\SpokenTerms\Entries $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['spoken_terms_id' => $spoken_terms_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['spoken_terms_id' => $spoken_terms_id], query: $query);
         return $result;
     }
 }

@@ -57,7 +57,7 @@ final class DeveloperKeys extends \DeepLSDK\Client
     public function get(): \DeepLSDK\Collections\V2\Admin\DeveloperKeys\Get\AdminDeveloperKeysCollection
     {
         /** @var \DeepLSDK\Collections\V2\Admin\DeveloperKeys\Get\AdminDeveloperKeysCollection $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 
@@ -102,7 +102,7 @@ final class DeveloperKeys extends \DeepLSDK\Client
             ],
         ],
         'requestBody' => [
-            'type' => '\\DeepLSDK\\Requests\\V2\\Admin\\DeveloperKeys\\Post',
+            'type' => '\\DeepLSDK\\DTOs\\V2\\Admin\\DeveloperKeys\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -115,10 +115,10 @@ final class DeveloperKeys extends \DeepLSDK\Client
      * Create a developer key in your organization with the given label and return its
      * metadata, including the `key_id`. Requires an Admin API key.
      */
-    public function post(\DeepLSDK\Requests\V2\Admin\DeveloperKeys\Post $payload): \DeepLSDK\DTOs\ApiKey
+    public function post(\DeepLSDK\DTOs\V2\Admin\DeveloperKeys\Post $body): \DeepLSDK\DTOs\ApiKey
     {
         /** @var \DeepLSDK\DTOs\ApiKey $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

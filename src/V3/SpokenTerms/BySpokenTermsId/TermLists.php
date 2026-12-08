@@ -12,9 +12,9 @@ final class TermLists extends \DeepLSDK\DeepLAPIDocumentationSDK
      *
      * Delete a term list for a specific language from the Spoken Terms collection.
      */
-    public static function delete(string $spoken_terms_id, \DeepLSDK\DeleteParams\V3\SpokenTerms\BySpokenTermsId\TermLists $params): void
+    public static function delete(string $spoken_terms_id, ?\DeepLSDK\Params\Query\V3\SpokenTerms\BySpokenTermsId\TermLists\Delete $query = null): void
     {
-        self::client()->resource(\DeepLSDK\Resources\V3\SpokenTerms\BySpokenTermsId\TermLists::class)->delete($spoken_terms_id, $params);
+        self::client()->resource(\DeepLSDK\Resources\V3\SpokenTerms\BySpokenTermsId\TermLists::class)->delete($spoken_terms_id, $query);
     }
 
     /** PUT /v3/spoken-terms/{spoken_terms_id}/term-lists [operationId: putSpokenTermsList] */
@@ -23,8 +23,8 @@ final class TermLists extends \DeepLSDK\DeepLAPIDocumentationSDK
      *
      * Replace an existing term list for a language, or create a new one if it doesn't exist.
      */
-    public static function put(string $spoken_terms_id, \DeepLSDK\DTOs\PutSpokenTermsListParameters $payload): \DeepLSDK\DTOs\SpokenTermsList
+    public static function put(string $spoken_terms_id, \DeepLSDK\DTOs\PutSpokenTermsListParameters $body): \DeepLSDK\DTOs\SpokenTermsList
     {
-        return self::client()->resource(\DeepLSDK\Resources\V3\SpokenTerms\BySpokenTermsId\TermLists::class)->put($spoken_terms_id, $payload);
+        return self::client()->resource(\DeepLSDK\Resources\V3\SpokenTerms\BySpokenTermsId\TermLists::class)->put($spoken_terms_id, $body);
     }
 }

@@ -12,9 +12,9 @@ final class TranslationMemories extends \DeepLSDK\DeepLAPIDocumentationSDK
      *
      * Retrieve a list of translation memories associated with the authenticated account.
      */
-    public static function get(?\DeepLSDK\GetParams\V3\TranslationMemories $params = null): \DeepLSDK\Responses\V3\TranslationMemories\Get
+    public static function get(?\DeepLSDK\Params\Query\V3\TranslationMemories\Get $query = null): \DeepLSDK\Responses\V3\TranslationMemories\Get
     {
-        return self::client()->resource(\DeepLSDK\Resources\V3\TranslationMemories::class)->get($params);
+        return self::client()->resource(\DeepLSDK\Resources\V3\TranslationMemories::class)->get($query);
     }
 
     /** DELETE /v3/translation_memories/{translation_memory_id} [operationId: deleteTranslationMemory] */

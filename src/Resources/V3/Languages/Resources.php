@@ -71,7 +71,7 @@ final class Resources extends \DeepLSDK\Client
     public function get(): \DeepLSDK\Collections\V3\Languages\Resources\Get\LanguagesResourcesCollection
     {
         /** @var \DeepLSDK\Collections\V3\Languages\Resources\Get\LanguagesResourcesCollection $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 }

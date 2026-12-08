@@ -53,9 +53,12 @@ final class TermLists extends \DeepLSDK\Client
      *
      * Delete a term list for a specific language from the Spoken Terms collection.
      */
-    public function delete(string $spoken_terms_id, \DeepLSDK\DeleteParams\V3\SpokenTerms\BySpokenTermsId\TermLists $params): void
+    public function delete(string $spoken_terms_id, ?\DeepLSDK\Params\Query\V3\SpokenTerms\BySpokenTermsId\TermLists\Delete $query = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE), path: ['spoken_terms_id' => $spoken_terms_id], parameters: $params);
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
+        $this->executeInputs(self::operation(self::DELETE), path: ['spoken_terms_id' => $spoken_terms_id], query: $query);
         return;
     }
 
@@ -127,10 +130,10 @@ final class TermLists extends \DeepLSDK\Client
      *
      * Replace an existing term list for a language, or create a new one if it doesn't exist.
      */
-    public function put(string $spoken_terms_id, \DeepLSDK\DTOs\PutSpokenTermsListParameters $payload): \DeepLSDK\DTOs\SpokenTermsList
+    public function put(string $spoken_terms_id, \DeepLSDK\DTOs\PutSpokenTermsListParameters $body): \DeepLSDK\DTOs\SpokenTermsList
     {
         /** @var \DeepLSDK\DTOs\SpokenTermsList $result */
-        $result = $this->executeBody(self::operation(self::PUT), $payload, path: ['spoken_terms_id' => $spoken_terms_id]);
+        $result = $this->executeInputs(self::operation(self::PUT), path: ['spoken_terms_id' => $spoken_terms_id], body: $body);
         return $result;
     }
 }

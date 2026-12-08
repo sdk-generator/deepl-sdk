@@ -67,7 +67,7 @@ final class Correct extends \DeepLSDK\Client
             ],
         ],
         'requestBody' => [
-            'type' => '\\DeepLSDK\\Requests\\V2\\Write\\Correct\\Post',
+            'type' => '\\DeepLSDK\\DTOs\\V2\\Write\\Correct\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -80,10 +80,10 @@ final class Correct extends \DeepLSDK\Client
      * Fix spelling and grammar errors in one or more texts. Unlike `/v2/write/rephrase`, this endpoint applies
      * a minimal-change correction pass and does not rewrite the text for style or tone.
      */
-    public function post(\DeepLSDK\Requests\V2\Write\Correct\Post $payload): \DeepLSDK\Responses\V2\Write\Correct\Post
+    public function post(\DeepLSDK\DTOs\V2\Write\Correct\Post $body): \DeepLSDK\Responses\V2\Write\Correct\Post
     {
         /** @var \DeepLSDK\Responses\V2\Write\Correct\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

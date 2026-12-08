@@ -67,10 +67,10 @@ final class StyleProfiles extends \DeepLSDK\Client
      *
      * Requires an API key with the `style_profiles:read` scope.
      */
-    public function get(?\DeepLSDK\GetParams\V3\StyleProfiles $params = null): \DeepLSDK\Responses\V3\StyleProfiles\Get
+    public function get(?\DeepLSDK\Params\Query\V3\StyleProfiles\Get $query = null): \DeepLSDK\Responses\V3\StyleProfiles\Get
     {
         /** @var \DeepLSDK\Responses\V3\StyleProfiles\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -133,7 +133,7 @@ final class StyleProfiles extends \DeepLSDK\Client
             ],
         ],
         'requestBody' => [
-            'type' => '\\DeepLSDK\\Requests\\V3\\StyleProfiles\\Post',
+            'type' => '\\DeepLSDK\\DTOs\\V3\\StyleProfiles\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -149,10 +149,10 @@ final class StyleProfiles extends \DeepLSDK\Client
      *
      * Requires an API key with the `style_profiles:write` scope.
      */
-    public function post(\DeepLSDK\Requests\V3\StyleProfiles\Post $payload): \DeepLSDK\DTOs\Style\Profile
+    public function post(\DeepLSDK\DTOs\V3\StyleProfiles\Post $body): \DeepLSDK\DTOs\Style\Profile
     {
         /** @var \DeepLSDK\DTOs\Style\Profile $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -229,7 +229,7 @@ final class StyleProfiles extends \DeepLSDK\Client
      */
     public function deleteByStyleProfileId(string $style_profile_id): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_STYLE_PROFILE_ID), path: ['style_profile_id' => $style_profile_id]);
+        $this->executeInputs(self::operation(self::DELETE_BY_STYLE_PROFILE_ID), path: ['style_profile_id' => $style_profile_id]);
         return;
     }
 
@@ -300,7 +300,7 @@ final class StyleProfiles extends \DeepLSDK\Client
     public function getByStyleProfileId(string $style_profile_id): \DeepLSDK\DTOs\Style\Profile
     {
         /** @var \DeepLSDK\DTOs\Style\Profile $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_STYLE_PROFILE_ID), path: ['style_profile_id' => $style_profile_id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_STYLE_PROFILE_ID), path: ['style_profile_id' => $style_profile_id]);
         return $result;
     }
 
@@ -360,7 +360,7 @@ final class StyleProfiles extends \DeepLSDK\Client
             ],
         ],
         'requestBody' => [
-            'type' => '\\DeepLSDK\\Requests\\V3\\StyleProfiles\\ByStyleProfileId\\Patch',
+            'type' => '\\DeepLSDK\\DTOs\\V3\\StyleProfiles\\ByStyleProfileId\\Patch',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -379,10 +379,10 @@ final class StyleProfiles extends \DeepLSDK\Client
      *
      * Requires an API key with the `style_profiles:write` scope.
      */
-    public function patchByStyleProfileId(string $style_profile_id, \DeepLSDK\Requests\V3\StyleProfiles\ByStyleProfileId\Patch $payload): \DeepLSDK\DTOs\Style\Profile
+    public function patchByStyleProfileId(string $style_profile_id, \DeepLSDK\DTOs\V3\StyleProfiles\ByStyleProfileId\Patch $body): \DeepLSDK\DTOs\Style\Profile
     {
         /** @var \DeepLSDK\DTOs\Style\Profile $result */
-        $result = $this->executeBody(self::operation(self::PATCH_BY_STYLE_PROFILE_ID), $payload, path: ['style_profile_id' => $style_profile_id]);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_STYLE_PROFILE_ID), path: ['style_profile_id' => $style_profile_id], body: $body);
         return $result;
     }
 }

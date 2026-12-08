@@ -12,8 +12,8 @@ final class Entries extends \DeepLSDK\DeepLAPIDocumentationSDK
      *
      * List the entries of a single glossary in tsv format.
      */
-    public static function get(string $glossary_id, \DeepLSDK\GetParams\V3\Glossaries\ByGlossaryId\Entries $params): \DeepLSDK\Responses\V3\Glossaries\ByGlossaryId\Entries\Get
+    public static function get(string $glossary_id, ?\DeepLSDK\Params\Query\V3\Glossaries\ByGlossaryId\Entries\Get $query = null): \DeepLSDK\Responses\V3\Glossaries\ByGlossaryId\Entries\Get
     {
-        return self::client()->resource(\DeepLSDK\Resources\V3\Glossaries\ByGlossaryId\Entries::class)->get($glossary_id, $params);
+        return self::client()->resource(\DeepLSDK\Resources\V3\Glossaries\ByGlossaryId\Entries::class)->get($glossary_id, $query);
     }
 }

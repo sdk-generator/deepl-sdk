@@ -25,8 +25,8 @@ final class DeveloperKeys extends \DeepLSDK\DeepLAPIDocumentationSDK
      * Create a developer key in your organization with the given label and return its
      * metadata, including the `key_id`. Requires an Admin API key.
      */
-    public static function post(\DeepLSDK\Requests\V2\Admin\DeveloperKeys\Post $payload): \DeepLSDK\DTOs\ApiKey
+    public static function post(\DeepLSDK\DTOs\V2\Admin\DeveloperKeys\Post $body): \DeepLSDK\DTOs\ApiKey
     {
-        return self::client()->resource(\DeepLSDK\Resources\V2\Admin\DeveloperKeys::class)->post($payload);
+        return self::client()->resource(\DeepLSDK\Resources\V2\Admin\DeveloperKeys::class)->post($body);
     }
 }

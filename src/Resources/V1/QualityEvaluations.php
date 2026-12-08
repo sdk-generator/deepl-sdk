@@ -66,7 +66,7 @@ final class QualityEvaluations extends \DeepLSDK\Client
     public function getByJobId(string $job_id): \DeepLSDK\Responses\V1\QualityEvaluations\ByJobId\GetStatus200\ByJobIdGetStatus200Response|\DeepLSDK\DTOs\QualityEvaluation\Processing
     {
         /** @var \DeepLSDK\Responses\V1\QualityEvaluations\ByJobId\GetStatus200\ByJobIdGetStatus200Response|\DeepLSDK\DTOs\QualityEvaluation\Processing $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_JOB_ID), path: ['job_id' => $job_id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_JOB_ID), path: ['job_id' => $job_id]);
         return $result;
     }
 }

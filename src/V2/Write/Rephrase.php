@@ -14,8 +14,8 @@ final class Rephrase extends \DeepLSDK\DeepLAPIDocumentationSDK
      * specific writing style or tone. Use the `correct` endpoint instead when you want a
      * minimal spelling and grammar pass rather than broader rewriting.
      */
-    public static function post(\DeepLSDK\Requests\V2\Write\Rephrase\Post $payload): \DeepLSDK\Responses\V2\Write\Rephrase\Post
+    public static function post(\DeepLSDK\DTOs\V2\Write\Rephrase\Post $body): \DeepLSDK\Responses\V2\Write\Rephrase\Post
     {
-        return self::client()->resource(\DeepLSDK\Resources\V2\Write\Rephrase::class)->post($payload);
+        return self::client()->resource(\DeepLSDK\Resources\V2\Write\Rephrase::class)->post($body);
     }
 }

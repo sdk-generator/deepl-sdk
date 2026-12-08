@@ -14,9 +14,9 @@ final class Document extends \DeepLSDK\DeepLAPIDocumentationSDK
      * them to poll the document status and download the translated file. Translation is
      * asynchronous: the upload response confirms the request, not a finished translation.
      */
-    public static function post(\DeepLSDK\Requests\V2\Document\Post $payload): \DeepLSDK\Responses\V2\Document\Post
+    public static function post(\DeepLSDK\DTOs\V2\Document\Post $body): \DeepLSDK\Responses\V2\Document\Post
     {
-        return self::client()->resource(\DeepLSDK\Resources\V2\Document::class)->post($payload);
+        return self::client()->resource(\DeepLSDK\Resources\V2\Document::class)->post($body);
     }
 
     /** POST /v2/document/{document_id} [operationId: getDocumentStatus] */
@@ -27,8 +27,8 @@ final class Document extends \DeepLSDK\DeepLAPIDocumentationSDK
      * status is `done`, then download the result. The response includes an estimated
      * remaining time while the document is still translating.
      */
-    public static function postByDocumentId(string $document_id, \DeepLSDK\DTOs\DocumentKey $payload): \DeepLSDK\Responses\V2\Document\ByDocumentId\Post
+    public static function postByDocumentId(string $document_id, \DeepLSDK\DTOs\DocumentKey $body): \DeepLSDK\Responses\V2\Document\ByDocumentId\Post
     {
-        return self::client()->resource(\DeepLSDK\Resources\V2\Document::class)->postByDocumentId($document_id, $payload);
+        return self::client()->resource(\DeepLSDK\Resources\V2\Document::class)->postByDocumentId($document_id, $body);
     }
 }

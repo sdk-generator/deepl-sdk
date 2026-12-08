@@ -75,10 +75,10 @@ final class ConfiguredRules extends \DeepLSDK\Client
      * Replace the full set of configured rules on a style rule list. Rules not included in
      * the request are removed, so send the complete set you want to keep.
      */
-    public function put(string $style_id, \DeepLSDK\DTOs\ConfiguredRules $payload): \DeepLSDK\DTOs\Style\RuleList
+    public function put(string $style_id, \DeepLSDK\DTOs\ConfiguredRules $body): \DeepLSDK\DTOs\Style\RuleList
     {
         /** @var \DeepLSDK\DTOs\Style\RuleList $result */
-        $result = $this->executeBody(self::operation(self::PUT), $payload, path: ['style_id' => $style_id]);
+        $result = $this->executeInputs(self::operation(self::PUT), path: ['style_id' => $style_id], body: $body);
         return $result;
     }
 }

@@ -14,8 +14,8 @@ final class Translate extends \DeepLSDK\DeepLAPIDocumentationSDK
      * single request, within the request size limit, and specify formatting, tag handling,
      * and customization options such as glossaries, style rules, and translation memories.
      */
-    public static function post(\DeepLSDK\PostParams\V2\Translate $params): \DeepLSDK\Responses\V2\Translate\Post
+    public static function post(\DeepLSDK\DTOs\V2\Translate\Post $body, ?\DeepLSDK\Headers\V2\Translate\Post $headers = null): \DeepLSDK\Responses\V2\Translate\Post
     {
-        return self::client()->resource(\DeepLSDK\Resources\V2\Translate::class)->post($params);
+        return self::client()->resource(\DeepLSDK\Resources\V2\Translate::class)->post($body, $headers);
     }
 }

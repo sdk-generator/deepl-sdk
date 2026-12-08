@@ -90,10 +90,10 @@ final class Entries extends \DeepLSDK\Client
      *
      * List the entries of a single glossary in the format specified by the `Accept` header.
      */
-    public function get(string $glossary_id, ?\DeepLSDK\GetParams\V2\Glossaries\ByGlossaryId\Entries $params = null): \Psr\Http\Message\ResponseInterface
+    public function get(string $glossary_id, ?\DeepLSDK\Headers\V2\Glossaries\ByGlossaryId\Entries\Get $headers = null): \Psr\Http\Message\ResponseInterface
     {
         /** @var \Psr\Http\Message\ResponseInterface $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['glossary_id' => $glossary_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['glossary_id' => $glossary_id], headers: $headers);
         return $result;
     }
 }

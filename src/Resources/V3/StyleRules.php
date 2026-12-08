@@ -64,10 +64,10 @@ final class StyleRules extends \DeepLSDK\Client
      * List the style rule lists in your account. Results are paginated. Set `detailed` to
      * include each list's configured rules and custom instructions.
      */
-    public function get(?\DeepLSDK\GetParams\V3\StyleRules $params = null): \DeepLSDK\Responses\V3\StyleRules\Get
+    public function get(?\DeepLSDK\Params\Query\V3\StyleRules\Get $query = null): \DeepLSDK\Responses\V3\StyleRules\Get
     {
         /** @var \DeepLSDK\Responses\V3\StyleRules\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -130,7 +130,7 @@ final class StyleRules extends \DeepLSDK\Client
             ],
         ],
         'requestBody' => [
-            'type' => '\\DeepLSDK\\Requests\\V3\\StyleRules\\Post',
+            'type' => '\\DeepLSDK\\DTOs\\V3\\StyleRules\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -145,10 +145,10 @@ final class StyleRules extends \DeepLSDK\Client
      * code such as `de-CH`. Use the returned `style_id` with the translation endpoints
      * to apply the list.
      */
-    public function post(\DeepLSDK\Requests\V3\StyleRules\Post $payload): \DeepLSDK\DTOs\Style\RuleList
+    public function post(\DeepLSDK\DTOs\V3\StyleRules\Post $body): \DeepLSDK\DTOs\Style\RuleList
     {
         /** @var \DeepLSDK\DTOs\Style\RuleList $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -219,7 +219,7 @@ final class StyleRules extends \DeepLSDK\Client
      */
     public function deleteByStyleId(string $style_id): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_STYLE_ID), path: ['style_id' => $style_id]);
+        $this->executeInputs(self::operation(self::DELETE_BY_STYLE_ID), path: ['style_id' => $style_id]);
         return;
     }
 
@@ -288,7 +288,7 @@ final class StyleRules extends \DeepLSDK\Client
     public function getByStyleId(string $style_id): \DeepLSDK\DTOs\Style\RuleList
     {
         /** @var \DeepLSDK\DTOs\Style\RuleList $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_STYLE_ID), path: ['style_id' => $style_id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_STYLE_ID), path: ['style_id' => $style_id]);
         return $result;
     }
 
@@ -353,7 +353,7 @@ final class StyleRules extends \DeepLSDK\Client
             ],
         ],
         'requestBody' => [
-            'type' => '\\DeepLSDK\\Requests\\V3\\StyleRules\\ByStyleId\\Patch',
+            'type' => '\\DeepLSDK\\DTOs\\V3\\StyleRules\\ByStyleId\\Patch',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -365,10 +365,10 @@ final class StyleRules extends \DeepLSDK\Client
      *
      * Rename a style rule list. This does not change its configured rules or custom instructions.
      */
-    public function patchByStyleId(string $style_id, \DeepLSDK\Requests\V3\StyleRules\ByStyleId\Patch $payload): \DeepLSDK\DTOs\Style\RuleList
+    public function patchByStyleId(string $style_id, \DeepLSDK\DTOs\V3\StyleRules\ByStyleId\Patch $body): \DeepLSDK\DTOs\Style\RuleList
     {
         /** @var \DeepLSDK\DTOs\Style\RuleList $result */
-        $result = $this->executeBody(self::operation(self::PATCH_BY_STYLE_ID), $payload, path: ['style_id' => $style_id]);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_STYLE_ID), path: ['style_id' => $style_id], body: $body);
         return $result;
     }
 }
