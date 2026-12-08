@@ -47,7 +47,7 @@ final class Deactivate extends \DeepLSDK\Client
             ],
         ],
         'requestBody' => [
-            'type' => '\\DeepLSDK\\Requests\\V2\\Admin\\DeveloperKeys\\Deactivate\\Put',
+            'type' => '\\DeepLSDK\\DTOs\\V2\\Admin\\DeveloperKeys\\Deactivate\\Put',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -60,10 +60,10 @@ final class Deactivate extends \DeepLSDK\Client
      * Deactivate a developer key so it can no longer authenticate API requests.
      * Deactivation is permanent: create a new key to restore access. Requires an Admin API key.
      */
-    public function put(\DeepLSDK\Requests\V2\Admin\DeveloperKeys\Deactivate\Put $payload): \DeepLSDK\DTOs\ApiKey
+    public function put(\DeepLSDK\DTOs\V2\Admin\DeveloperKeys\Deactivate\Put $body): \DeepLSDK\DTOs\ApiKey
     {
         /** @var \DeepLSDK\DTOs\ApiKey $result */
-        $result = $this->executeBody(self::operation(self::PUT), $payload);
+        $result = $this->executeInputs(self::operation(self::PUT), body: $body);
         return $result;
     }
 }

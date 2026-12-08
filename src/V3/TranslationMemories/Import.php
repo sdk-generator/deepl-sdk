@@ -25,8 +25,8 @@ final class Import extends \DeepLSDK\DeepLAPIDocumentationSDK
      *
      * Requires an API key with the `translation_memories:write` scope.
      */
-    public static function post(\DeepLSDK\Requests\V3\TranslationMemories\Import\Post $payload): \DeepLSDK\Responses\V3\TranslationMemories\Import\Post
+    public static function post(\DeepLSDK\DTOs\V3\TranslationMemories\Import\Post $body): \DeepLSDK\Responses\V3\TranslationMemories\Import\Post
     {
-        return self::client()->resource(\DeepLSDK\Resources\V3\TranslationMemories\Import::class)->post($payload);
+        return self::client()->resource(\DeepLSDK\Resources\V3\TranslationMemories\Import::class)->post($body);
     }
 }

@@ -25,9 +25,9 @@ final class Glossaries extends \DeepLSDK\DeepLAPIDocumentationSDK
      * single source and target language pair. Use the returned `glossary_id` with the
      * translation endpoints to apply your own preferred translations.
      */
-    public static function post(\DeepLSDK\DTOs\Create\MultilingualGlossaryParameters $payload): \DeepLSDK\DTOs\MultilingualGlossary
+    public static function post(\DeepLSDK\DTOs\Create\MultilingualGlossaryParameters $body): \DeepLSDK\DTOs\MultilingualGlossary
     {
-        return self::client()->resource(\DeepLSDK\Resources\V3\Glossaries::class)->post($payload);
+        return self::client()->resource(\DeepLSDK\Resources\V3\Glossaries::class)->post($body);
     }
 
     /** DELETE /v3/glossaries/{glossary_id} [operationId: deleteMultilingualGlossary] */
@@ -58,8 +58,8 @@ final class Glossaries extends \DeepLSDK\DeepLAPIDocumentationSDK
      *
      * Edit glossary details, such as name or a dictionary for a source and target language.
      */
-    public static function patchByGlossaryId(string $glossary_id, \DeepLSDK\DTOs\PatchMultilingualGlossaryParameters $payload): \DeepLSDK\DTOs\MultilingualGlossary
+    public static function patchByGlossaryId(string $glossary_id, \DeepLSDK\DTOs\PatchMultilingualGlossaryParameters $body): \DeepLSDK\DTOs\MultilingualGlossary
     {
-        return self::client()->resource(\DeepLSDK\Resources\V3\Glossaries::class)->patchByGlossaryId($glossary_id, $payload);
+        return self::client()->resource(\DeepLSDK\Resources\V3\Glossaries::class)->patchByGlossaryId($glossary_id, $body);
     }
 }

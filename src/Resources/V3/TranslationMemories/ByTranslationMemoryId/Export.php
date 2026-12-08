@@ -106,7 +106,7 @@ final class Export extends \DeepLSDK\Client
     public function post(string $translation_memory_id): \DeepLSDK\DTOs\Create\TranslationMemoryExport
     {
         /** @var \DeepLSDK\DTOs\Create\TranslationMemoryExport $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['translation_memory_id' => $translation_memory_id]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['translation_memory_id' => $translation_memory_id]);
         return $result;
     }
 }

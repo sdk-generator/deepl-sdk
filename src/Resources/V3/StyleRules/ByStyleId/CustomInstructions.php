@@ -70,7 +70,7 @@ final class CustomInstructions extends \DeepLSDK\Client
             ],
         ],
         'requestBody' => [
-            'type' => '\\DeepLSDK\\Requests\\V3\\StyleRules\\ByStyleId\\CustomInstructions\\Post',
+            'type' => '\\DeepLSDK\\DTOs\\V3\\StyleRules\\ByStyleId\\CustomInstructions\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -83,10 +83,10 @@ final class CustomInstructions extends \DeepLSDK\Client
      * Add a custom instruction to a style rule list to express a style preference that the
      * predefined rules do not cover. Instructions apply to text in the given source language.
      */
-    public function post(string $style_id, \DeepLSDK\Requests\V3\StyleRules\ByStyleId\CustomInstructions\Post $payload): \DeepLSDK\DTOs\CustomInstruction
+    public function post(string $style_id, \DeepLSDK\DTOs\V3\StyleRules\ByStyleId\CustomInstructions\Post $body): \DeepLSDK\DTOs\CustomInstruction
     {
         /** @var \DeepLSDK\DTOs\CustomInstruction $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['style_id' => $style_id]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['style_id' => $style_id], body: $body);
         return $result;
     }
 
@@ -156,7 +156,7 @@ final class CustomInstructions extends \DeepLSDK\Client
      */
     public function deleteByInstructionId(\DeepLSDK\PathParams\V3\StyleRules\ByStyleId\CustomInstructions\ByInstructionId $identifier): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_INSTRUCTION_ID), path: $identifier);
+        $this->executeInputs(self::operation(self::DELETE_BY_INSTRUCTION_ID), path: $identifier);
         return;
     }
 
@@ -225,7 +225,7 @@ final class CustomInstructions extends \DeepLSDK\Client
     public function getByInstructionId(\DeepLSDK\PathParams\V3\StyleRules\ByStyleId\CustomInstructions\ByInstructionId $identifier): \DeepLSDK\DTOs\CustomInstruction
     {
         /** @var \DeepLSDK\DTOs\CustomInstruction $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_INSTRUCTION_ID), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET_BY_INSTRUCTION_ID), path: $identifier);
         return $result;
     }
 
@@ -285,7 +285,7 @@ final class CustomInstructions extends \DeepLSDK\Client
             ],
         ],
         'requestBody' => [
-            'type' => '\\DeepLSDK\\Requests\\V3\\StyleRules\\ByStyleId\\CustomInstructions\\ByInstructionId\\Put',
+            'type' => '\\DeepLSDK\\DTOs\\V3\\StyleRules\\ByStyleId\\CustomInstructions\\ByInstructionId\\Put',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -298,10 +298,10 @@ final class CustomInstructions extends \DeepLSDK\Client
      * Replace a custom instruction. Send every field you want to keep, because omitted
      * fields are overwritten.
      */
-    public function putByInstructionId(\DeepLSDK\PathParams\V3\StyleRules\ByStyleId\CustomInstructions\ByInstructionId $identifier, \DeepLSDK\Requests\V3\StyleRules\ByStyleId\CustomInstructions\ByInstructionId\Put $payload): \DeepLSDK\DTOs\CustomInstruction
+    public function putByInstructionId(\DeepLSDK\PathParams\V3\StyleRules\ByStyleId\CustomInstructions\ByInstructionId $identifier, \DeepLSDK\DTOs\V3\StyleRules\ByStyleId\CustomInstructions\ByInstructionId\Put $body): \DeepLSDK\DTOs\CustomInstruction
     {
         /** @var \DeepLSDK\DTOs\CustomInstruction $result */
-        $result = $this->executeBody(self::operation(self::PUT_BY_INSTRUCTION_ID), $payload, path: $identifier);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_INSTRUCTION_ID), path: $identifier, body: $body);
         return $result;
     }
 }

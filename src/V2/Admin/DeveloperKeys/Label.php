@@ -13,8 +13,8 @@ final class Label extends \DeepLSDK\DeepLAPIDocumentationSDK
      * Change the label of a developer key. Labels are for your own bookkeeping and do not
      * affect the key's permissions. Requires an Admin API key.
      */
-    public static function put(\DeepLSDK\Requests\V2\Admin\DeveloperKeys\Label\Put $payload): \DeepLSDK\DTOs\ApiKey
+    public static function put(\DeepLSDK\DTOs\V2\Admin\DeveloperKeys\Label\Put $body): \DeepLSDK\DTOs\ApiKey
     {
-        return self::client()->resource(\DeepLSDK\Resources\V2\Admin\DeveloperKeys\Label::class)->put($payload);
+        return self::client()->resource(\DeepLSDK\Resources\V2\Admin\DeveloperKeys\Label::class)->put($body);
     }
 }

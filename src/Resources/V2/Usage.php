@@ -83,7 +83,7 @@ final class Usage extends \DeepLSDK\Client
     public function get(): \DeepLSDK\DTOs\UsageResponse
     {
         /** @var \DeepLSDK\DTOs\UsageResponse $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 }

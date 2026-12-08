@@ -59,10 +59,13 @@ final class Analytics extends \DeepLSDK\Client
      * Retrieve usage statistics for the organization within a specified date range.
      * Optionally group the results by API key or by API key and day.
      */
-    public function get(\DeepLSDK\GetParams\V2\Admin\Analytics $params): \DeepLSDK\DTOs\AdminUsageReport
+    public function get(?\DeepLSDK\Params\Query\V2\Admin\Analytics\Get $query = null): \DeepLSDK\DTOs\AdminUsageReport
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \DeepLSDK\DTOs\AdminUsageReport $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

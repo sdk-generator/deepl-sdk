@@ -12,8 +12,8 @@ final class Entries extends \DeepLSDK\DeepLAPIDocumentationSDK
      *
      * Retrieve the actual terms for a specific language from a Spoken Terms collection.
      */
-    public static function get(string $spoken_terms_id, \DeepLSDK\GetParams\V3\SpokenTerms\BySpokenTermsId\Entries $params): \DeepLSDK\DTOs\SpokenTerms\Entries
+    public static function get(string $spoken_terms_id, ?\DeepLSDK\Params\Query\V3\SpokenTerms\BySpokenTermsId\Entries\Get $query = null): \DeepLSDK\DTOs\SpokenTerms\Entries
     {
-        return self::client()->resource(\DeepLSDK\Resources\V3\SpokenTerms\BySpokenTermsId\Entries::class)->get($spoken_terms_id, $params);
+        return self::client()->resource(\DeepLSDK\Resources\V3\SpokenTerms\BySpokenTermsId\Entries::class)->get($spoken_terms_id, $query);
     }
 }

@@ -93,10 +93,10 @@ final class Result extends \DeepLSDK\Client
      * document can be downloaded only once: after a successful download DeepL deletes the
      * file and invalidates the `document_id`.
      */
-    public function post(string $document_id, \DeepLSDK\DTOs\DocumentKey $payload): \Psr\Http\Message\ResponseInterface
+    public function post(string $document_id, \DeepLSDK\DTOs\DocumentKey $body): \Psr\Http\Message\ResponseInterface
     {
         /** @var \Psr\Http\Message\ResponseInterface $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['document_id' => $document_id]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['document_id' => $document_id], body: $body);
         return $result;
     }
 }

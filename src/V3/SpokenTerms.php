@@ -23,9 +23,9 @@ final class SpokenTerms extends \DeepLSDK\DeepLAPIDocumentationSDK
      *
      * Create a new Spoken Terms collection with one or more term lists. Each term list contains terms for a single language. The number of collections per account is limited by your plan.
      */
-    public static function post(\DeepLSDK\DTOs\Create\SpokenTermsParameters $payload): \DeepLSDK\DTOs\SpokenTerms
+    public static function post(\DeepLSDK\DTOs\Create\SpokenTermsParameters $body): \DeepLSDK\DTOs\SpokenTerms
     {
-        return self::client()->resource(\DeepLSDK\Resources\V3\SpokenTerms::class)->post($payload);
+        return self::client()->resource(\DeepLSDK\Resources\V3\SpokenTerms::class)->post($body);
     }
 
     /** DELETE /v3/spoken-terms/{spoken_terms_id} [operationId: deleteSpokenTerms] */
@@ -56,8 +56,8 @@ final class SpokenTerms extends \DeepLSDK\DeepLAPIDocumentationSDK
      *
      * Update the name of a Spoken Terms collection or merge new entries into an existing term list.
      */
-    public static function patchBySpokenTermsId(string $spoken_terms_id, \DeepLSDK\DTOs\PatchSpokenTermsParameters $payload): \DeepLSDK\DTOs\SpokenTerms
+    public static function patchBySpokenTermsId(string $spoken_terms_id, \DeepLSDK\DTOs\PatchSpokenTermsParameters $body): \DeepLSDK\DTOs\SpokenTerms
     {
-        return self::client()->resource(\DeepLSDK\Resources\V3\SpokenTerms::class)->patchBySpokenTermsId($spoken_terms_id, $payload);
+        return self::client()->resource(\DeepLSDK\Resources\V3\SpokenTerms::class)->patchBySpokenTermsId($spoken_terms_id, $body);
     }
 }

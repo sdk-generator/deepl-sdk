@@ -14,9 +14,9 @@ final class Realtime extends \DeepLSDK\DeepLAPIDocumentationSDK
      * voice session after the connection drops. Session options are carried over from the
      * original session.
      */
-    public static function get(\DeepLSDK\GetParams\V3\Voice\Realtime $params): \DeepLSDK\DTOs\Voice\Streaming\Response
+    public static function get(?\DeepLSDK\Params\Query\V3\Voice\Realtime\Get $query = null): \DeepLSDK\DTOs\Voice\Streaming\Response
     {
-        return self::client()->resource(\DeepLSDK\Resources\V3\Voice\Realtime::class)->get($params);
+        return self::client()->resource(\DeepLSDK\Resources\V3\Voice\Realtime::class)->get($query);
     }
 
     /** POST /v3/voice/realtime [operationId: getVoiceStreamingUrl] */
@@ -28,8 +28,8 @@ final class Realtime extends \DeepLSDK\DeepLAPIDocumentationSDK
      * fixed at creation time. Invalid options are rejected with HTTP 400 before a session is
      * created.
      */
-    public static function post(\DeepLSDK\PostParams\V3\Voice\Realtime $params): \DeepLSDK\DTOs\Voice\Streaming\Response
+    public static function post(\DeepLSDK\DTOs\V3\Voice\Realtime\Post $body, ?\DeepLSDK\Headers\V3\Voice\Realtime\Post $headers = null): \DeepLSDK\DTOs\Voice\Streaming\Response
     {
-        return self::client()->resource(\DeepLSDK\Resources\V3\Voice\Realtime::class)->post($params);
+        return self::client()->resource(\DeepLSDK\Resources\V3\Voice\Realtime::class)->post($body, $headers);
     }
 }

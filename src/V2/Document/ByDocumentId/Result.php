@@ -14,8 +14,8 @@ final class Result extends \DeepLSDK\DeepLAPIDocumentationSDK
      * document can be downloaded only once: after a successful download DeepL deletes the
      * file and invalidates the `document_id`.
      */
-    public static function post(string $document_id, \DeepLSDK\DTOs\DocumentKey $payload): \Psr\Http\Message\ResponseInterface
+    public static function post(string $document_id, \DeepLSDK\DTOs\DocumentKey $body): \Psr\Http\Message\ResponseInterface
     {
-        return self::client()->resource(\DeepLSDK\Resources\V2\Document\ByDocumentId\Result::class)->post($document_id, $payload);
+        return self::client()->resource(\DeepLSDK\Resources\V2\Document\ByDocumentId\Result::class)->post($document_id, $body);
     }
 }

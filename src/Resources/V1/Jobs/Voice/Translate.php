@@ -42,9 +42,6 @@ final class Translate extends \DeepLSDK\Client
             ],
         ],
         'responseType' => '\\DeepLSDK\\DTOs\\Voice\\TranslateCreateJob\\Response',
-        'querySerialization' => [
-            'include' => 'multi',
-        ],
         'requestBody' => [
             'type' => '\\DeepLSDK\\DTOs\\Voice\\TranslateCreateJob\\Request',
             'nullable' => false,
@@ -58,10 +55,10 @@ final class Translate extends \DeepLSDK\Client
      *
      * Creates an async voice translation job. The response includes an upload URL for the source audio file.
      */
-    public function post(\DeepLSDK\PostParams\V1\Jobs\Voice\Translate $params): \DeepLSDK\DTOs\Voice\TranslateCreateJob\Response
+    public function post(\DeepLSDK\DTOs\Voice\TranslateCreateJob\Request $body, ?\DeepLSDK\Params\Query\V1\Jobs\Voice\Translate\Post $query = null): \DeepLSDK\DTOs\Voice\TranslateCreateJob\Response
     {
         /** @var \DeepLSDK\DTOs\Voice\TranslateCreateJob\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, query: $query);
         return $result;
     }
 
@@ -93,9 +90,6 @@ final class Translate extends \DeepLSDK\Client
             ],
         ],
         'responseType' => '\\DeepLSDK\\DTOs\\Voice\\TranslateJobStatus\\Response',
-        'querySerialization' => [
-            'include' => 'multi',
-        ],
     ];
 
     /**
@@ -105,10 +99,10 @@ final class Translate extends \DeepLSDK\Client
      *
      * When a target's status is `complete`, the response includes a `download_url` and `signature` for that target. Results are returned in the same order as the targets in the create request.
      */
-    public function getByJobId(string $job_id, ?\DeepLSDK\GetParams\V1\Jobs\Voice\Translate\ByJobId $params = null): \DeepLSDK\DTOs\Voice\TranslateJobStatus\Response
+    public function getByJobId(string $job_id, ?\DeepLSDK\Params\Query\V1\Jobs\Voice\Translate\ByJobId\Get $query = null): \DeepLSDK\DTOs\Voice\TranslateJobStatus\Response
     {
         /** @var \DeepLSDK\DTOs\Voice\TranslateJobStatus\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_JOB_ID), path: ['job_id' => $job_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_JOB_ID), path: ['job_id' => $job_id], query: $query);
         return $result;
     }
 }

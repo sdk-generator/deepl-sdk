@@ -16,9 +16,9 @@ final class StyleProfiles extends \DeepLSDK\DeepLAPIDocumentationSDK
      *
      * Requires an API key with the `style_profiles:read` scope.
      */
-    public static function get(?\DeepLSDK\GetParams\V3\StyleProfiles $params = null): \DeepLSDK\Responses\V3\StyleProfiles\Get
+    public static function get(?\DeepLSDK\Params\Query\V3\StyleProfiles\Get $query = null): \DeepLSDK\Responses\V3\StyleProfiles\Get
     {
-        return self::client()->resource(\DeepLSDK\Resources\V3\StyleProfiles::class)->get($params);
+        return self::client()->resource(\DeepLSDK\Resources\V3\StyleProfiles::class)->get($query);
     }
 
     /** POST /v3/style_profiles [operationId: createStyleProfile] */
@@ -31,9 +31,9 @@ final class StyleProfiles extends \DeepLSDK\DeepLAPIDocumentationSDK
      *
      * Requires an API key with the `style_profiles:write` scope.
      */
-    public static function post(\DeepLSDK\Requests\V3\StyleProfiles\Post $payload): \DeepLSDK\DTOs\Style\Profile
+    public static function post(\DeepLSDK\DTOs\V3\StyleProfiles\Post $body): \DeepLSDK\DTOs\Style\Profile
     {
-        return self::client()->resource(\DeepLSDK\Resources\V3\StyleProfiles::class)->post($payload);
+        return self::client()->resource(\DeepLSDK\Resources\V3\StyleProfiles::class)->post($body);
     }
 
     /** DELETE /v3/style_profiles/{style_profile_id} [operationId: deleteStyleProfile] */
@@ -80,8 +80,8 @@ final class StyleProfiles extends \DeepLSDK\DeepLAPIDocumentationSDK
      *
      * Requires an API key with the `style_profiles:write` scope.
      */
-    public static function patchByStyleProfileId(string $style_profile_id, \DeepLSDK\Requests\V3\StyleProfiles\ByStyleProfileId\Patch $payload): \DeepLSDK\DTOs\Style\Profile
+    public static function patchByStyleProfileId(string $style_profile_id, \DeepLSDK\DTOs\V3\StyleProfiles\ByStyleProfileId\Patch $body): \DeepLSDK\DTOs\Style\Profile
     {
-        return self::client()->resource(\DeepLSDK\Resources\V3\StyleProfiles::class)->patchByStyleProfileId($style_profile_id, $payload);
+        return self::client()->resource(\DeepLSDK\Resources\V3\StyleProfiles::class)->patchByStyleProfileId($style_profile_id, $body);
     }
 }

@@ -61,10 +61,13 @@ final class CustomTags extends \DeepLSDK\Client
      * Results are paginated; use the `page` parameter with the `next_page` value from
      * a previous response to retrieve subsequent pages.
      */
-    public function get(\DeepLSDK\GetParams\V2\Admin\Analytics\CustomTags $params): \DeepLSDK\DTOs\CustomTag\UsageReport
+    public function get(?\DeepLSDK\Params\Query\V2\Admin\Analytics\CustomTags\Get $query = null): \DeepLSDK\DTOs\CustomTag\UsageReport
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \DeepLSDK\DTOs\CustomTag\UsageReport $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

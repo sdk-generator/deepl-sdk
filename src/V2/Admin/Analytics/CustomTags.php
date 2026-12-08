@@ -15,8 +15,8 @@ final class CustomTags extends \DeepLSDK\DeepLAPIDocumentationSDK
      * Results are paginated; use the `page` parameter with the `next_page` value from
      * a previous response to retrieve subsequent pages.
      */
-    public static function get(\DeepLSDK\GetParams\V2\Admin\Analytics\CustomTags $params): \DeepLSDK\DTOs\CustomTag\UsageReport
+    public static function get(?\DeepLSDK\Params\Query\V2\Admin\Analytics\CustomTags\Get $query = null): \DeepLSDK\DTOs\CustomTag\UsageReport
     {
-        return self::client()->resource(\DeepLSDK\Resources\V2\Admin\Analytics\CustomTags::class)->get($params);
+        return self::client()->resource(\DeepLSDK\Resources\V2\Admin\Analytics\CustomTags::class)->get($query);
     }
 }

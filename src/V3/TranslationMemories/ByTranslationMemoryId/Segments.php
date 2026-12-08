@@ -20,8 +20,8 @@ final class Segments extends \DeepLSDK\DeepLAPIDocumentationSDK
      *
      * Requires an API key with the `translation_memories:read` scope.
      */
-    public static function get(string $translation_memory_id, ?\DeepLSDK\GetParams\V3\TranslationMemories\ByTranslationMemoryId\Segments $params = null): \DeepLSDK\Responses\V3\TranslationMemories\ByTranslationMemoryId\Segments\Get
+    public static function get(string $translation_memory_id, ?\DeepLSDK\Params\Query\V3\TranslationMemories\ByTranslationMemoryId\Segments\Get $query = null): \DeepLSDK\Responses\V3\TranslationMemories\ByTranslationMemoryId\Segments\Get
     {
-        return self::client()->resource(\DeepLSDK\Resources\V3\TranslationMemories\ByTranslationMemoryId\Segments::class)->get($translation_memory_id, $params);
+        return self::client()->resource(\DeepLSDK\Resources\V3\TranslationMemories\ByTranslationMemoryId\Segments::class)->get($translation_memory_id, $query);
     }
 }

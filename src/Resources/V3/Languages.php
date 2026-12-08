@@ -56,9 +56,6 @@ final class Languages extends \DeepLSDK\Client
                 ],
             ],
         ],
-        'querySerialization' => [
-            'include' => 'multi',
-        ],
     ];
 
     /**
@@ -68,10 +65,13 @@ final class Languages extends \DeepLSDK\Client
      * be used as a source language, a target language, or both, along with the features it supports for that
      * resource.
      */
-    public function get(\DeepLSDK\GetParams\V3\Languages $params): \DeepLSDK\Collections\V3\Languages\Get\LanguagesCollection
+    public function get(?\DeepLSDK\Params\Query\V3\Languages\Get $query = null): \DeepLSDK\Collections\V3\Languages\Get\LanguagesCollection
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \DeepLSDK\Collections\V3\Languages\Get\LanguagesCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

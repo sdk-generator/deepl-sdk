@@ -76,10 +76,10 @@ final class Segments extends \DeepLSDK\Client
      *
      * Requires an API key with the `translation_memories:read` scope.
      */
-    public function get(string $translation_memory_id, ?\DeepLSDK\GetParams\V3\TranslationMemories\ByTranslationMemoryId\Segments $params = null): \DeepLSDK\Responses\V3\TranslationMemories\ByTranslationMemoryId\Segments\Get
+    public function get(string $translation_memory_id, ?\DeepLSDK\Params\Query\V3\TranslationMemories\ByTranslationMemoryId\Segments\Get $query = null): \DeepLSDK\Responses\V3\TranslationMemories\ByTranslationMemoryId\Segments\Get
     {
         /** @var \DeepLSDK\Responses\V3\TranslationMemories\ByTranslationMemoryId\Segments\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['translation_memory_id' => $translation_memory_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['translation_memory_id' => $translation_memory_id], query: $query);
         return $result;
     }
 }

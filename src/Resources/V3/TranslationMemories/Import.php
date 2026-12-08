@@ -65,7 +65,7 @@ final class Import extends \DeepLSDK\Client
             ],
         ],
         'requestBody' => [
-            'type' => '\\DeepLSDK\\Requests\\V3\\TranslationMemories\\Import\\Post',
+            'type' => '\\DeepLSDK\\DTOs\\V3\\TranslationMemories\\Import\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -90,10 +90,10 @@ final class Import extends \DeepLSDK\Client
      *
      * Requires an API key with the `translation_memories:write` scope.
      */
-    public function post(\DeepLSDK\Requests\V3\TranslationMemories\Import\Post $payload): \DeepLSDK\Responses\V3\TranslationMemories\Import\Post
+    public function post(\DeepLSDK\DTOs\V3\TranslationMemories\Import\Post $body): \DeepLSDK\Responses\V3\TranslationMemories\Import\Post
     {
         /** @var \DeepLSDK\Responses\V3\TranslationMemories\Import\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

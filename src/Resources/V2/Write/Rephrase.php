@@ -67,7 +67,7 @@ final class Rephrase extends \DeepLSDK\Client
             ],
         ],
         'requestBody' => [
-            'type' => '\\DeepLSDK\\Requests\\V2\\Write\\Rephrase\\Post',
+            'type' => '\\DeepLSDK\\DTOs\\V2\\Write\\Rephrase\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -81,10 +81,10 @@ final class Rephrase extends \DeepLSDK\Client
      * specific writing style or tone. Use the `correct` endpoint instead when you want a
      * minimal spelling and grammar pass rather than broader rewriting.
      */
-    public function post(\DeepLSDK\Requests\V2\Write\Rephrase\Post $payload): \DeepLSDK\Responses\V2\Write\Rephrase\Post
+    public function post(\DeepLSDK\DTOs\V2\Write\Rephrase\Post $body): \DeepLSDK\Responses\V2\Write\Rephrase\Post
     {
         /** @var \DeepLSDK\Responses\V2\Write\Rephrase\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

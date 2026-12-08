@@ -39,4 +39,12 @@ final class ByJobIdGetStatus200Response extends \SDKGenerator\Runtime\OneOf
             ],
         ],
     ];
+    protected const array MAP = [
+        'object' => [
+            'status' => [
+                'done' => 'DeepLSDK\\DTOs\\QualityEvaluation\\Done',
+                'error' => 'DeepLSDK\\DTOs\\QualityEvaluation\\Failed',
+            ],
+        ],
+    ];
 }

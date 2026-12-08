@@ -12,8 +12,8 @@ final class Entries extends \DeepLSDK\DeepLAPIDocumentationSDK
      *
      * List the entries of a single glossary in the format specified by the `Accept` header.
      */
-    public static function get(string $glossary_id, ?\DeepLSDK\GetParams\V2\Glossaries\ByGlossaryId\Entries $params = null): \Psr\Http\Message\ResponseInterface
+    public static function get(string $glossary_id, ?\DeepLSDK\Headers\V2\Glossaries\ByGlossaryId\Entries\Get $headers = null): \Psr\Http\Message\ResponseInterface
     {
-        return self::client()->resource(\DeepLSDK\Resources\V2\Glossaries\ByGlossaryId\Entries::class)->get($glossary_id, $params);
+        return self::client()->resource(\DeepLSDK\Resources\V2\Glossaries\ByGlossaryId\Entries::class)->get($glossary_id, $headers);
     }
 }

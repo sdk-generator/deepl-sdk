@@ -96,7 +96,7 @@ final class GlossaryLanguagePairs extends \DeepLSDK\Client
     public function get(): \DeepLSDK\Responses\V2\GlossaryLanguagePairs\Get
     {
         /** @var \DeepLSDK\Responses\V2\GlossaryLanguagePairs\Get $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 }

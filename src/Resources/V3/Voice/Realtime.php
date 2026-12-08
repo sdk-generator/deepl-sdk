@@ -70,10 +70,13 @@ final class Realtime extends \DeepLSDK\Client
      * voice session after the connection drops. Session options are carried over from the
      * original session.
      */
-    public function get(\DeepLSDK\GetParams\V3\Voice\Realtime $params): \DeepLSDK\DTOs\Voice\Streaming\Response
+    public function get(?\DeepLSDK\Params\Query\V3\Voice\Realtime\Get $query = null): \DeepLSDK\DTOs\Voice\Streaming\Response
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \DeepLSDK\DTOs\Voice\Streaming\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -133,7 +136,7 @@ final class Realtime extends \DeepLSDK\Client
             ],
         ],
         'requestBody' => [
-            'type' => '\\DeepLSDK\\Requests\\V3\\Voice\\Realtime\\Post',
+            'type' => '\\DeepLSDK\\DTOs\\V3\\Voice\\Realtime\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -148,10 +151,10 @@ final class Realtime extends \DeepLSDK\Client
      * fixed at creation time. Invalid options are rejected with HTTP 400 before a session is
      * created.
      */
-    public function post(\DeepLSDK\PostParams\V3\Voice\Realtime $params): \DeepLSDK\DTOs\Voice\Streaming\Response
+    public function post(\DeepLSDK\DTOs\V3\Voice\Realtime\Post $body, ?\DeepLSDK\Headers\V3\Voice\Realtime\Post $headers = null): \DeepLSDK\DTOs\Voice\Streaming\Response
     {
         /** @var \DeepLSDK\DTOs\Voice\Streaming\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 }

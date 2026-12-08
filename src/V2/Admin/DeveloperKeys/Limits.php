@@ -14,8 +14,8 @@ final class Limits extends \DeepLSDK\DeepLAPIDocumentationSDK
      * speech-to-speech milliseconds. Requests made with the key fail with HTTP 456
      * once a limit is reached. Requires an Admin API key.
      */
-    public static function put(\DeepLSDK\Requests\V2\Admin\DeveloperKeys\Limits\Put $payload): \DeepLSDK\DTOs\ApiKey
+    public static function put(\DeepLSDK\DTOs\V2\Admin\DeveloperKeys\Limits\Put $body): \DeepLSDK\DTOs\ApiKey
     {
-        return self::client()->resource(\DeepLSDK\Resources\V2\Admin\DeveloperKeys\Limits::class)->put($payload);
+        return self::client()->resource(\DeepLSDK\Resources\V2\Admin\DeveloperKeys\Limits::class)->put($body);
     }
 }

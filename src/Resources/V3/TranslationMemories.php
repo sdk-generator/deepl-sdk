@@ -63,10 +63,10 @@ final class TranslationMemories extends \DeepLSDK\Client
      *
      * Retrieve a list of translation memories associated with the authenticated account.
      */
-    public function get(?\DeepLSDK\GetParams\V3\TranslationMemories $params = null): \DeepLSDK\Responses\V3\TranslationMemories\Get
+    public function get(?\DeepLSDK\Params\Query\V3\TranslationMemories\Get $query = null): \DeepLSDK\Responses\V3\TranslationMemories\Get
     {
         /** @var \DeepLSDK\Responses\V3\TranslationMemories\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -142,7 +142,7 @@ final class TranslationMemories extends \DeepLSDK\Client
      */
     public function deleteByTranslationMemoryId(string $translation_memory_id): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_TRANSLATION_MEMORY_ID), path: ['translation_memory_id' => $translation_memory_id]);
+        $this->executeInputs(self::operation(self::DELETE_BY_TRANSLATION_MEMORY_ID), path: ['translation_memory_id' => $translation_memory_id]);
         return;
     }
 
@@ -216,7 +216,7 @@ final class TranslationMemories extends \DeepLSDK\Client
     public function getByTranslationMemoryId(string $translation_memory_id): \DeepLSDK\DTOs\TranslationMemory
     {
         /** @var \DeepLSDK\DTOs\TranslationMemory $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_TRANSLATION_MEMORY_ID), path: ['translation_memory_id' => $translation_memory_id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_TRANSLATION_MEMORY_ID), path: ['translation_memory_id' => $translation_memory_id]);
         return $result;
     }
 }

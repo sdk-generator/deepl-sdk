@@ -84,9 +84,12 @@ final class Dictionaries extends \DeepLSDK\Client
      * Delete the dictionary for a single source and target language pair from a glossary,
      * leaving the glossary and its other dictionaries in place.
      */
-    public function delete(string $glossary_id, \DeepLSDK\DeleteParams\V3\Glossaries\ByGlossaryId\Dictionaries $params): void
+    public function delete(string $glossary_id, ?\DeepLSDK\Params\Query\V3\Glossaries\ByGlossaryId\Dictionaries\Delete $query = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE), path: ['glossary_id' => $glossary_id], parameters: $params);
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
+        $this->executeInputs(self::operation(self::DELETE), path: ['glossary_id' => $glossary_id], query: $query);
         return;
     }
 
@@ -179,10 +182,10 @@ final class Dictionaries extends \DeepLSDK\Client
      * Replace all entries in the dictionary for a source and target language pair, or create
      * the dictionary if it does not exist yet. Entries not included in the request are removed.
      */
-    public function put(string $glossary_id, ?\DeepLSDK\DTOs\MultilingualGlossary\Entries $payload = null): \DeepLSDK\DTOs\MultilingualGlossary\EntriesInformation
+    public function put(string $glossary_id, \DeepLSDK\DTOs\MultilingualGlossary\Entries|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \DeepLSDK\DTOs\MultilingualGlossary\EntriesInformation
     {
         /** @var \DeepLSDK\DTOs\MultilingualGlossary\EntriesInformation $result */
-        $result = func_num_args() > 1 ? $this->executeBody(self::operation(self::PUT), $payload, path: ['glossary_id' => $glossary_id]) : $this->executeArguments(self::operation(self::PUT), path: ['glossary_id' => $glossary_id]);
+        $result = $this->executeInputs(self::operation(self::PUT), path: ['glossary_id' => $glossary_id], body: $body);
         return $result;
     }
 }

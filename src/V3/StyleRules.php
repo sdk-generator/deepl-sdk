@@ -13,9 +13,9 @@ final class StyleRules extends \DeepLSDK\DeepLAPIDocumentationSDK
      * List the style rule lists in your account. Results are paginated. Set `detailed` to
      * include each list's configured rules and custom instructions.
      */
-    public static function get(?\DeepLSDK\GetParams\V3\StyleRules $params = null): \DeepLSDK\Responses\V3\StyleRules\Get
+    public static function get(?\DeepLSDK\Params\Query\V3\StyleRules\Get $query = null): \DeepLSDK\Responses\V3\StyleRules\Get
     {
-        return self::client()->resource(\DeepLSDK\Resources\V3\StyleRules::class)->get($params);
+        return self::client()->resource(\DeepLSDK\Resources\V3\StyleRules::class)->get($query);
     }
 
     /** POST /v3/style_rules [operationId: createStyleRuleList] */
@@ -27,9 +27,9 @@ final class StyleRules extends \DeepLSDK\DeepLAPIDocumentationSDK
      * code such as `de-CH`. Use the returned `style_id` with the translation endpoints
      * to apply the list.
      */
-    public static function post(\DeepLSDK\Requests\V3\StyleRules\Post $payload): \DeepLSDK\DTOs\Style\RuleList
+    public static function post(\DeepLSDK\DTOs\V3\StyleRules\Post $body): \DeepLSDK\DTOs\Style\RuleList
     {
-        return self::client()->resource(\DeepLSDK\Resources\V3\StyleRules::class)->post($payload);
+        return self::client()->resource(\DeepLSDK\Resources\V3\StyleRules::class)->post($body);
     }
 
     /** DELETE /v3/style_rules/{style_id} [operationId: deleteStyleRuleList] */
@@ -61,8 +61,8 @@ final class StyleRules extends \DeepLSDK\DeepLAPIDocumentationSDK
      *
      * Rename a style rule list. This does not change its configured rules or custom instructions.
      */
-    public static function patchByStyleId(string $style_id, \DeepLSDK\Requests\V3\StyleRules\ByStyleId\Patch $payload): \DeepLSDK\DTOs\Style\RuleList
+    public static function patchByStyleId(string $style_id, \DeepLSDK\DTOs\V3\StyleRules\ByStyleId\Patch $body): \DeepLSDK\DTOs\Style\RuleList
     {
-        return self::client()->resource(\DeepLSDK\Resources\V3\StyleRules::class)->patchByStyleId($style_id, $payload);
+        return self::client()->resource(\DeepLSDK\Resources\V3\StyleRules::class)->patchByStyleId($style_id, $body);
     }
 }

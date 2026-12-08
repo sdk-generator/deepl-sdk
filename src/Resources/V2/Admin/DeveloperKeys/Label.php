@@ -47,7 +47,7 @@ final class Label extends \DeepLSDK\Client
             ],
         ],
         'requestBody' => [
-            'type' => '\\DeepLSDK\\Requests\\V2\\Admin\\DeveloperKeys\\Label\\Put',
+            'type' => '\\DeepLSDK\\DTOs\\V2\\Admin\\DeveloperKeys\\Label\\Put',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -60,10 +60,10 @@ final class Label extends \DeepLSDK\Client
      * Change the label of a developer key. Labels are for your own bookkeeping and do not
      * affect the key's permissions. Requires an Admin API key.
      */
-    public function put(\DeepLSDK\Requests\V2\Admin\DeveloperKeys\Label\Put $payload): \DeepLSDK\DTOs\ApiKey
+    public function put(\DeepLSDK\DTOs\V2\Admin\DeveloperKeys\Label\Put $body): \DeepLSDK\DTOs\ApiKey
     {
         /** @var \DeepLSDK\DTOs\ApiKey $result */
-        $result = $this->executeBody(self::operation(self::PUT), $payload);
+        $result = $this->executeInputs(self::operation(self::PUT), body: $body);
         return $result;
     }
 }

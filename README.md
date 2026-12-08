@@ -35,8 +35,7 @@ composer require sdk-generator/deepl-sdk
 <?php
 use DeepLSDK\Configuration;
 use DeepLSDK\DeepLAPIDocumentationSDK;
-use DeepLSDK\PostParams\V2\Translate as TranslateParams;
-use DeepLSDK\Requests\V2\Translate\Post as TranslateRequest;
+use DeepLSDK\DTOs\V2\Translate\Post as TranslateRequest;
 use DeepLSDK\V2\Translate;
 use SDKGenerator\Runtime\Security\SecurityCredentials;
 
@@ -44,9 +43,7 @@ $configuration = new Configuration(); // Free plan: $configuration->baseUrl = 'h
 $configuration->securityCredentials = new SecurityCredentials(['auth_header' => 'DeepL-Auth-Key ' . (getenv('DEEPL_AUTH_KEY') ?: '')]);
 DeepLAPIDocumentationSDK::configure($configuration);
 
-$translation = Translate::post(new TranslateParams((object) [
-    'body' => new TranslateRequest((object) ['text' => ['Hello, world'], 'target_lang' => 'ES']),
-]));
+$translation = Translate::post(new TranslateRequest((object) ['text' => ['Hello, world'], 'target_lang' => 'ES']));
 
 echo json_encode($translation), "\n";
 ```
@@ -95,7 +92,7 @@ try {
 ## Good to know
 
 - DeepL publishes official libraries; this one is generated from the contract and is unofficial.
-- Version `0.1.0` is a first release: the API of the SDK follows the contract, and a regenerated contract can rename classes. Pin a version.
+- The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
 - The SDK has been checked against its contract (generation, static analysis, serialization of requests); it has not been run against the live service unless the section above says so. Use test credentials first.
 
 ## Documentation

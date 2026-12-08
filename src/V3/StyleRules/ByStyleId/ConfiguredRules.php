@@ -13,8 +13,8 @@ final class ConfiguredRules extends \DeepLSDK\DeepLAPIDocumentationSDK
      * Replace the full set of configured rules on a style rule list. Rules not included in
      * the request are removed, so send the complete set you want to keep.
      */
-    public static function put(string $style_id, \DeepLSDK\DTOs\ConfiguredRules $payload): \DeepLSDK\DTOs\Style\RuleList
+    public static function put(string $style_id, \DeepLSDK\DTOs\ConfiguredRules $body): \DeepLSDK\DTOs\Style\RuleList
     {
-        return self::client()->resource(\DeepLSDK\Resources\V3\StyleRules\ByStyleId\ConfiguredRules::class)->put($style_id, $payload);
+        return self::client()->resource(\DeepLSDK\Resources\V3\StyleRules\ByStyleId\ConfiguredRules::class)->put($style_id, $body);
     }
 }
