@@ -47,7 +47,7 @@ final class UsageResponse extends \SDKGenerator\Runtime\DTO
     /**
      * Only present for API Pro users. Per-product usage details.
      */
-    public \DeepLSDK\Collections\UsageResponse\ProductsCollection $products;
+    public \DeepLSDK\Collections\UsageResponse\ProductsArray $products;
     /**
      * Only present for API Pro users. Minutes of speech-to-speech used in the current period. Milliseconds are rounded up to the nearest minute.
      * Example: 12

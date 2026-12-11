@@ -1,0 +1,16 @@
+<?php
+
+declare(strict_types=1);
+
+namespace DeepLSDK\Enums;
+
+/**
+ * Formatting options for Gender Neutral Language Readability
+ *
+ * Used by:
+ * - ConfiguredRules.Style_and_tone.Gender_neutral_language_readability
+ */
+enum GenderNeutralLanguageReadabilityEnum: string
+{
+    case UseGenericMasculineForCommonCompoundNounsIfItIncreasesReadability = 'use_generic_masculine_for_common_compound_nouns_if_it_increases_readability';
+}

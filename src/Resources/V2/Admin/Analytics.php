@@ -14,12 +14,6 @@ final class Analytics extends \DeepLSDK\Client
                 'auth_header' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\DeepLSDK\\Responses\\Errors\\Status400Response',
-            403 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            404 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            500 => null,
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\DeepLSDK\\Responses\\Errors\\Status400Response',

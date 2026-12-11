@@ -10,17 +10,13 @@ final class Delete extends \SDKGenerator\Runtime\QueryParams
         'source_lang',
         'target_lang',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'source_lang' => 'source_lang',
-            'target_lang' => 'target_lang',
-        ],
-    ];
 
-    public \DeepLSDK\Enums\Glossary\SourceLanguage $source_lang;
-    public \DeepLSDK\Enums\MultilingualGlossary\TargetLanguage $target_lang;
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
-    public function __construct(\DeepLSDK\Enums\Glossary\SourceLanguage $source_lang, \DeepLSDK\Enums\MultilingualGlossary\TargetLanguage $target_lang)
+    public \DeepLSDK\Enums\SourceLanguage\GlossaryEnum $source_lang;
+    public \DeepLSDK\Enums\TargetLanguage\MultilingualGlossaryEnum $target_lang;
+
+    public function __construct(\DeepLSDK\Enums\SourceLanguage\GlossaryEnum $source_lang, \DeepLSDK\Enums\TargetLanguage\MultilingualGlossaryEnum $target_lang)
     {
         $this->source_lang = $source_lang;
         $this->target_lang = $target_lang;

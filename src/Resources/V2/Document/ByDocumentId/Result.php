@@ -14,18 +14,6 @@ final class Result extends \DeepLSDK\Client
                 'auth_header' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            403 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            404 => '\\DeepLSDK\\DTOs\\DocumentTranslationError',
-            413 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            429 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            456 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            500 => null,
-            503 => '\\DeepLSDK\\DTOs\\DocumentTranslationError',
-            504 => null,
-            529 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\DeepLSDK\\DTOs\\ErrorResponse',

@@ -14,15 +14,6 @@ final class ConfiguredRules extends \DeepLSDK\Client
                 'auth_header' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            401 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            403 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            404 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            429 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            500 => null,
-            503 => null,
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\DeepLSDK\\DTOs\\ErrorResponse',

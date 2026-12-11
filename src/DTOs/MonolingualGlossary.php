@@ -32,8 +32,8 @@ final class MonolingualGlossary extends \SDKGenerator\Runtime\DTO
      * of the glossary before using it in a `translate` request.
      */
     public bool $ready;
-    public \DeepLSDK\Enums\Glossary\SourceLanguage $source_lang;
-    public \DeepLSDK\Enums\Glossary\TargetLanguage $target_lang;
+    public \DeepLSDK\Enums\SourceLanguage\GlossaryEnum $source_lang;
+    public \DeepLSDK\Enums\SourceLanguage\GlossaryEnum $target_lang;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -43,8 +43,8 @@ final class MonolingualGlossary extends \SDKGenerator\Runtime\DTO
             'glossary_id' => is_string($value) ? $this->glossary_id = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'ready' => is_bool($value) ? $this->ready = $value : parent::assignMember($name, $value),
-            'source_lang' => is_string($value) ? $this->source_lang = \DeepLSDK\Enums\Glossary\SourceLanguage::from($value) : parent::assignMember($name, $value),
-            'target_lang' => is_string($value) ? $this->target_lang = \DeepLSDK\Enums\Glossary\TargetLanguage::from($value) : parent::assignMember($name, $value),
+            'source_lang' => is_string($value) ? $this->source_lang = \DeepLSDK\Enums\SourceLanguage\GlossaryEnum::from($value) : parent::assignMember($name, $value),
+            'target_lang' => is_string($value) ? $this->target_lang = \DeepLSDK\Enums\SourceLanguage\GlossaryEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

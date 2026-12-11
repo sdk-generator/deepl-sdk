@@ -14,12 +14,6 @@ final class DeveloperKeys extends \DeepLSDK\Client
                 'auth_header' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            403 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            404 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            500 => null,
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\DeepLSDK\\DTOs\\ErrorResponse',
@@ -38,7 +32,7 @@ final class DeveloperKeys extends \DeepLSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\DeepLSDK\\Collections\\V2\\Admin\\DeveloperKeys\\Get\\AdminDeveloperKeysCollection',
+        'responseType' => '\\DeepLSDK\\Collections\\ApiKeyArray',
         'responseHeaders' => [
             200 => [
                 'X-Trace-ID' => [
@@ -54,9 +48,9 @@ final class DeveloperKeys extends \DeepLSDK\Client
      * List every developer key in your organization, including labels, creation and
      * deactivation timestamps, and any configured usage limits. Requires an Admin API key.
      */
-    public function get(): \DeepLSDK\Collections\V2\Admin\DeveloperKeys\Get\AdminDeveloperKeysCollection
+    public function get(): \DeepLSDK\Collections\ApiKeyArray
     {
-        /** @var \DeepLSDK\Collections\V2\Admin\DeveloperKeys\Get\AdminDeveloperKeysCollection $result */
+        /** @var \DeepLSDK\Collections\ApiKeyArray $result */
         $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
@@ -68,12 +62,6 @@ final class DeveloperKeys extends \DeepLSDK\Client
             [
                 'auth_header' => [],
             ],
-        ],
-        'errors' => [
-            400 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            403 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            404 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            500 => null,
         ],
         'errorResponses' => [
             400 => [

@@ -41,7 +41,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
      *  * `error` - an irrecoverable error occurred while translating the document
      * Example: "done"
      */
-    public \DeepLSDK\Enums\V2\Document\ByDocumentId\Post\ByDocumentIdStatusEnum $status;
+    public \DeepLSDK\Enums\Status\DocumentIdEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -50,7 +50,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
             'document_id' => is_string($value) ? $this->document_id = $value : parent::assignMember($name, $value),
             'error_message' => is_string($value) ? $this->error_message = $value : parent::assignMember($name, $value),
             'seconds_remaining' => is_int($value) ? $this->seconds_remaining = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \DeepLSDK\Enums\V2\Document\ByDocumentId\Post\ByDocumentIdStatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \DeepLSDK\Enums\Status\DocumentIdEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

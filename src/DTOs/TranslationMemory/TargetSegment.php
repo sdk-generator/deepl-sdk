@@ -28,7 +28,7 @@ final class TargetSegment extends \SDKGenerator\Runtime\DTO
      * Format: date-time
      */
     public string $last_used_time;
-    public \DeepLSDK\Enums\TranslationMemory\TargetLanguage $target_language;
+    public \DeepLSDK\Enums\TargetLanguage\TranslationMemoryEnum $target_language;
     /**
      * A unique ID assigned to the target segment.
      * Example: "9b8a7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d"
@@ -51,7 +51,7 @@ final class TargetSegment extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'creation_time' => is_string($value) ? $this->creation_time = $value : parent::assignMember($name, $value),
             'last_used_time' => is_string($value) ? $this->last_used_time = $value : parent::assignMember($name, $value),
-            'target_language' => is_string($value) ? $this->target_language = \DeepLSDK\Enums\TranslationMemory\TargetLanguage::from($value) : parent::assignMember($name, $value),
+            'target_language' => is_string($value) ? $this->target_language = \DeepLSDK\Enums\TargetLanguage\TranslationMemoryEnum::from($value) : parent::assignMember($name, $value),
             'target_segment_id' => is_string($value) ? $this->target_segment_id = $value : parent::assignMember($name, $value),
             'target_text' => is_string($value) ? $this->target_text = $value : parent::assignMember($name, $value),
             'updated_time' => is_string($value) ? $this->updated_time = $value : parent::assignMember($name, $value),

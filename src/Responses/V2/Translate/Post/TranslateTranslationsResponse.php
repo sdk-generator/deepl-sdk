@@ -25,7 +25,7 @@ final class TranslateTranslationsResponse extends \SDKGenerator\Runtime\DTO
      * The version of the tag handling algorithm used for the translation. Only present when the `tag_handling` parameter (`xml` or `html`) is set. If you don't specify `tag_handling_version`, this shows the default that was applied.
      * Example: "v2"
      */
-    public \DeepLSDK\Enums\V2\Translate\Post\TranslationsItem\HandlingVersionEnum $tag_handling_version;
+    public \DeepLSDK\Enums\HandlingVersionOptionEnum $tag_handling_version;
     /**
      * The translated text.
      * Example: "Hallo, Welt!"
@@ -38,7 +38,7 @@ final class TranslateTranslationsResponse extends \SDKGenerator\Runtime\DTO
             'billed_characters' => is_int($value) ? $this->billed_characters = $value : parent::assignMember($name, $value),
             'detected_source_language' => is_string($value) ? $this->detected_source_language = $value : parent::assignMember($name, $value),
             'model_type_used' => is_string($value) ? $this->model_type_used = $value : parent::assignMember($name, $value),
-            'tag_handling_version' => is_string($value) ? $this->tag_handling_version = \DeepLSDK\Enums\V2\Translate\Post\TranslationsItem\HandlingVersionEnum::from($value) : parent::assignMember($name, $value),
+            'tag_handling_version' => is_string($value) ? $this->tag_handling_version = \DeepLSDK\Enums\HandlingVersionOptionEnum::from($value) : parent::assignMember($name, $value),
             'text' => is_string($value) ? $this->text = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -21,13 +21,13 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * Array of custom instruction objects
      */
-    public \DeepLSDK\Collections\V3\StyleRules\Post\CustomInstructionsCollection $custom_instructions {
+    public \DeepLSDK\Collections\V3\StyleRules\Post\CustomInstructionsArray $custom_instructions {
         set {
             $this->assigning('custom_instructions', $value);
             $this->custom_instructions = $value;
         }
     }
-    public \DeepLSDK\Enums\Style\RuleLanguage $language;
+    public \DeepLSDK\Enums\RuleLanguageEnum $language;
     /**
      * Name associated with the style rule list.
      */
@@ -37,7 +37,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'configured_rules' => $value instanceof \stdClass ? $this->configured_rules = new \DeepLSDK\DTOs\ConfiguredRules($value) : parent::assignMember($name, $value),
-            'language' => is_string($value) ? $this->language = \DeepLSDK\Enums\Style\RuleLanguage::from($value) : parent::assignMember($name, $value),
+            'language' => is_string($value) ? $this->language = \DeepLSDK\Enums\RuleLanguageEnum::from($value) : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

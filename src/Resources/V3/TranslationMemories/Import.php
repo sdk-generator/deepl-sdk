@@ -17,15 +17,6 @@ final class Import extends \DeepLSDK\Client
         'success' => [
             202,
         ],
-        'errors' => [
-            400 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            401 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            403 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            429 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            456 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            500 => null,
-            503 => null,
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\DeepLSDK\\DTOs\\ErrorResponse',

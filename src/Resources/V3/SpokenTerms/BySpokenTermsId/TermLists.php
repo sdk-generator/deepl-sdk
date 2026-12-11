@@ -17,13 +17,6 @@ final class TermLists extends \DeepLSDK\Client
         'success' => [
             204,
         ],
-        'errors' => [
-            400 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            401 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            403 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            404 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            429 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\DeepLSDK\\DTOs\\ErrorResponse',
@@ -69,15 +62,6 @@ final class TermLists extends \DeepLSDK\Client
             [
                 'auth_header' => [],
             ],
-        ],
-        'errors' => [
-            400 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            401 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            403 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            404 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            413 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            415 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            429 => '\\DeepLSDK\\DTOs\\ErrorResponse',
         ],
         'errorResponses' => [
             400 => [

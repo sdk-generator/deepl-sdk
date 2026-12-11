@@ -6,25 +6,13 @@ namespace DeepLSDK\Headers\V2\Translate;
 
 final class Post extends \SDKGenerator\Runtime\Headers
 {
-    public const array OPERATION_FIELDS = [
-        'header' => [
-            'X-DeepL-Reporting-Tag' => 'XDeepLReportingTag',
-        ],
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'X-DeepL-Reporting-Tag' => 'XDeepLReportingTag',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'XDeepLReportingTag' => 'X-DeepL-Reporting-Tag',
-    ];
-
     protected const array VALIDATION = [
         'XDeepLReportingTag' => [
             'maxLength' => 100,
         ],
     ];
 
+    #[\SDKGenerator\Runtime\Wire('X-DeepL-Reporting-Tag')]
     public ?string $XDeepLReportingTag {
         set {
             $this->assigning('XDeepLReportingTag', $value);

@@ -30,14 +30,14 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * Specify a list of instructions to customize the translation behavior. Up to 10 custom instructions can be specified, each with a maximum of 300 characters.
      */
-    public \DeepLSDK\Collections\StringCollection $custom_instructions;
+    public \TypedArray\StringArray $custom_instructions;
     /**
      * This parameter is maintained for backward compatibility and has no effect.
      *
      * @deprecated
      */
     public bool $enable_beta_languages;
-    public \DeepLSDK\Enums\Formality $formality;
+    public \DeepLSDK\Enums\Formality\FormalityEnum $formality;
     /**
      * Specify the glossary to use for the translation. The glossary needs a dictionary for the
      * language pair of the request.
@@ -61,7 +61,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
      *
      * Cannot be used together with `glossary_id`.
      */
-    public \DeepLSDK\Collections\StringCollection $glossary_ids {
+    public \TypedArray\StringArray $glossary_ids {
         set {
             $this->assigning('glossary_ids', $value);
             $this->glossary_ids = $value;
@@ -70,12 +70,12 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * Comma-separated list of XML tags that indicate text not to be translated.
      */
-    public \DeepLSDK\Collections\StringCollection $ignore_tags;
-    public \DeepLSDK\Enums\ModelType $model_type;
+    public \TypedArray\StringArray $ignore_tags;
+    public \DeepLSDK\Enums\ModelTypeEnum $model_type;
     /**
      * Comma-separated list of XML tags which never split sentences.
      */
-    public \DeepLSDK\Collections\StringCollection $non_splitting_tags;
+    public \TypedArray\StringArray $non_splitting_tags;
     /**
      * Disable the automatic detection of XML structure by setting the `outline_detection` parameter
      * to `false` and selecting the tags that should be considered structure tags. This will split sentences
@@ -99,11 +99,11 @@ final class Post extends \SDKGenerator\Runtime\DTO
      * For the full list of supported source languages, see [supported languages](https://developers.deepl.com/docs/getting-started/supported-languages) or query the [`GET /v3/languages` endpoint](https://developers.deepl.com/docs/languages/using-the-languages-api).
      */
     public string $source_lang;
-    public \DeepLSDK\Enums\SplitSentencesOption $split_sentences;
+    public \DeepLSDK\Enums\SplitSentencesOptionEnum $split_sentences;
     /**
      * Comma-separated list of XML tags which always cause splits.
      */
-    public \DeepLSDK\Collections\StringCollection $splitting_tags;
+    public \TypedArray\StringArray $splitting_tags;
     /**
      * Specify the [style rule list](/docs/customize/using-style-rules) to use for the translation.
      *
@@ -132,8 +132,8 @@ final class Post extends \SDKGenerator\Runtime\DTO
      * Format: uuid
      */
     public string $style_profile_id;
-    public \DeepLSDK\Enums\Tag\HandlingOption $tag_handling;
-    public \DeepLSDK\Enums\Tag\HandlingVersionOption $tag_handling_version;
+    public \DeepLSDK\Enums\HandlingOptionEnum $tag_handling;
+    public \DeepLSDK\Enums\HandlingVersionOptionEnum $tag_handling_version;
     /**
      * The language into which the text should be translated.
      *
@@ -146,7 +146,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
      * in the same order as they are requested. Each text in the array is translated independently — texts
      * do not share context with each other.
      */
-    public \DeepLSDK\Collections\StringCollection $text;
+    public \TypedArray\StringArray $text;
     /**
      * A unique ID assigned to a translation memory.
      * Format: uuid
@@ -166,26 +166,26 @@ final class Post extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'context' => is_string($value) ? $this->context = $value : parent::assignMember($name, $value),
-            'custom_instructions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->custom_instructions = new \DeepLSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'custom_instructions' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->custom_instructions = $list : parent::assignMember($name, $value),
             'enable_beta_languages' => is_bool($value) ? $this->enable_beta_languages = $value : parent::assignMember($name, $value),
-            'formality' => is_string($value) ? $this->formality = \DeepLSDK\Enums\Formality::from($value) : parent::assignMember($name, $value),
+            'formality' => is_string($value) ? $this->formality = \DeepLSDK\Enums\Formality\FormalityEnum::from($value) : parent::assignMember($name, $value),
             'glossary_id' => is_string($value) ? $this->glossary_id = $value : parent::assignMember($name, $value),
-            'glossary_ids' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->glossary_ids = new \DeepLSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
-            'ignore_tags' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->ignore_tags = new \DeepLSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
-            'model_type' => is_string($value) ? $this->model_type = \DeepLSDK\Enums\ModelType::from($value) : parent::assignMember($name, $value),
-            'non_splitting_tags' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->non_splitting_tags = new \DeepLSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'glossary_ids' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->glossary_ids = $list : parent::assignMember($name, $value),
+            'ignore_tags' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->ignore_tags = $list : parent::assignMember($name, $value),
+            'model_type' => is_string($value) ? $this->model_type = \DeepLSDK\Enums\ModelTypeEnum::from($value) : parent::assignMember($name, $value),
+            'non_splitting_tags' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->non_splitting_tags = $list : parent::assignMember($name, $value),
             'outline_detection' => is_bool($value) ? $this->outline_detection = $value : parent::assignMember($name, $value),
             'preserve_formatting' => is_bool($value) ? $this->preserve_formatting = $value : parent::assignMember($name, $value),
             'show_billed_characters' => is_bool($value) ? $this->show_billed_characters = $value : parent::assignMember($name, $value),
             'source_lang' => is_string($value) ? $this->source_lang = $value : parent::assignMember($name, $value),
-            'split_sentences' => is_string($value) ? $this->split_sentences = \DeepLSDK\Enums\SplitSentencesOption::from($value) : parent::assignMember($name, $value),
-            'splitting_tags' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->splitting_tags = new \DeepLSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'split_sentences' => is_string($value) ? $this->split_sentences = \DeepLSDK\Enums\SplitSentencesOptionEnum::from($value) : parent::assignMember($name, $value),
+            'splitting_tags' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->splitting_tags = $list : parent::assignMember($name, $value),
             'style_id' => is_string($value) ? $this->style_id = $value : parent::assignMember($name, $value),
             'style_profile_id' => is_string($value) ? $this->style_profile_id = $value : parent::assignMember($name, $value),
-            'tag_handling' => is_string($value) ? $this->tag_handling = \DeepLSDK\Enums\Tag\HandlingOption::from($value) : parent::assignMember($name, $value),
-            'tag_handling_version' => is_string($value) ? $this->tag_handling_version = \DeepLSDK\Enums\Tag\HandlingVersionOption::from($value) : parent::assignMember($name, $value),
+            'tag_handling' => is_string($value) ? $this->tag_handling = \DeepLSDK\Enums\HandlingOptionEnum::from($value) : parent::assignMember($name, $value),
+            'tag_handling_version' => is_string($value) ? $this->tag_handling_version = \DeepLSDK\Enums\HandlingVersionOptionEnum::from($value) : parent::assignMember($name, $value),
             'target_lang' => is_string($value) ? $this->target_lang = $value : parent::assignMember($name, $value),
-            'text' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->text = new \DeepLSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'text' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->text = $list : parent::assignMember($name, $value),
             'translation_memory_id' => is_string($value) ? $this->translation_memory_id = $value : parent::assignMember($name, $value),
             'translation_memory_threshold' => is_int($value) ? $this->translation_memory_threshold = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

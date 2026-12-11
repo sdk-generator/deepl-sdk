@@ -18,11 +18,6 @@ final class QualityEvaluations extends \DeepLSDK\Client
             200,
             202,
         ],
-        'errors' => [
-            400 => '\\DeepLSDK\\DTOs\\QualityEvaluation\\ApiError',
-            404 => '\\DeepLSDK\\DTOs\\QualityEvaluation\\ApiError',
-            429 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\DeepLSDK\\DTOs\\QualityEvaluation\\ApiError',

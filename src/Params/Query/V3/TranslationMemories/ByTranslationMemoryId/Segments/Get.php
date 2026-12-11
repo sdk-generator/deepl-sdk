@@ -6,14 +6,7 @@ namespace DeepLSDK\Params\Query\V3\TranslationMemories\ByTranslationMemoryId\Seg
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'filter_case_sensitive' => 'filter_case_sensitive',
-            'filter_text' => 'filter_text',
-            'page_cursor' => 'page_cursor',
-            'page_size' => 'page_size',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array VALIDATION = [
         'filter_text' => [

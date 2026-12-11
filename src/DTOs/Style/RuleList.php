@@ -24,8 +24,8 @@ final class RuleList extends \SDKGenerator\Runtime\DTO
     /**
      * List of custom instructions enabled for the style rule list.
      */
-    public \DeepLSDK\Collections\Style\RuleList\CustomInstructionsCollection $custom_instructions;
-    public \DeepLSDK\Enums\Style\RuleLanguage $language;
+    public \DeepLSDK\Collections\CustomInstructionArray $custom_instructions;
+    public \DeepLSDK\Enums\RuleLanguageEnum $language;
     /**
      * Name associated with the style rule list.
      */
@@ -50,8 +50,8 @@ final class RuleList extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'configured_rules' => $value instanceof \stdClass ? $this->configured_rules = new \DeepLSDK\DTOs\ConfiguredRules($value) : parent::assignMember($name, $value),
             'creation_time' => is_string($value) ? $this->creation_time = $value : parent::assignMember($name, $value),
-            'custom_instructions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->custom_instructions = new \DeepLSDK\Collections\Style\RuleList\CustomInstructionsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \DeepLSDK\DTOs\CustomInstruction::class)) : parent::assignMember($name, $value),
-            'language' => is_string($value) ? $this->language = \DeepLSDK\Enums\Style\RuleLanguage::from($value) : parent::assignMember($name, $value),
+            'custom_instructions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->custom_instructions = new \DeepLSDK\Collections\CustomInstructionArray(\SDKGenerator\Runtime\Hydrator::models($value, \DeepLSDK\DTOs\CustomInstruction::class)) : parent::assignMember($name, $value),
+            'language' => is_string($value) ? $this->language = \DeepLSDK\Enums\RuleLanguageEnum::from($value) : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'style_id' => is_string($value) ? $this->style_id = $value : parent::assignMember($name, $value),
             'updated_time' => is_string($value) ? $this->updated_time = $value : parent::assignMember($name, $value),

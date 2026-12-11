@@ -25,13 +25,13 @@ final class PatchSpokenTermsParameters extends \SDKGenerator\Runtime\DTO
     /**
      * Term lists to merge with existing lists.
      */
-    public \DeepLSDK\Collections\Create\SpokenTermsParameters\TermListsCollection $term_lists;
+    public \DeepLSDK\Collections\SpokenTerms\ListInputArray $term_lists;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'term_lists' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->term_lists = new \DeepLSDK\Collections\Create\SpokenTermsParameters\TermListsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \DeepLSDK\DTOs\SpokenTerms\ListInput::class)) : parent::assignMember($name, $value),
+            'term_lists' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->term_lists = new \DeepLSDK\Collections\SpokenTerms\ListInputArray(\SDKGenerator\Runtime\Hydrator::models($value, \DeepLSDK\DTOs\SpokenTerms\ListInput::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -36,7 +36,7 @@ final class Request extends \SDKGenerator\Runtime\DTO
             $this->content_length = $value;
         }
     }
-    public \DeepLSDK\Enums\Voice\TranslateJobSourceContentType $content_type;
+    public \DeepLSDK\Enums\TranslateJobSourceContentTypeEnum $content_type;
     /**
      * The file name of the source audio file.
      * Example: "podcast-episode-42.mp3"
@@ -52,7 +52,7 @@ final class Request extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'content_length' => is_int($value) ? $this->content_length = $value : parent::assignMember($name, $value),
-            'content_type' => is_string($value) ? $this->content_type = \DeepLSDK\Enums\Voice\TranslateJobSourceContentType::from($value) : parent::assignMember($name, $value),
+            'content_type' => is_string($value) ? $this->content_type = \DeepLSDK\Enums\TranslateJobSourceContentTypeEnum::from($value) : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

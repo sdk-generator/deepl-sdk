@@ -48,7 +48,7 @@ final class JobResult extends \SDKGenerator\Runtime\DTO
      *  * `expired` - the job is too old to act on; create a new one
      * Example: "completed"
      */
-    public \DeepLSDK\Enums\TranslationMemory\JobResult\StatusEnum $status;
+    public \DeepLSDK\Enums\Status\JobResultEnum $status;
     /**
      * Extra context for states that need you to act. Present only when there is something to do.
      */
@@ -65,7 +65,7 @@ final class JobResult extends \SDKGenerator\Runtime\DTO
             'download_url' => is_string($value) ? $this->download_url = $value : parent::assignMember($name, $value),
             'expires_at' => is_string($value) ? $this->expires_at = $value : parent::assignMember($name, $value),
             'skipped_segment_count' => is_int($value) ? $this->skipped_segment_count = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \DeepLSDK\Enums\TranslationMemory\JobResult\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \DeepLSDK\Enums\Status\JobResultEnum::from($value) : parent::assignMember($name, $value),
             'translation_memory_id' => is_string($value) ? $this->translation_memory_id = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

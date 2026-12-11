@@ -6,25 +6,14 @@ namespace DeepLSDK\Params\Query\V1\Jobs\Voice\Translate;
 
 final class Post extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'include' => 'include_',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'include' => 'multi',
     ];
 
-    protected const array PROPERTY_MAP = [
-        'include' => 'include_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'include_' => 'include',
-    ];
-
     protected const array VALIDATION = [
-        'include_' => [
+        'include' => [
             'items' => [
                 'type' => 'string',
                 'rules' => [
@@ -37,15 +26,15 @@ final class Post extends \SDKGenerator\Runtime\QueryParams
     ];
 
     /** @var list<string>|null */
-    public ?array $include_;
+    public ?array $include;
 
     /**
-     * @param list<string>|null|\SDKGenerator\Runtime\Omitted $include_
+     * @param list<string>|null|\SDKGenerator\Runtime\Omitted $include
      */
-    public function __construct(array|null|\SDKGenerator\Runtime\Omitted $include_ = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(array|null|\SDKGenerator\Runtime\Omitted $include = \SDKGenerator\Runtime\Omitted::Value)
     {
-        if ($include_ !== \SDKGenerator\Runtime\Omitted::Value) {
-            $this->include_ = $include_;
+        if ($include !== \SDKGenerator\Runtime\Omitted::Value) {
+            $this->include = $include;
         }
         $this->validateLevel('request');
     }

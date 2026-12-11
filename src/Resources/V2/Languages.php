@@ -14,17 +14,6 @@ final class Languages extends \DeepLSDK\Client
                 'auth_header' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            403 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            404 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            413 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            429 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            456 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            500 => null,
-            504 => null,
-            529 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\DeepLSDK\\DTOs\\ErrorResponse',
@@ -63,7 +52,7 @@ final class Languages extends \DeepLSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\DeepLSDK\\Collections\\V2\\Languages\\Get\\LanguagesCollection',
+        'responseType' => '\\DeepLSDK\\Collections\\Responses\\V2\\Languages\\Get\\LanguagesResponseArray',
         'responseHeaders' => [
             200 => [
                 'X-Trace-ID' => [
@@ -82,9 +71,9 @@ final class Languages extends \DeepLSDK\Client
      *
      * @deprecated
      */
-    public function get(?\DeepLSDK\Params\Query\V2\Languages\Get $query = null): \DeepLSDK\Collections\V2\Languages\Get\LanguagesCollection
+    public function get(?\DeepLSDK\Params\Query\V2\Languages\Get $query = null): \DeepLSDK\Collections\Responses\V2\Languages\Get\LanguagesResponseArray
     {
-        /** @var \DeepLSDK\Collections\V2\Languages\Get\LanguagesCollection $result */
+        /** @var \DeepLSDK\Collections\Responses\V2\Languages\Get\LanguagesResponseArray $result */
         $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }

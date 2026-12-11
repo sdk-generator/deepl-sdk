@@ -6,7 +6,7 @@ namespace DeepLSDK\Responses\V3\StyleProfiles;
 
 final class Get extends \SDKGenerator\Runtime\DTO
 {
-    public \DeepLSDK\Collections\V3\StyleProfiles\Get\StyleProfilesCollection $style_profiles;
+    public \DeepLSDK\Collections\Style\ProfileArray $style_profiles;
     /**
      * The total number of style profiles available to the account.
      * Example: 2
@@ -16,7 +16,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'style_profiles' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->style_profiles = new \DeepLSDK\Collections\V3\StyleProfiles\Get\StyleProfilesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \DeepLSDK\DTOs\Style\Profile::class)) : parent::assignMember($name, $value),
+            'style_profiles' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->style_profiles = new \DeepLSDK\Collections\Style\ProfileArray(\SDKGenerator\Runtime\Hydrator::models($value, \DeepLSDK\DTOs\Style\Profile::class)) : parent::assignMember($name, $value),
             'total_count' => is_int($value) ? $this->total_count = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
