@@ -22,11 +22,11 @@ final class Segment extends \SDKGenerator\Runtime\DTO
     /**
      * Glossary term pairs applied to this segment when the document was translated, so you can tell which customizations were in play where an issue was reported. Omitted when no term pair was applied.
      */
-    public \DeepLSDK\Collections\QualityEvaluation\Segment\TermPairsCollection $applied_glossary_term_pairs;
+    public \DeepLSDK\Collections\QualityEvaluation\AppliedGlossaryTermPairArray $applied_glossary_term_pairs;
     /**
      * Quality issues identified in this segment. Empty if no issues were found.
      */
-    public \DeepLSDK\Collections\QualityEvaluation\Segment\ErrorsCollection $errors;
+    public \DeepLSDK\Collections\QualityEvaluation\IssueArray $errors;
     /**
      * Zero-based index of this segment within the document, in reading order.
      * Example: 0
@@ -57,8 +57,8 @@ final class Segment extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'applied_glossary_term_pairs' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->applied_glossary_term_pairs = new \DeepLSDK\Collections\QualityEvaluation\Segment\TermPairsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \DeepLSDK\DTOs\QualityEvaluation\AppliedGlossaryTermPair::class)) : parent::assignMember($name, $value),
-            'errors' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->errors = new \DeepLSDK\Collections\QualityEvaluation\Segment\ErrorsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \DeepLSDK\DTOs\QualityEvaluation\Issue::class)) : parent::assignMember($name, $value),
+            'applied_glossary_term_pairs' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->applied_glossary_term_pairs = new \DeepLSDK\Collections\QualityEvaluation\AppliedGlossaryTermPairArray(\SDKGenerator\Runtime\Hydrator::models($value, \DeepLSDK\DTOs\QualityEvaluation\AppliedGlossaryTermPair::class)) : parent::assignMember($name, $value),
+            'errors' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->errors = new \DeepLSDK\Collections\QualityEvaluation\IssueArray(\SDKGenerator\Runtime\Hydrator::models($value, \DeepLSDK\DTOs\QualityEvaluation\Issue::class)) : parent::assignMember($name, $value),
             'segment_index' => is_int($value) ? $this->segment_index = $value : parent::assignMember($name, $value),
             'segment_score' => is_float($value) ? $this->segment_score = $value : parent::assignMember($name, $value),
             'source' => is_string($value) ? $this->source = $value : parent::assignMember($name, $value),

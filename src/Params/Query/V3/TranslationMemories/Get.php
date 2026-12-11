@@ -6,12 +6,7 @@ namespace DeepLSDK\Params\Query\V3\TranslationMemories;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'page' => 'page',
-            'page_size' => 'page_size',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array VALIDATION = [
         'page_size' => [

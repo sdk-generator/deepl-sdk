@@ -41,7 +41,7 @@ final class Segment extends \SDKGenerator\Runtime\DTO
     /**
      * The translations of this source segment, one per target language.
      */
-    public \DeepLSDK\Collections\TranslationMemory\Segment\TargetsCollection $targets;
+    public \DeepLSDK\Collections\TranslationMemory\TargetSegmentArray $targets;
     /**
      * The time the segment was last changed, in the ISO 8601-1:2019 format.
      * Example: "2026-04-01T16:34:25.223Z"
@@ -56,7 +56,7 @@ final class Segment extends \SDKGenerator\Runtime\DTO
             'last_used_time' => is_string($value) ? $this->last_used_time = $value : parent::assignMember($name, $value),
             'source_segment_id' => is_string($value) ? $this->source_segment_id = $value : parent::assignMember($name, $value),
             'source_text' => is_string($value) ? $this->source_text = $value : parent::assignMember($name, $value),
-            'targets' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->targets = new \DeepLSDK\Collections\TranslationMemory\Segment\TargetsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \DeepLSDK\DTOs\TranslationMemory\TargetSegment::class)) : parent::assignMember($name, $value),
+            'targets' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->targets = new \DeepLSDK\Collections\TranslationMemory\TargetSegmentArray(\SDKGenerator\Runtime\Hydrator::models($value, \DeepLSDK\DTOs\TranslationMemory\TargetSegment::class)) : parent::assignMember($name, $value),
             'updated_time' => is_string($value) ? $this->updated_time = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

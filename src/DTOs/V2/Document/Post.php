@@ -81,7 +81,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
      * The name of the uploaded file. Can be used as an alternative to including the file name in the file part's content disposition.
      */
     public string $filename;
-    public \DeepLSDK\Enums\Formality $formality;
+    public \DeepLSDK\Enums\Formality\FormalityEnum $formality;
     /**
      * A unique ID assigned to a glossary. To check glossary support for a language pair, call `GET /v3/languages?resource=translate_document` and verify the `glossary` feature key is present on both the source and target language.
      *
@@ -100,7 +100,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
      *
      * Cannot be used together with `glossary_id`.
      */
-    public \DeepLSDK\Collections\StringCollection $glossary_ids {
+    public \TypedArray\StringArray $glossary_ids {
         set {
             $this->assigning('glossary_ids', $value);
             $this->glossary_ids = $value;
@@ -185,9 +185,9 @@ final class Post extends \SDKGenerator\Runtime\DTO
             'enable_quality_evaluation' => is_bool($value) ? $this->enable_quality_evaluation = $value : parent::assignMember($name, $value),
             'enable_watermark' => is_bool($value) ? $this->enable_watermark = $value : parent::assignMember($name, $value),
             'filename' => is_string($value) ? $this->filename = $value : parent::assignMember($name, $value),
-            'formality' => is_string($value) ? $this->formality = \DeepLSDK\Enums\Formality::from($value) : parent::assignMember($name, $value),
+            'formality' => is_string($value) ? $this->formality = \DeepLSDK\Enums\Formality\FormalityEnum::from($value) : parent::assignMember($name, $value),
             'glossary_id' => is_string($value) ? $this->glossary_id = $value : parent::assignMember($name, $value),
-            'glossary_ids' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->glossary_ids = new \DeepLSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'glossary_ids' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->glossary_ids = $list : parent::assignMember($name, $value),
             'input_conversion_options' => is_string($value) ? $this->input_conversion_options = $value : parent::assignMember($name, $value),
             'output_format' => is_string($value) ? $this->output_format = $value : parent::assignMember($name, $value),
             'source_lang' => is_string($value) ? $this->source_lang = $value : parent::assignMember($name, $value),

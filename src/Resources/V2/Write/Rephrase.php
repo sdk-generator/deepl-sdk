@@ -14,16 +14,6 @@ final class Rephrase extends \DeepLSDK\Client
                 'auth_header' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            403 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            413 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            415 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            429 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            456 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            500 => null,
-            504 => null,
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\DeepLSDK\\DTOs\\ErrorResponse',

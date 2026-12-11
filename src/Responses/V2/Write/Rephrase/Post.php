@@ -12,7 +12,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \DeepLSDK\Collections\V2\Write\Rephrase\Post\RephraseImprovementsCollection $improvements {
+    public \DeepLSDK\Collections\Responses\V2\Write\Rephrase\Post\RephraseImprovementsResponseArray $improvements {
         set {
             $this->assigning('improvements', $value);
             $this->improvements = $value;

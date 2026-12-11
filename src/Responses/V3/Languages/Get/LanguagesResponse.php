@@ -38,7 +38,7 @@ final class LanguagesResponse extends \SDKGenerator\Runtime\DTO
      * Availability status of this language.
      * Example: "stable"
      */
-    public \DeepLSDK\Enums\V3\Languages\Get\ResponseItem\ResponseItemStatusEnum $status;
+    public \DeepLSDK\Enums\Status\FeaturesValueEnum $status;
     /**
      * Whether this language can be used as a source language with the specified resource.
      */
@@ -51,9 +51,10 @@ final class LanguagesResponse extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
+            'features' => $value instanceof \stdClass ? $this->features = new \DeepLSDK\Responses\V3\Languages\Get\ResponseItem\FeaturesMapResponse($value) : parent::assignMember($name, $value),
             'lang' => is_string($value) ? $this->lang = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \DeepLSDK\Enums\V3\Languages\Get\ResponseItem\ResponseItemStatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \DeepLSDK\Enums\Status\FeaturesValueEnum::from($value) : parent::assignMember($name, $value),
             'usable_as_source' => is_bool($value) ? $this->usable_as_source = $value : parent::assignMember($name, $value),
             'usable_as_target' => is_bool($value) ? $this->usable_as_target = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

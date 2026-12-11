@@ -27,7 +27,7 @@ final class ProductsDTO extends \SDKGenerator\Runtime\DTO
      * The billing unit for this product type.
      * Example: "characters"
      */
-    public \DeepLSDK\Enums\UsageResponse\ProductsItem\BillingUnitEnum $billing_unit;
+    public \DeepLSDK\Enums\BillingUnitEnum $billing_unit;
     /**
      * Use account_unit_count instead. Total characters used for this product in the current period."
      * Example: 5643
@@ -47,7 +47,7 @@ final class ProductsDTO extends \SDKGenerator\Runtime\DTO
             'account_unit_count' => is_int($value) ? $this->account_unit_count = $value : parent::assignMember($name, $value),
             'api_key_character_count' => is_int($value) ? $this->api_key_character_count = $value : parent::assignMember($name, $value),
             'api_key_unit_count' => is_int($value) ? $this->api_key_unit_count = $value : parent::assignMember($name, $value),
-            'billing_unit' => is_string($value) ? $this->billing_unit = \DeepLSDK\Enums\UsageResponse\ProductsItem\BillingUnitEnum::from($value) : parent::assignMember($name, $value),
+            'billing_unit' => is_string($value) ? $this->billing_unit = \DeepLSDK\Enums\BillingUnitEnum::from($value) : parent::assignMember($name, $value),
             'character_count' => is_int($value) ? $this->character_count = $value : parent::assignMember($name, $value),
             'product_type' => is_string($value) ? $this->product_type = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

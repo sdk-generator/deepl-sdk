@@ -18,7 +18,7 @@ final class AppliedGlossaryTermPair extends \SDKGenerator\Runtime\DTO
     /**
      * Spans in `target` where the target term was applied, using the same convention as `source_spans` and `target_spans`. See [Span ranges](/api-reference/quality-evaluations/poll#span-ranges).
      */
-    public \DeepLSDK\Collections\QualityEvaluation\AppliedGlossaryTermPair\RangesCollection $ranges;
+    public \DeepLSDK\Collections\QualityEvaluation\SpanArray $ranges;
     /**
      * The source term, as defined in the glossary.
      * Example: "forecast"
@@ -33,7 +33,7 @@ final class AppliedGlossaryTermPair extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'ranges' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->ranges = new \DeepLSDK\Collections\QualityEvaluation\AppliedGlossaryTermPair\RangesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \DeepLSDK\DTOs\QualityEvaluation\Span::class)) : parent::assignMember($name, $value),
+            'ranges' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->ranges = new \DeepLSDK\Collections\QualityEvaluation\SpanArray(\SDKGenerator\Runtime\Hydrator::models($value, \DeepLSDK\DTOs\QualityEvaluation\Span::class)) : parent::assignMember($name, $value),
             'source_term' => is_string($value) ? $this->source_term = $value : parent::assignMember($name, $value),
             'target_term' => is_string($value) ? $this->target_term = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

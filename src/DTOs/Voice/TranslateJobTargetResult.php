@@ -34,15 +34,16 @@ final class TranslateJobTargetResult extends \SDKGenerator\Runtime\DTO
      * Format: uri
      */
     public string $signed_download_url;
-    public \DeepLSDK\Enums\ResultStatus $status;
+    public \DeepLSDK\Enums\ResultStatusEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'download_url' => is_string($value) ? $this->download_url = $value : parent::assignMember($name, $value),
+            'error' => $value instanceof \stdClass ? $this->error = new \DeepLSDK\DTOs\Voice\TranslateJobTargetResult\ErrorDTO($value) : parent::assignMember($name, $value),
             'signature' => is_string($value) ? $this->signature = $value : parent::assignMember($name, $value),
             'signed_download_url' => is_string($value) ? $this->signed_download_url = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \DeepLSDK\Enums\ResultStatus::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \DeepLSDK\Enums\ResultStatusEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -14,14 +14,6 @@ final class Languages extends \DeepLSDK\Client
                 'auth_header' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            401 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            403 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            429 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            500 => null,
-            503 => null,
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\DeepLSDK\\DTOs\\ErrorResponse',
@@ -48,7 +40,7 @@ final class Languages extends \DeepLSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\DeepLSDK\\Collections\\V3\\Languages\\Get\\LanguagesCollection',
+        'responseType' => '\\DeepLSDK\\Collections\\Responses\\V3\\Languages\\Get\\LanguagesResponseArray',
         'responseHeaders' => [
             200 => [
                 'X-Trace-ID' => [
@@ -65,12 +57,12 @@ final class Languages extends \DeepLSDK\Client
      * be used as a source language, a target language, or both, along with the features it supports for that
      * resource.
      */
-    public function get(?\DeepLSDK\Params\Query\V3\Languages\Get $query = null): \DeepLSDK\Collections\V3\Languages\Get\LanguagesCollection
+    public function get(?\DeepLSDK\Params\Query\V3\Languages\Get $query = null): \DeepLSDK\Collections\Responses\V3\Languages\Get\LanguagesResponseArray
     {
         if ($query === null) {
             throw new \InvalidArgumentException('Required query parameters are absent.');
         }
-        /** @var \DeepLSDK\Collections\V3\Languages\Get\LanguagesCollection $result */
+        /** @var \DeepLSDK\Collections\Responses\V3\Languages\Get\LanguagesResponseArray $result */
         $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }

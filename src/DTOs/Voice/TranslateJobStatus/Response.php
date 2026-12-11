@@ -43,12 +43,12 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * Per-target processing results, in the same order as the `targets` array.
      */
-    public \DeepLSDK\Collections\Voice\TranslateJobStatus\Response\ResultsCollection $results;
+    public \DeepLSDK\Collections\Voice\TranslateJobTargetResultArray $results;
     public \DeepLSDK\DTOs\Job\SourceFile\Response $source_file;
     /**
      * The translation targets as specified in the create request.
      */
-    public \DeepLSDK\Collections\Voice\TranslateJobStatus\Response\TargetsCollection $targets;
+    public \DeepLSDK\Collections\Voice\TranslateJobTarget\ResponseArray $targets;
     /**
      * When the job was last updated (ISO 8601).
      * Format: date-time
@@ -64,9 +64,9 @@ final class Response extends \SDKGenerator\Runtime\DTO
             'operation' => is_string($value) ? $this->operation = $value : parent::assignMember($name, $value),
             'parameters' => $value instanceof \stdClass ? $this->parameters = new \DeepLSDK\DTOs\Voice\TranslateJobParameters\Response($value) : parent::assignMember($name, $value),
             'product' => is_string($value) ? $this->product = $value : parent::assignMember($name, $value),
-            'results' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->results = new \DeepLSDK\Collections\Voice\TranslateJobStatus\Response\ResultsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \DeepLSDK\DTOs\Voice\TranslateJobTargetResult::class)) : parent::assignMember($name, $value),
+            'results' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->results = new \DeepLSDK\Collections\Voice\TranslateJobTargetResultArray(\SDKGenerator\Runtime\Hydrator::models($value, \DeepLSDK\DTOs\Voice\TranslateJobTargetResult::class)) : parent::assignMember($name, $value),
             'source_file' => $value instanceof \stdClass ? $this->source_file = new \DeepLSDK\DTOs\Job\SourceFile\Response($value) : parent::assignMember($name, $value),
-            'targets' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->targets = new \DeepLSDK\Collections\Voice\TranslateJobStatus\Response\TargetsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \DeepLSDK\DTOs\Voice\TranslateJobTarget\Response::class)) : parent::assignMember($name, $value),
+            'targets' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->targets = new \DeepLSDK\Collections\Voice\TranslateJobTarget\ResponseArray(\SDKGenerator\Runtime\Hydrator::models($value, \DeepLSDK\DTOs\Voice\TranslateJobTarget\Response::class)) : parent::assignMember($name, $value),
             'updated_at' => is_string($value) ? $this->updated_at = $value : parent::assignMember($name, $value),
             'usage' => $value instanceof \stdClass ? $this->usage = new \DeepLSDK\DTOs\Job\Usage($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

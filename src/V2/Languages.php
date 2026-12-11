@@ -16,7 +16,7 @@ final class Languages extends \DeepLSDK\DeepLAPIDocumentationSDK
      *
      * @deprecated
      */
-    public static function get(?\DeepLSDK\Params\Query\V2\Languages\Get $query = null): \DeepLSDK\Collections\V2\Languages\Get\LanguagesCollection
+    public static function get(?\DeepLSDK\Params\Query\V2\Languages\Get $query = null): \DeepLSDK\Collections\Responses\V2\Languages\Get\LanguagesResponseArray
     {
         return self::client()->resource(\DeepLSDK\Resources\V2\Languages::class)->get($query);
     }

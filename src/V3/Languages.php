@@ -14,7 +14,7 @@ final class Languages extends \DeepLSDK\DeepLAPIDocumentationSDK
      * be used as a source language, a target language, or both, along with the features it supports for that
      * resource.
      */
-    public static function get(?\DeepLSDK\Params\Query\V3\Languages\Get $query = null): \DeepLSDK\Collections\V3\Languages\Get\LanguagesCollection
+    public static function get(?\DeepLSDK\Params\Query\V3\Languages\Get $query = null): \DeepLSDK\Collections\Responses\V3\Languages\Get\LanguagesResponseArray
     {
         return self::client()->resource(\DeepLSDK\Resources\V3\Languages::class)->get($query);
     }

@@ -25,7 +25,7 @@ final class SpokenTerms extends \SDKGenerator\Runtime\DTO
     /**
      * List of term lists contained in this collection.
      */
-    public \DeepLSDK\Collections\SpokenTerms\TermListsCollection $term_lists;
+    public \DeepLSDK\Collections\SpokenTermsListArray $term_lists;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -33,7 +33,7 @@ final class SpokenTerms extends \SDKGenerator\Runtime\DTO
             'creation_time' => is_string($value) ? $this->creation_time = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'spoken_terms_id' => is_string($value) ? $this->spoken_terms_id = $value : parent::assignMember($name, $value),
-            'term_lists' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->term_lists = new \DeepLSDK\Collections\SpokenTerms\TermListsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \DeepLSDK\DTOs\SpokenTermsList::class)) : parent::assignMember($name, $value),
+            'term_lists' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->term_lists = new \DeepLSDK\Collections\SpokenTermsListArray(\SDKGenerator\Runtime\Hydrator::models($value, \DeepLSDK\DTOs\SpokenTermsList::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -18,13 +18,13 @@ final class Processing extends \SDKGenerator\Runtime\DTO
     /**
      * Example: "processing"
      */
-    public \DeepLSDK\Enums\QualityEvaluation\Processing\StatusEnum $status;
+    public \DeepLSDK\Enums\Status\EvaluationProcessingEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'job_id' => is_string($value) ? $this->job_id = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \DeepLSDK\Enums\QualityEvaluation\Processing\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \DeepLSDK\Enums\Status\EvaluationProcessingEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

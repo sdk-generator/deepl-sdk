@@ -12,7 +12,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \DeepLSDK\Collections\V2\Translate\Post\TranslateTranslationsCollection $translations {
+    public \DeepLSDK\Collections\Responses\V2\Translate\Post\TranslateTranslationsResponseArray $translations {
         set {
             $this->assigning('translations', $value);
             $this->translations = $value;

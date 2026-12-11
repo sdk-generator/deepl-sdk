@@ -13,7 +13,7 @@ final class DeveloperKeys extends \DeepLSDK\DeepLAPIDocumentationSDK
      * List every developer key in your organization, including labels, creation and
      * deactivation timestamps, and any configured usage limits. Requires an Admin API key.
      */
-    public static function get(): \DeepLSDK\Collections\V2\Admin\DeveloperKeys\Get\AdminDeveloperKeysCollection
+    public static function get(): \DeepLSDK\Collections\ApiKeyArray
     {
         return self::client()->resource(\DeepLSDK\Resources\V2\Admin\DeveloperKeys::class)->get();
     }

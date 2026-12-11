@@ -14,14 +14,6 @@ final class Resources extends \DeepLSDK\Client
                 'auth_header' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            401 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            403 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            429 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            500 => null,
-            503 => null,
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\DeepLSDK\\DTOs\\ErrorResponse',
@@ -48,7 +40,7 @@ final class Resources extends \DeepLSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\DeepLSDK\\Collections\\V3\\Languages\\Resources\\Get\\LanguagesResourcesCollection',
+        'responseType' => '\\DeepLSDK\\Collections\\Responses\\V3\\Languages\\Resources\\Get\\LanguagesResourcesResponseArray',
         'responseHeaders' => [
             200 => [
                 'X-Trace-ID' => [
@@ -68,9 +60,9 @@ final class Resources extends \DeepLSDK\Client
      * This allows clients to determine feature availability for a language pair by checking the
      * appropriate language's `features` object returned by `GET /v3/languages`.
      */
-    public function get(): \DeepLSDK\Collections\V3\Languages\Resources\Get\LanguagesResourcesCollection
+    public function get(): \DeepLSDK\Collections\Responses\V3\Languages\Resources\Get\LanguagesResourcesResponseArray
     {
-        /** @var \DeepLSDK\Collections\V3\Languages\Resources\Get\LanguagesResourcesCollection $result */
+        /** @var \DeepLSDK\Collections\Responses\V3\Languages\Resources\Get\LanguagesResourcesResponseArray $result */
         $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }

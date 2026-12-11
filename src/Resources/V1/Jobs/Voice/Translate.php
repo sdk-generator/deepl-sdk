@@ -17,12 +17,6 @@ final class Translate extends \DeepLSDK\Client
         'success' => [
             201,
         ],
-        'errors' => [
-            400 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            401 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            403 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            429 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\DeepLSDK\\DTOs\\ErrorResponse',
@@ -69,11 +63,6 @@ final class Translate extends \DeepLSDK\Client
             [
                 'auth_header' => [],
             ],
-        ],
-        'errors' => [
-            401 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            404 => '\\DeepLSDK\\DTOs\\ErrorResponse',
-            429 => '\\DeepLSDK\\DTOs\\ErrorResponse',
         ],
         'errorResponses' => [
             401 => [

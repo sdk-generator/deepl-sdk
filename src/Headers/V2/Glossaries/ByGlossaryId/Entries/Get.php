@@ -6,11 +6,7 @@ namespace DeepLSDK\Headers\V2\Glossaries\ByGlossaryId\Entries;
 
 final class Get extends \SDKGenerator\Runtime\Headers
 {
-    public const array OPERATION_FIELDS = [
-        'header' => [
-            'Accept' => 'Accept',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $Accept;
 

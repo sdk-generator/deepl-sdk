@@ -18,7 +18,7 @@ final class MultilingualGlossary extends \SDKGenerator\Runtime\DTO
      * List of dictionaries contained in this glossary.
      * Each dictionary contains a source and target language, as well as pairs of source and target entries.
      */
-    public \DeepLSDK\Collections\Create\MultilingualGlossaryParameters\DictionariesCollection $dictionaries;
+    public \DeepLSDK\Collections\Glossary\DictionaryArray $dictionaries;
     /**
      * A unique ID assigned to a glossary.
      */
@@ -32,7 +32,7 @@ final class MultilingualGlossary extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'creation_time' => is_string($value) ? $this->creation_time = $value : parent::assignMember($name, $value),
-            'dictionaries' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->dictionaries = new \DeepLSDK\Collections\Create\MultilingualGlossaryParameters\DictionariesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \DeepLSDK\DTOs\Glossary\Dictionary::class)) : parent::assignMember($name, $value),
+            'dictionaries' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->dictionaries = new \DeepLSDK\Collections\Glossary\DictionaryArray(\SDKGenerator\Runtime\Hydrator::models($value, \DeepLSDK\DTOs\Glossary\Dictionary::class)) : parent::assignMember($name, $value),
             'glossary_id' => is_string($value) ? $this->glossary_id = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

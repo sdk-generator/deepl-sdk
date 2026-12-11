@@ -36,7 +36,7 @@ final class Job extends \SDKGenerator\Runtime\DTO
      * Which kind of job this is.
      * Example: "import"
      */
-    public \DeepLSDK\Enums\TranslationMemory\Job\OperationEnum $operation;
+    public \DeepLSDK\Enums\OperationEnum $operation;
     /**
      * The parameters the job was created with. Import jobs report `display_name`; export jobs report
      * `translation_memory_id`.
@@ -51,7 +51,7 @@ final class Job extends \SDKGenerator\Runtime\DTO
      * The job's outcome. This array always holds exactly one entry. It is an array so that jobs
      * producing multiple outputs can be represented without a breaking change.
      */
-    public \DeepLSDK\Collections\TranslationMemory\Job\ResultsCollection $results;
+    public \DeepLSDK\Collections\TranslationMemory\JobResultArray $results;
     /**
      * The file declared when the import job was created. Omitted for export jobs.
      */
@@ -68,9 +68,9 @@ final class Job extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'creation_time' => is_string($value) ? $this->creation_time = $value : parent::assignMember($name, $value),
             'job_id' => is_string($value) ? $this->job_id = $value : parent::assignMember($name, $value),
-            'operation' => is_string($value) ? $this->operation = \DeepLSDK\Enums\TranslationMemory\Job\OperationEnum::from($value) : parent::assignMember($name, $value),
+            'operation' => is_string($value) ? $this->operation = \DeepLSDK\Enums\OperationEnum::from($value) : parent::assignMember($name, $value),
             'product' => is_string($value) ? $this->product = $value : parent::assignMember($name, $value),
-            'results' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->results = new \DeepLSDK\Collections\TranslationMemory\Job\ResultsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \DeepLSDK\DTOs\TranslationMemory\JobResult::class)) : parent::assignMember($name, $value),
+            'results' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->results = new \DeepLSDK\Collections\TranslationMemory\JobResultArray(\SDKGenerator\Runtime\Hydrator::models($value, \DeepLSDK\DTOs\TranslationMemory\JobResult::class)) : parent::assignMember($name, $value),
             'updated_time' => is_string($value) ? $this->updated_time = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

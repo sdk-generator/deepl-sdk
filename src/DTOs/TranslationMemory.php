@@ -30,12 +30,12 @@ final class TranslationMemory extends \SDKGenerator\Runtime\DTO
      * Example: 34
      */
     public int $segment_count;
-    public \DeepLSDK\Enums\TranslationMemory\SourceLanguage $source_language;
+    public \DeepLSDK\Enums\SourceLanguage\TranslationMemoryEnum $source_language;
     /**
      * The list of target languages available in the translation memory.
      * Example: ["es","de"]
      */
-    public \DeepLSDK\Collections\TranslationMemory\TargetLanguagesCollection $target_languages;
+    public \DeepLSDK\Collections\TargetLanguage\TranslationMemoryEnumArray $target_languages;
     /**
      * A unique ID assigned to a translation memory.
      * Format: uuid
@@ -54,7 +54,7 @@ final class TranslationMemory extends \SDKGenerator\Runtime\DTO
             'creation_time' => is_string($value) ? $this->creation_time = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'segment_count' => is_int($value) ? $this->segment_count = $value : parent::assignMember($name, $value),
-            'source_language' => is_string($value) ? $this->source_language = \DeepLSDK\Enums\TranslationMemory\SourceLanguage::from($value) : parent::assignMember($name, $value),
+            'source_language' => is_string($value) ? $this->source_language = \DeepLSDK\Enums\SourceLanguage\TranslationMemoryEnum::from($value) : parent::assignMember($name, $value),
             'translation_memory_id' => is_string($value) ? $this->translation_memory_id = $value : parent::assignMember($name, $value),
             'updated_time' => is_string($value) ? $this->updated_time = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

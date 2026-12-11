@@ -27,23 +27,23 @@ final class GlossaryParameters extends \SDKGenerator\Runtime\DTO
      * See [Supported Glossary Formats](/docs/customize/managing-glossaries#entry-formats) for details about each format.
      * Example: "tsv"
      */
-    public \DeepLSDK\Enums\Create\GlossaryParameters\EntriesFormatEnum $entries_format;
+    public \DeepLSDK\Enums\EntriesFormatEnum $entries_format;
     /**
      * Name to be associated with the glossary.
      * Example: "My Glossary"
      */
     public string $name;
-    public \DeepLSDK\Enums\Glossary\SourceLanguage $source_lang;
-    public \DeepLSDK\Enums\Glossary\TargetLanguage $target_lang;
+    public \DeepLSDK\Enums\SourceLanguage\GlossaryEnum $source_lang;
+    public \DeepLSDK\Enums\SourceLanguage\GlossaryEnum $target_lang;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'entries' => is_string($value) ? $this->entries = $value : parent::assignMember($name, $value),
-            'entries_format' => is_string($value) ? $this->entries_format = \DeepLSDK\Enums\Create\GlossaryParameters\EntriesFormatEnum::from($value) : parent::assignMember($name, $value),
+            'entries_format' => is_string($value) ? $this->entries_format = \DeepLSDK\Enums\EntriesFormatEnum::from($value) : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'source_lang' => is_string($value) ? $this->source_lang = \DeepLSDK\Enums\Glossary\SourceLanguage::from($value) : parent::assignMember($name, $value),
-            'target_lang' => is_string($value) ? $this->target_lang = \DeepLSDK\Enums\Glossary\TargetLanguage::from($value) : parent::assignMember($name, $value),
+            'source_lang' => is_string($value) ? $this->source_lang = \DeepLSDK\Enums\SourceLanguage\GlossaryEnum::from($value) : parent::assignMember($name, $value),
+            'target_lang' => is_string($value) ? $this->target_lang = \DeepLSDK\Enums\SourceLanguage\GlossaryEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

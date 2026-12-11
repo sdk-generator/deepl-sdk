@@ -17,7 +17,7 @@ final class Resources extends \DeepLSDK\DeepLAPIDocumentationSDK
      * This allows clients to determine feature availability for a language pair by checking the
      * appropriate language's `features` object returned by `GET /v3/languages`.
      */
-    public static function get(): \DeepLSDK\Collections\V3\Languages\Resources\Get\LanguagesResourcesCollection
+    public static function get(): \DeepLSDK\Collections\Responses\V3\Languages\Resources\Get\LanguagesResourcesResponseArray
     {
         return self::client()->resource(\DeepLSDK\Resources\V3\Languages\Resources::class)->get();
     }

@@ -22,7 +22,7 @@ final class Request extends \SDKGenerator\Runtime\DTO
     /**
      * One or more translation targets. Each target produces a separate result.
      */
-    public \DeepLSDK\Collections\Voice\TranslateCreateJob\Request\TargetsCollection $targets {
+    public \DeepLSDK\Collections\Voice\TranslateJobTarget\RequestArray $targets {
         set {
             $this->assigning('targets', $value);
             $this->targets = $value;
@@ -34,7 +34,7 @@ final class Request extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'parameters' => $value instanceof \stdClass ? $this->parameters = new \DeepLSDK\DTOs\Voice\TranslateJobParameters\Request($value) : parent::assignMember($name, $value),
             'source_file' => $value instanceof \stdClass ? $this->source_file = new \DeepLSDK\DTOs\Job\SourceFile\Request($value) : parent::assignMember($name, $value),
-            'targets' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->targets = new \DeepLSDK\Collections\Voice\TranslateCreateJob\Request\TargetsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \DeepLSDK\DTOs\Voice\TranslateJobTarget\Request::class)) : parent::assignMember($name, $value),
+            'targets' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->targets = new \DeepLSDK\Collections\Voice\TranslateJobTarget\RequestArray(\SDKGenerator\Runtime\Hydrator::models($value, \DeepLSDK\DTOs\Voice\TranslateJobTarget\Request::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }
