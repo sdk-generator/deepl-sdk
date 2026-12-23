@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace DeepLSDK\Collections;
+
+use \DeepLSDK\DTO\MultilingualGlossaryEntries;
+use \TypedArray\TypedCollection;
+
+final class GetMultilingualGlossaryEntriesResponse200Dictionaries extends TypedCollection
+{
+    protected MultilingualGlossaryEntries $type;
+}

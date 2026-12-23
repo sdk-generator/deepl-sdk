@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace DeepLSDK\Enums;
+
+enum AbbreviationUsage: string
+{
+    case DoNotUseAbbreviations = 'do_not_use_abbreviations';
+    case DoNotUseAbbreviationsUnlessNecessary = 'do_not_use_abbreviations_unless_necessary';
+    case UseAbbreviations = 'use_abbreviations';
+    case UseAbbreviationsAsNeeded = 'use_abbreviations_as_needed';
+}
