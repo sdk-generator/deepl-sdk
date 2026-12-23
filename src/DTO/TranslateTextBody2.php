@@ -4,7 +4,10 @@ declare(strict_types=1);
 namespace DeepLSDK\DTO;
 
 use \DeepLSDK\Collections\Strings;
-use \DeepLSDK\Enums\{Formality, ModelType, OutlineDetectionOptionStr, SplitSentencesOption, TagHandlingOption};
+use \DeepLSDK\Enums\{
+    Formality, ModelType, OutlineDetectionOptionStr, PreserveFormattingOptionStr, SplitSentencesOption,
+    TagHandlingOption
+};
 use \SDKRuntime\Attributes\{Items, Range, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -29,7 +32,7 @@ final class TranslateTextBody2 extends DTO
 
     public OutlineDetectionOptionStr $outline_detection;
 
-    public OutlineDetectionOptionStr $preserve_formatting;
+    public PreserveFormattingOptionStr $preserve_formatting;
 
     public bool $show_billed_characters;
 

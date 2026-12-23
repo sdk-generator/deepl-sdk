@@ -8,7 +8,7 @@ use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
 use \DeepLSDK\DTO\{ErrorResponse, RephraseTextBody, RephraseTextResponse200};
-use \DeepLSDK\Enums\GetDocumentStatusContentType;
+use \DeepLSDK\Enums\RephraseTextContentType;
 use \DeepLSDK\Headers\RephraseTextResponse200Headers;
 use \Psr\Http\Message\ResponseInterface;
 use \SDKClient\Methods;
@@ -22,7 +22,7 @@ final class V2WriteRephraseApi extends DeepLSDK
      */
     public static function post(
         RephraseTextBody $body,
-        ?GetDocumentStatusContentType $contentType = null,
+        ?RephraseTextContentType $contentType = null,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,

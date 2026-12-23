@@ -7,8 +7,8 @@ use \DeepLSDK\Enums\{
     ApproximateNumbers, CurrencyFormat, DecimalNumbersLessThanOne, DecimalSeparator, DimensionsSeparator,
     EquationFormulaReference, KanjiNumbers, LargeNumberFormat, LargeSumsOfMoney, LargeSumsOfMoneyFormat,
     ListOfMeasurementsWithUnits, MathematicalExpressionSpacing, NumberFormat, NumberSeparator, NumbersOf5DigitsOrMore,
-    PercentageFormat, ReferenceToSymbol, SpellingOutUnits, TemperatureFormat, ThousandsSeparator, UnitsOfMeasureSpacing,
-    UseOfHiraganaAndKanji, WritingNumbers, ZeroFormat
+    NumbersUpTo4Digits, PercentageFormat, ReferenceToSymbol, SpellingOutUnits, TemperatureFormat, ThousandsSeparator,
+    UnitsOfMeasureSpacing, UseOfHiraganaAndKanji, WritingNumbers, ZeroFormat
 };
 use \SDKRuntime\Models\DTO;
 
@@ -44,7 +44,7 @@ final class ConfiguredRulesNumbers extends DTO
 
     public NumbersOf5DigitsOrMore $numbers_of_5_digits_or_more;
 
-    public NumbersOf5DigitsOrMore $numbers_up_to_4_digits;
+    public NumbersUpTo4Digits $numbers_up_to_4_digits;
 
     public PercentageFormat $percentage_format;
 

@@ -1,5 +1,17 @@
 # DeepL SDK for PHP: operations
 
+## Enum example
+
+For [`CreateGlossaryParameters`](../src/DTO/CreateGlossaryParameters.php), check that `entries_format` is set before comparing it with [`EntriesFormat`](../src/Enums/EntriesFormat.php). The following Runtime 4 example uses the wire value `csv`.
+
+```php
+use \DeepLSDK\Enums\EntriesFormat;
+
+$matches = isset($record->entries_format) && $record->entries_format === EntriesFormat::Csv;
+```
+
+## Published Runtime 3 operations
+
 66 operations. Each is a static method of a facade class (`DeepLSDK\...`); configure the SDK once with `DeepLAPIDocumentationSDK::configure()`, then call them. The same operations are available on a connection object: `Client::connect($configuration)->resource(ResourceClass::class)`.
 
 | Operation | HTTP | Path | Call |

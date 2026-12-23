@@ -7,10 +7,11 @@ use \DeepLSDK\Enums\{
     Abbreviations2, AddressingNonBinaryPeople, AddressingTheReader, Anglicisms, BinaryRepresentationOfGender,
     ComplexSentences, CountryNames, DeclarativeEndings, DefaultFirstPersonPronoun, DefaultSecondPersonPronoun,
     DirectionalLanguage, DoubleNegatives, Formality2, GenderNeutralLanguageReadability, GenderUnspecified,
-    GenderUnspecifiedOrMixed, InflectedWordsMasculineNounAgreement, InstructionsStyle, MixingStyles, ModalVerbs,
-    PersonalVsImpersonalStyle, PositiveVsNegativeLanguage, ProximityAgreement, ReaderActionRequired,
-    RedundantIntroductoryPhrases, RedundantPhrases, ReferringToNonBinaryPeople, ShortVsLongWords,
-    SimpleWordsAndSentences, SpaceBetweenArabicNumeralsAndUnit, TextPositionReferences, Tone, VerbalVsNominalStyle
+    GenderUnspecifiedOrMixed, IdiomsColloquialismsAndCultureSpecificReferences, InflectedWordsMasculineNounAgreement,
+    InstructionsStyle, MixingStyles, ModalVerbs, PersonalVsImpersonalStyle, PositiveVsNegativeLanguage,
+    ProximityAgreement, ReaderActionRequired, RedundantIntroductoryPhrases, RedundantPhrases,
+    ReferringToNonBinaryPeople, ShortVsLongWords, SimpleWordsAndSentences, TextPositionReferences, Tone,
+    VerbalVsNominalStyle
 };
 use \SDKRuntime\Models\DTO;
 
@@ -48,7 +49,7 @@ final class ConfiguredRulesStyleAndTone extends DTO
 
     public GenderUnspecifiedOrMixed $gender_unspecified_or_mixed;
 
-    public SpaceBetweenArabicNumeralsAndUnit $idioms_colloquialisms_and_culture_specific_references;
+    public IdiomsColloquialismsAndCultureSpecificReferences $idioms_colloquialisms_and_culture_specific_references;
 
     public InflectedWordsMasculineNounAgreement $inflected_words_masculine_noun_agreement;
 

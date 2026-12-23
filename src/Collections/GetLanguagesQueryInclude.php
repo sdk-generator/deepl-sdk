@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace DeepLSDK\Collections;
 
-use \DeepLSDK\Enums\GetLanguagesQueryIncludeItem;
+use \DeepLSDK\Enums\IncludeModel2;
 use \TypedArray\TypedCollection;
 
 final class GetLanguagesQueryInclude extends TypedCollection
 {
-    protected GetLanguagesQueryIncludeItem $type;
+    protected IncludeModel2 $type;
 }

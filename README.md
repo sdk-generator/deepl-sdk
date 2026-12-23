@@ -11,6 +11,10 @@ Translate text and documents, manage glossaries, read usage and languages, and u
 
 > Unofficial. Not affiliated with, endorsed by or supported by DeepL. See [NOTICE.md](NOTICE.md).
 
+## Runtime 4 preview
+
+Use [`EntriesFormat`](docs/OPERATIONS.md#enum-example) for `CreateGlossaryParameters::$entries_format`. The sections below describe the published Runtime 3 package.
+
 ## Why this SDK
 
 - 66 operations: translate, document, glossaries, languages, usage, admin and write.

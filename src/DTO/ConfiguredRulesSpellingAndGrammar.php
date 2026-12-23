@@ -5,11 +5,11 @@ namespace DeepLSDK\DTO;
 
 use \DeepLSDK\Enums\{
     AbbreviatingFrenchWordNumero, AbbreviationUsage, AccentsAndCedillas, AccentsInVerbsConjugatedLikeFrenchWordCeder,
-    ActivePassiveVoice, AllCaps, CompleteSentences, CompoundNouns, Conjunctions, Contractions, EstablishedLoanwords,
-    Eszett, ForeignWordTranslation, FrenchVerbsEndingInElerAndEter, IAndUWithCircumflexAccents, InformalAddressPronouns,
-    LatinAbbreviations, PassiveVoice, PastParticipleOfFrenchWordLaisserFollowedByInfinitive, PersonalTitles,
-    PluralizingForeignWords, QuotationModification, SpanishWordSolo, SpecialCharacters, SpelledOutNumbers, Umlauts,
-    UnestablishedLoanwords
+    AccentsWithSubjectVerbInversion, ActivePassiveVoice, AllCaps, CompleteSentences, CompoundNouns, Conjunctions,
+    Contractions, EstablishedLoanwords, Eszett, ForeignWordTranslation, FrenchVerbsEndingInElerAndEter,
+    IAndUWithCircumflexAccents, InformalAddressPronouns, LatinAbbreviations, PassiveVoice,
+    PastParticipleOfFrenchWordLaisserFollowedByInfinitive, PersonalTitles, PluralizingForeignWords,
+    QuotationModification, SpanishWordSolo, SpecialCharacters, SpelledOutNumbers, Umlauts, UnestablishedLoanwords
 };
 use \SDKRuntime\Attributes\Wire;
 use \SDKRuntime\Models\DTO;
@@ -25,7 +25,7 @@ final class ConfiguredRulesSpellingAndGrammar extends DTO
     #[Wire('accents_in_verbs_conjugated_like_french_word_céder')]
     public AccentsInVerbsConjugatedLikeFrenchWordCeder $accents_in_verbs_conjugated_like_french_word_ceder;
 
-    public AccentsInVerbsConjugatedLikeFrenchWordCeder $accents_with_subject_verb_inversion;
+    public AccentsWithSubjectVerbInversion $accents_with_subject_verb_inversion;
 
     public ActivePassiveVoice $active_passive_voice;
 

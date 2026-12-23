@@ -5,7 +5,8 @@ namespace DeepLSDK\DTO;
 
 use \DeepLSDK\Enums\{
     CalendarEra, Centuries, DateFormat, DatesInNumericalForm, Decades, HoursMinutesSecondsSeparator,
-    HoursMinutesSeparator, MidnightInNumerals, SingleDigitDaysAndMonths, TimeFormat, WritingDates, Years
+    HoursMinutesSeparator, MidnightInNumerals, SingleDigitDaysAndMonths, SingleDigitHours, TimeFormat, WritingDates,
+    Years
 };
 use \SDKRuntime\Models\DTO;
 
@@ -29,7 +30,7 @@ final class ConfiguredRulesDatesAndTimes extends DTO
 
     public SingleDigitDaysAndMonths $single_digit_days_and_months;
 
-    public SingleDigitDaysAndMonths $single_digit_hours;
+    public SingleDigitHours $single_digit_hours;
 
     public TimeFormat $time_format;
 

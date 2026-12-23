@@ -5,15 +5,11 @@ namespace DeepLSDK\Enums;
 
 enum Name: string
 {
-    case AutoDetection = 'auto_detection';
-    case Formality = 'formality';
     case Glossary = 'glossary';
-    case SpokenTerms = 'spoken_terms';
     case StyleRules = 'style_rules';
-    case TagHandling = 'tag_handling';
-    case Tone = 'tone';
-    case Transcription = 'transcription';
-    case TranslatedSpeech = 'translated_speech';
+    case TranslateDocument = 'translate_document';
+    case TranslateText = 'translate_text';
     case TranslationMemory = 'translation_memory';
-    case WritingStyle = 'writing_style';
+    case Voice = 'voice';
+    case Write = 'write';
 }

@@ -5,13 +5,15 @@ namespace DeepLSDK\DTO;
 
 use \DeepLSDK\Enums\{
     Abbreviations, Acronyms, AmpersandAbbreviationSpacing, AmpersandUsage, Apostrophe, Bracket, ChineseMixedWithEnglish,
-    Colon, ColonBetweenHoursAndMinutesOrChaptersAndVerses, ColonInHeading, CommaAfterConjunctiveAdverbs,
-    CommaAndSemicolon, CornerBracketAndPeriods, CornerBracketsAndPeriods, Dash, Ellipsis, EmDash, Emphasis,
-    ExplanatoryNoteIndicator, FullSentenceInRoundBrackets, HighlightingSpecificExpressions,
-    ParenthesesForSupplementaryInformation, PeriodsAndCommas, PlusSignUsage, PossessivesOfProperNamesEndingInSStyle,
-    QuotationMark, QuotationMarkAndApostrophe, QuotationStyle, RangeIndicator, RelatedPhrasesIndicator, RoundBrackets,
-    Salutation, SentenceBreakIndicator, SerialComma, SettingOffNonQuotedPhrases, Slash, SlashUsage,
-    SpaceBetweenArabicNumeralsAndUnit, SpacingAndPunctuation, TextInRoundBracketsReferringToPreviousSentence,
+    Colon, ColonBetweenHoursAndMinutesOrChaptersAndVerses, ColonInHeading, ColonToReplaceVersusOrTo,
+    CommaAfterConjunctiveAdverbs, CommaAfterIEAndEG, CommaAfterShortIntroductoryPhrase, CommaAndSemicolon,
+    CornerBracketAndPeriods, CornerBracketsAndPeriods, Dash, Ellipsis, EmDash, Emphasis, ExclamationMarks,
+    ExplanatoryNoteIndicator, FullSentenceInRoundBrackets, HighlightingSpecificExpressions, JapaneseReferenceMaterials,
+    ParenthesesForSupplementaryInformation, PassageOfTimeAndMovementBetweenLocations, PeriodsAndCommas,
+    PeriodsInAcademicDegrees, PeriodsInDirectQuotes, PeriodsInUppercaseInitialismsAndAcronyms, PlusSignUsage,
+    PossessivesOfProperNamesEndingInSStyle, QuotationMark, QuotationMarkAndApostrophe, QuotationStyle, RangeIndicator,
+    RelatedPhrasesIndicator, RoundBrackets, Salutation, SentenceBreakIndicator, SerialComma, SettingOffNonQuotedPhrases,
+    Slash, SlashUsage, SpacingAndPunctuation, TextInRoundBracketsReferringToPreviousSentence,
     TextInRoundBracketsSupplementingPrecedingText, TitlesOfBooksAndNewspapers,
     TitlesOfCreativeWorksTradeNamesLawsAndRegulations, UppercaseAcronyms
 };
@@ -39,13 +41,13 @@ final class ConfiguredRulesPunctuation extends DTO
 
     public ColonInHeading $colon_in_heading;
 
-    public ColonBetweenHoursAndMinutesOrChaptersAndVerses $colon_to_replace_versus_or_to;
+    public ColonToReplaceVersusOrTo $colon_to_replace_versus_or_to;
 
     public CommaAfterConjunctiveAdverbs $comma_after_conjunctive_adverbs;
 
-    public CommaAfterConjunctiveAdverbs $comma_after_i_e_and_e_g;
+    public CommaAfterIEAndEG $comma_after_i_e_and_e_g;
 
-    public CommaAfterConjunctiveAdverbs $comma_after_short_introductory_phrase;
+    public CommaAfterShortIntroductoryPhrase $comma_after_short_introductory_phrase;
 
     public CommaAndSemicolon $comma_and_semicolon;
 
@@ -61,7 +63,7 @@ final class ConfiguredRulesPunctuation extends DTO
 
     public Emphasis $emphasis;
 
-    public SpaceBetweenArabicNumeralsAndUnit $exclamation_marks;
+    public ExclamationMarks $exclamation_marks;
 
     public ExplanatoryNoteIndicator $explanatory_note_indicator;
 
@@ -69,19 +71,19 @@ final class ConfiguredRulesPunctuation extends DTO
 
     public HighlightingSpecificExpressions $highlighting_specific_expressions;
 
-    public Emphasis $japanese_reference_materials;
+    public JapaneseReferenceMaterials $japanese_reference_materials;
 
     public ParenthesesForSupplementaryInformation $parentheses_for_supplementary_information;
 
-    public EmDash $passage_of_time_and_movement_between_locations;
+    public PassageOfTimeAndMovementBetweenLocations $passage_of_time_and_movement_between_locations;
 
     public PeriodsAndCommas $periods_and_commas;
 
-    public CommaAfterConjunctiveAdverbs $periods_in_academic_degrees;
+    public PeriodsInAcademicDegrees $periods_in_academic_degrees;
 
-    public CommaAfterConjunctiveAdverbs $periods_in_direct_quotes;
+    public PeriodsInDirectQuotes $periods_in_direct_quotes;
 
-    public SpaceBetweenArabicNumeralsAndUnit $periods_in_uppercase_initialisms_and_acronyms;
+    public PeriodsInUppercaseInitialismsAndAcronyms $periods_in_uppercase_initialisms_and_acronyms;
 
     public PlusSignUsage $plus_sign_usage;
 

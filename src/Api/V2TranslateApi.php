@@ -8,7 +8,7 @@ use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
 use \DeepLSDK\DTO\{ErrorResponse, TranslateTextBody, TranslateTextBody2, TranslateTextResponse200};
-use \DeepLSDK\Enums\GetDocumentStatusContentType;
+use \DeepLSDK\Enums\TranslateTextContentType;
 use \DeepLSDK\Headers\{TranslateTextResponse200Headers, XDeepLReportingTagHeaders};
 use \Psr\Http\Message\ResponseInterface;
 use \SDKClient\Methods;
@@ -23,7 +23,7 @@ final class V2TranslateApi extends DeepLSDK
     public static function post(
         TranslateTextBody|TranslateTextBody2 $body,
         XDeepLReportingTagHeaders $headers = new XDeepLReportingTagHeaders(),
-        ?GetDocumentStatusContentType $contentType = null,
+        ?TranslateTextContentType $contentType = null,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,

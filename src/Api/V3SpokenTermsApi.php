@@ -9,7 +9,7 @@ use \DeepLSDK\DeepLSDK;
 use \DeepLSDK\DTO\{
     CreateSpokenTermsParameters, ErrorResponse, ListSpokenTermsResponse200, PatchSpokenTermsParameters, SpokenTerms
 };
-use \DeepLSDK\Enums\GetDocumentStatusContentType;
+use \DeepLSDK\Enums\{CreateSpokenTermsContentType, PatchSpokenTermsContentType};
 use \DeepLSDK\Headers\{
     CreateSpokenTermsResponse201Headers, GetSpokenTermsResponse200Headers, ListSpokenTermsResponse200Headers,
     PatchSpokenTermsResponse200Headers
@@ -52,7 +52,7 @@ final class V3SpokenTermsApi extends DeepLSDK
      */
     public static function post(
         CreateSpokenTermsParameters $body,
-        ?GetDocumentStatusContentType $contentType = null,
+        ?CreateSpokenTermsContentType $contentType = null,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,
@@ -128,7 +128,7 @@ final class V3SpokenTermsApi extends DeepLSDK
     public static function patchBySpokenTermsId(
         string $spoken_terms_id,
         PatchSpokenTermsParameters $body,
-        ?GetDocumentStatusContentType $contentType = null,
+        ?PatchSpokenTermsContentType $contentType = null,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,

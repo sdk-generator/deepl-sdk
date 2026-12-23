@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace DeepLSDK\DTO;
 
-use \DeepLSDK\Enums\GlossarySourceLanguage;
+use \DeepLSDK\Enums\{GlossarySourceLanguage, GlossaryTargetLanguage};
 use \SDKRuntime\Models\DTO;
 
 final class MonolingualGlossary extends DTO
@@ -20,5 +20,5 @@ final class MonolingualGlossary extends DTO
 
     public GlossarySourceLanguage $source_lang;
 
-    public GlossarySourceLanguage $target_lang;
+    public GlossaryTargetLanguage $target_lang;
 }

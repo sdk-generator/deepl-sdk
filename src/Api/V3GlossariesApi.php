@@ -13,7 +13,7 @@ use \DeepLSDK\DTO\{
     ListMultilingualGlossariesResponse400, MultilingualGlossary, PatchMultilingualGlossaryParameters,
     PatchMultilingualGlossaryResponse400
 };
-use \DeepLSDK\Enums\GetDocumentStatusContentType;
+use \DeepLSDK\Enums\{CreateMultilingualGlossaryContentType, PatchMultilingualGlossaryContentType};
 use \DeepLSDK\Headers\{
     CreateMultilingualGlossaryResponse201Headers, GetMultilingualGlossaryResponse200Headers,
     ListMultilingualGlossariesResponse200Headers, PatchMultilingualGlossaryResponse200Headers
@@ -56,7 +56,7 @@ final class V3GlossariesApi extends DeepLSDK
      */
     public static function post(
         CreateMultilingualGlossaryParameters $body,
-        ?GetDocumentStatusContentType $contentType = null,
+        ?CreateMultilingualGlossaryContentType $contentType = null,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,
@@ -132,7 +132,7 @@ final class V3GlossariesApi extends DeepLSDK
     public static function patchByGlossaryId(
         string $glossary_id,
         PatchMultilingualGlossaryParameters $body,
-        ?GetDocumentStatusContentType $contentType = null,
+        ?PatchMultilingualGlossaryContentType $contentType = null,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,

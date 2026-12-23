@@ -11,7 +11,7 @@ use \DeepLSDK\DTO\{
     CreateGlossaryParameters, CreateGlossaryResponse400, DeleteGlossaryResponse400, ErrorResponse,
     GetGlossaryResponse400, ListGlossariesResponse200, ListGlossariesResponse400, MonolingualGlossary
 };
-use \DeepLSDK\Enums\GetDocumentStatusContentType;
+use \DeepLSDK\Enums\CreateGlossaryContentType;
 use \DeepLSDK\Headers\{
     CreateGlossaryResponse201Headers, GetGlossaryResponse200Headers, ListGlossariesResponse200Headers
 };
@@ -53,7 +53,7 @@ final class V2GlossariesApi extends DeepLSDK
      */
     public static function post(
         CreateGlossaryParameters $body,
-        ?GetDocumentStatusContentType $contentType = null,
+        ?CreateGlossaryContentType $contentType = null,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,

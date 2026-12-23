@@ -8,7 +8,7 @@ use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
 use \DeepLSDK\DTO\{CorrectTextBody, CorrectTextResponse200, ErrorResponse};
-use \DeepLSDK\Enums\GetDocumentStatusContentType;
+use \DeepLSDK\Enums\CorrectTextContentType;
 use \DeepLSDK\Headers\CorrectTextResponse200Headers;
 use \Psr\Http\Message\ResponseInterface;
 use \SDKClient\Methods;
@@ -22,7 +22,7 @@ final class V2WriteCorrectApi extends DeepLSDK
      */
     public static function post(
         CorrectTextBody $body,
-        ?GetDocumentStatusContentType $contentType = null,
+        ?CorrectTextContentType $contentType = null,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,

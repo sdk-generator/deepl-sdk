@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace DeepLSDK\DTO;
 
-use \DeepLSDK\Enums\{GlossaryEntriesFormat, GlossarySourceLanguage};
+use \DeepLSDK\Enums\{EntriesFormat, GlossarySourceLanguage, GlossaryTargetLanguage};
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -13,7 +13,7 @@ final class CreateGlossaryParameters extends DTO
     public string $entries;
 
     #[Required]
-    public GlossaryEntriesFormat $entries_format;
+    public EntriesFormat $entries_format;
 
     #[Required]
     public string $name;
@@ -22,5 +22,5 @@ final class CreateGlossaryParameters extends DTO
     public GlossarySourceLanguage $source_lang;
 
     #[Required]
-    public GlossarySourceLanguage $target_lang;
+    public GlossaryTargetLanguage $target_lang;
 }
