@@ -3,73 +3,79 @@ declare(strict_types=1);
 
 namespace DeepLSDK\DTOs\ConfiguredRules;
 
-use \DeepLSDK\Enums\{
-    AbbreviatingFrenchWordNumero, AbbreviationUsage, AccentsAndCedillas, AccentsInVerbsConjugatedLikeFrenchWordCeder,
-    AccentsWithSubjectVerbInversion, ActivePassiveVoice, AllCaps, CompleteSentences, CompoundNouns, Conjunctions,
-    Contractions, EstablishedLoanwords, Eszett, ForeignWordTranslation, FrenchVerbsEndingInElerAndEter,
-    IAndUWithCircumflexAccents, InformalAddressPronouns, LatinAbbreviations, PassiveVoice,
-    PastParticipleOfFrenchWordLaisserFollowedByInfinitive, PersonalTitles, PluralizingForeignWords,
-    QuotationModification, SpanishWordSolo, SpecialCharacters, SpelledOutNumbers, Umlauts, UnestablishedLoanwords
+use \DeepLSDK\Enums\ConfiguredRules\{
+    SpellingAndGrammarAbbreviatingFrenchWordNumero, SpellingAndGrammarAbbreviationUsage,
+    SpellingAndGrammarAccentsAndCedillas, SpellingAndGrammarAccentsInVerbsConjugatedLikeFrenchWordCeder,
+    SpellingAndGrammarAccentsWithSubjectVerbInversion, SpellingAndGrammarActivePassiveVoice, SpellingAndGrammarAllCaps,
+    SpellingAndGrammarCompleteSentences, SpellingAndGrammarCompoundNouns, SpellingAndGrammarConjunctions,
+    SpellingAndGrammarContractions, SpellingAndGrammarEstablishedLoanwords, SpellingAndGrammarEszett,
+    SpellingAndGrammarForeignWordTranslation, SpellingAndGrammarFrenchVerbsEndingInElerAndEter,
+    SpellingAndGrammarIAndUWithCircumflexAccents, SpellingAndGrammarInformalAddressPronouns,
+    SpellingAndGrammarLatinAbbreviations, SpellingAndGrammarPassiveVoice,
+    SpellingAndGrammarPastParticipleOfFrenchWordLaisserFollowedByInfinitive, SpellingAndGrammarPersonalTitles,
+    SpellingAndGrammarPluralizingForeignWords, SpellingAndGrammarQuotationModification,
+    SpellingAndGrammarSpanishWordSolo, SpellingAndGrammarSpecialCharacters, SpellingAndGrammarSpelledOutNumbers,
+    SpellingAndGrammarUmlauts, SpellingAndGrammarUnestablishedLoanwords
 };
 use \SDKRuntime\Attributes\Wire;
 use \SDKRuntime\Models\DTO;
 
 final class SpellingAndGrammar extends DTO
 {
-    public AbbreviatingFrenchWordNumero $abbreviating_french_word_numero;
+    public SpellingAndGrammarAbbreviatingFrenchWordNumero $abbreviating_french_word_numero;
 
-    public AbbreviationUsage $abbreviation_usage;
+    public SpellingAndGrammarAbbreviationUsage $abbreviation_usage;
 
-    public AccentsAndCedillas $accents_and_cedillas;
+    public SpellingAndGrammarAccentsAndCedillas $accents_and_cedillas;
 
     #[Wire('accents_in_verbs_conjugated_like_french_word_céder')]
-    public AccentsInVerbsConjugatedLikeFrenchWordCeder $accents_in_verbs_conjugated_like_french_word_ceder;
+    public SpellingAndGrammarAccentsInVerbsConjugatedLikeFrenchWordCeder $accents_in_verbs_conjugated_like_french_word_ceder;
 
-    public AccentsWithSubjectVerbInversion $accents_with_subject_verb_inversion;
+    public SpellingAndGrammarAccentsWithSubjectVerbInversion $accents_with_subject_verb_inversion;
 
-    public ActivePassiveVoice $active_passive_voice;
+    public SpellingAndGrammarActivePassiveVoice $active_passive_voice;
 
-    public AllCaps $all_caps;
+    public SpellingAndGrammarAllCaps $all_caps;
 
-    public CompleteSentences $complete_sentences;
+    public SpellingAndGrammarCompleteSentences $complete_sentences;
 
-    public CompoundNouns $compound_nouns;
+    public SpellingAndGrammarCompoundNouns $compound_nouns;
 
-    public Conjunctions $conjunctions;
+    public SpellingAndGrammarConjunctions $conjunctions;
 
-    public Contractions $contractions;
+    public SpellingAndGrammarContractions $contractions;
 
-    public EstablishedLoanwords $established_loanwords;
+    public SpellingAndGrammarEstablishedLoanwords $established_loanwords;
 
-    public Eszett $eszett;
+    public SpellingAndGrammarEszett $eszett;
 
-    public ForeignWordTranslation $foreign_word_translation;
+    public SpellingAndGrammarForeignWordTranslation $foreign_word_translation;
 
-    public FrenchVerbsEndingInElerAndEter $french_verbs_ending_in_eler_and_eter;
+    public SpellingAndGrammarFrenchVerbsEndingInElerAndEter $french_verbs_ending_in_eler_and_eter;
 
-    public IAndUWithCircumflexAccents $i_and_u_with_circumflex_accents;
+    public SpellingAndGrammarIAndUWithCircumflexAccents $i_and_u_with_circumflex_accents;
 
-    public InformalAddressPronouns $informal_address_pronouns;
+    public SpellingAndGrammarInformalAddressPronouns $informal_address_pronouns;
 
-    public LatinAbbreviations $latin_abbreviations;
+    public SpellingAndGrammarLatinAbbreviations $latin_abbreviations;
 
-    public PassiveVoice $passive_voice;
+    public SpellingAndGrammarPassiveVoice $passive_voice;
 
-    public PastParticipleOfFrenchWordLaisserFollowedByInfinitive $past_participle_of_french_word_laisser_followed_by_infinitive;
+    public SpellingAndGrammarPastParticipleOfFrenchWordLaisserFollowedByInfinitive $past_participle_of_french_word_laisser_followed_by_infinitive;
 
-    public PersonalTitles $personal_titles;
+    public SpellingAndGrammarPersonalTitles $personal_titles;
 
-    public PluralizingForeignWords $pluralizing_foreign_words;
+    public SpellingAndGrammarPluralizingForeignWords $pluralizing_foreign_words;
 
-    public QuotationModification $quotation_modification;
+    public SpellingAndGrammarQuotationModification $quotation_modification;
 
-    public SpanishWordSolo $spanish_word_solo;
+    public SpellingAndGrammarSpanishWordSolo $spanish_word_solo;
 
-    public SpecialCharacters $special_characters;
+    public SpellingAndGrammarSpecialCharacters $special_characters;
 
-    public SpelledOutNumbers $spelled_out_numbers;
+    public SpellingAndGrammarSpelledOutNumbers $spelled_out_numbers;
 
-    public Umlauts $umlauts;
+    public SpellingAndGrammarUmlauts $umlauts;
 
-    public UnestablishedLoanwords $unestablished_loanwords;
+    public SpellingAndGrammarUnestablishedLoanwords $unestablished_loanwords;
 }

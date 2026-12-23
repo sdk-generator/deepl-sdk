@@ -10,7 +10,7 @@ use \DeepLSDK\DeepLSDK;
 use \DeepLSDK\DTOs\ErrorResponse;
 use \DeepLSDK\DTOs\V2\Write\Rephrase\Post;
 use \DeepLSDK\DTOs\V2\Write\Rephrase\Post\Response200;
-use \DeepLSDK\Enums\RephraseTextContentType;
+use \DeepLSDK\Enums\V2\Write\Rephrase\PostContentType;
 use \DeepLSDK\Headers\RephraseTextResponse200Headers;
 use \Psr\Http\Message\ResponseInterface;
 use \SDKClient\Methods;
@@ -24,7 +24,7 @@ final class V2WriteRephraseApi extends DeepLSDK
      */
     public static function post(
         Post $body,
-        ?RephraseTextContentType $contentType = null,
+        ?PostContentType $contentType = null,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,

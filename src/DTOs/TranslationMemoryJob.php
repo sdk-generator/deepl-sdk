@@ -5,7 +5,7 @@ namespace DeepLSDK\DTOs;
 
 use \DeepLSDK\Collections\TranslationMemoryJobResults;
 use \DeepLSDK\DTOs\TranslationMemoryJob\{Parameters, SourceFile};
-use \DeepLSDK\Enums\Operation;
+use \DeepLSDK\Enums\TranslationMemoryJobOperation;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -18,7 +18,7 @@ final class TranslationMemoryJob extends DTO
     public string $job_id;
 
     #[Required]
-    public Operation $operation;
+    public TranslationMemoryJobOperation $operation;
 
     #[Required]
     public Parameters $parameters;

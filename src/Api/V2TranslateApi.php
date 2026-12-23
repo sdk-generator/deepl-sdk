@@ -10,7 +10,7 @@ use \DeepLSDK\DeepLSDK;
 use \DeepLSDK\DTOs\ErrorResponse;
 use \DeepLSDK\DTOs\V2\Translate\{Post, Post2};
 use \DeepLSDK\DTOs\V2\Translate\Post\Response200;
-use \DeepLSDK\Enums\TranslateTextContentType;
+use \DeepLSDK\Enums\V2\Translate\PostContentType;
 use \DeepLSDK\Headers\{TranslateTextResponse200Headers, XDeepLReportingTagHeaders};
 use \Psr\Http\Message\ResponseInterface;
 use \SDKClient\Methods;
@@ -25,7 +25,7 @@ final class V2TranslateApi extends DeepLSDK
     public static function post(
         Post|Post2 $body,
         XDeepLReportingTagHeaders $headers = new XDeepLReportingTagHeaders(),
-        ?TranslateTextContentType $contentType = null,
+        ?PostContentType $contentType = null,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,

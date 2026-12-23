@@ -1,9 +1,0 @@
-<?php
-declare(strict_types=1);
-
-namespace DeepLSDK\Enums;
-
-enum UseOfHiraganaAndKanji: string
-{
-    case UseHiraganaJapaneseWordKaSuoOrKaYueWhenUsingArabicNumeralsInHorizontalWritingButUseKanjiJapanese2e29e5e4892ab28e = 'use_hiragana_japanese_word_か所_or_か月_when_using_arabic_numerals_in_horizontal_writing_but_use_kanji_japanese_word_箇所_or_箇月_when_using_kanji_numbers';
-}

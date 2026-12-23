@@ -8,7 +8,8 @@ use \UnexpectedValueException;
 use \DeepLSDK\DeepLSDK;
 use \DeepLSDK\DTOs\{CreateSpokenTermsParameters, ErrorResponse, PatchSpokenTermsParameters, SpokenTerms};
 use \DeepLSDK\DTOs\V3\SpokenTerms\Get\Response200;
-use \DeepLSDK\Enums\{CreateSpokenTermsContentType, PatchSpokenTermsContentType};
+use \DeepLSDK\Enums\V3\SpokenTerms\PostContentType;
+use \DeepLSDK\Enums\V3\SpokenTerms\BySpokenTermsId\PatchContentType;
 use \DeepLSDK\Headers\{
     CreateSpokenTermsResponse201Headers, GetSpokenTermsResponse200Headers, ListSpokenTermsResponse200Headers,
     PatchSpokenTermsResponse200Headers
@@ -51,7 +52,7 @@ final class V3SpokenTermsApi extends DeepLSDK
      */
     public static function post(
         CreateSpokenTermsParameters $body,
-        ?CreateSpokenTermsContentType $contentType = null,
+        ?PostContentType $contentType = null,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,
@@ -127,7 +128,7 @@ final class V3SpokenTermsApi extends DeepLSDK
     public static function patchBySpokenTermsId(
         string $spoken_terms_id,
         PatchSpokenTermsParameters $body,
-        ?PatchSpokenTermsContentType $contentType = null,
+        ?PatchContentType $contentType = null,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,

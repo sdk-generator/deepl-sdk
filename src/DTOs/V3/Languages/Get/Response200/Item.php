@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace DeepLSDK\DTOs\V3\Languages\Get\Response200;
 
 use \DeepLSDK\Collections\GetLanguagesResponse200ItemFeatures;
-use \DeepLSDK\Enums\Status3;
+use \DeepLSDK\Enums\V3\Languages\Get\Response200\ItemStatus;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -20,7 +20,7 @@ final class Item extends DTO
     public string $name;
 
     #[Required]
-    public Status3 $status;
+    public ItemStatus $status;
 
     #[Required]
     public bool $usable_as_source;

@@ -3,13 +3,13 @@ declare(strict_types=1);
 
 namespace DeepLSDK\Query;
 
-use \DeepLSDK\Enums\AggregateBy;
+use \DeepLSDK\Enums\V2\Admin\Analytics\CustomTags\Get\QueryAggregateBy;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Request\QueryParams;
 
 final class AdminGetCustomTagAnalyticsQuery extends QueryParams
 {
-    public AggregateBy $aggregate_by;
+    public QueryAggregateBy $aggregate_by;
 
     #[Required]
     public string $end_date;

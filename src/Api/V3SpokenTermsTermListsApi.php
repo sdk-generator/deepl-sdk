@@ -7,7 +7,7 @@ use \Closure;
 use \UnexpectedValueException;
 use \DeepLSDK\DeepLSDK;
 use \DeepLSDK\DTOs\{ErrorResponse, PutSpokenTermsListParameters, SpokenTermsList};
-use \DeepLSDK\Enums\PutSpokenTermsListContentType;
+use \DeepLSDK\Enums\V3\SpokenTerms\BySpokenTermsId\TermLists\PutContentType;
 use \DeepLSDK\Headers\PutSpokenTermsListResponse200Headers;
 use \DeepLSDK\Query\DeleteSpokenTermsListQuery;
 use \Psr\Http\Message\ResponseInterface;
@@ -45,7 +45,7 @@ final class V3SpokenTermsTermListsApi extends DeepLSDK
     public static function putBySpokenTermsId(
         string $spoken_terms_id,
         PutSpokenTermsListParameters $body,
-        ?PutSpokenTermsListContentType $contentType = null,
+        ?PutContentType $contentType = null,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,

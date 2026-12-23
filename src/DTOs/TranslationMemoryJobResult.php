@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace DeepLSDK\DTOs;
 
 use \DeepLSDK\DTOs\TranslationMemoryJobResult\{Error, StatusMetadata};
-use \DeepLSDK\Enums\Status;
+use \DeepLSDK\Enums\TranslationMemoryJobResultStatus;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -19,7 +19,7 @@ final class TranslationMemoryJobResult extends DTO
     public int $skipped_segment_count;
 
     #[Required]
-    public Status $status;
+    public TranslationMemoryJobResultStatus $status;
 
     public StatusMetadata $status_metadata;
 

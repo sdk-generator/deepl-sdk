@@ -11,7 +11,7 @@ use \DeepLSDK\DTOs\{DocumentKey, ErrorResponse};
 use \DeepLSDK\DTOs\V2\Document\Post;
 use \DeepLSDK\DTOs\V2\Document\ByDocumentId\Post\Response200 as Response2002;
 use \DeepLSDK\DTOs\V2\Document\Post\Response200;
-use \DeepLSDK\Enums\GetDocumentStatusContentType;
+use \DeepLSDK\Enums\V2\Document\ByDocumentId\PostContentType;
 use \DeepLSDK\Headers\{GetDocumentStatusResponse200Headers, TranslateDocumentResponse200Headers};
 use \Psr\Http\Message\ResponseInterface;
 use \SDKClient\Methods;
@@ -55,7 +55,7 @@ final class V2DocumentApi extends DeepLSDK
     public static function postByDocumentId(
         string $document_id,
         DocumentKey $body,
-        ?GetDocumentStatusContentType $contentType = null,
+        ?PostContentType $contentType = null,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,

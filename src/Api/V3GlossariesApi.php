@@ -15,7 +15,8 @@ use \DeepLSDK\DTOs\V3\Glossaries\ByGlossaryId\Get\Response400 as Response4004;
 use \DeepLSDK\DTOs\V3\Glossaries\ByGlossaryId\Patch\Response400 as Response4005;
 use \DeepLSDK\DTOs\V3\Glossaries\Get\{Response200, Response400};
 use \DeepLSDK\DTOs\V3\Glossaries\Post\Response400 as Response4002;
-use \DeepLSDK\Enums\{CreateMultilingualGlossaryContentType, PatchMultilingualGlossaryContentType};
+use \DeepLSDK\Enums\V3\Glossaries\PostContentType;
+use \DeepLSDK\Enums\V3\Glossaries\ByGlossaryId\PatchContentType;
 use \DeepLSDK\Headers\{
     CreateMultilingualGlossaryResponse201Headers, GetMultilingualGlossaryResponse200Headers,
     ListMultilingualGlossariesResponse200Headers, PatchMultilingualGlossaryResponse200Headers
@@ -58,7 +59,7 @@ final class V3GlossariesApi extends DeepLSDK
      */
     public static function post(
         CreateMultilingualGlossaryParameters $body,
-        ?CreateMultilingualGlossaryContentType $contentType = null,
+        ?PostContentType $contentType = null,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,
@@ -134,7 +135,7 @@ final class V3GlossariesApi extends DeepLSDK
     public static function patchByGlossaryId(
         string $glossary_id,
         PatchMultilingualGlossaryParameters $body,
-        ?PatchMultilingualGlossaryContentType $contentType = null,
+        ?PatchContentType $contentType = null,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,

@@ -12,7 +12,7 @@ use \DeepLSDK\DTOs\V2\Glossaries\ByGlossaryId\Delete\Response400 as Response4003
 use \DeepLSDK\DTOs\V2\Glossaries\ByGlossaryId\Get\Response400 as Response4004;
 use \DeepLSDK\DTOs\V2\Glossaries\Get\{Response200, Response400};
 use \DeepLSDK\DTOs\V2\Glossaries\Post\Response400 as Response4002;
-use \DeepLSDK\Enums\CreateGlossaryContentType;
+use \DeepLSDK\Enums\V2\Glossaries\PostContentType;
 use \DeepLSDK\Headers\{
     CreateGlossaryResponse201Headers, GetGlossaryResponse200Headers, ListGlossariesResponse200Headers
 };
@@ -54,7 +54,7 @@ final class V2GlossariesApi extends DeepLSDK
      */
     public static function post(
         CreateGlossaryParameters $body,
-        ?CreateGlossaryContentType $contentType = null,
+        ?PostContentType $contentType = null,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,

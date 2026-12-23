@@ -3,38 +3,39 @@ declare(strict_types=1);
 
 namespace DeepLSDK\DTOs\ConfiguredRules;
 
-use \DeepLSDK\Enums\{
-    CalendarEra, Centuries, DateFormat, DatesInNumericalForm, Decades, HoursMinutesSecondsSeparator,
-    HoursMinutesSeparator, MidnightInNumerals, SingleDigitDaysAndMonths, SingleDigitHours, TimeFormat, WritingDates,
-    Years
+use \DeepLSDK\Enums\ConfiguredRules\{
+    DatesAndTimesCalendarEra, DatesAndTimesCenturies, DatesAndTimesDateFormat, DatesAndTimesDatesInNumericalForm,
+    DatesAndTimesDecades, DatesAndTimesHoursMinutesSecondsSeparator, DatesAndTimesHoursMinutesSeparator,
+    DatesAndTimesMidnightInNumerals, DatesAndTimesSingleDigitDaysAndMonths, DatesAndTimesSingleDigitHours,
+    DatesAndTimesTimeFormat, DatesAndTimesWritingDates, DatesAndTimesYears
 };
 use \SDKRuntime\Models\DTO;
 
 final class DatesAndTimes extends DTO
 {
-    public CalendarEra $calendar_era;
+    public DatesAndTimesCalendarEra $calendar_era;
 
-    public Centuries $centuries;
+    public DatesAndTimesCenturies $centuries;
 
-    public DateFormat $date_format;
+    public DatesAndTimesDateFormat $date_format;
 
-    public DatesInNumericalForm $dates_in_numerical_form;
+    public DatesAndTimesDatesInNumericalForm $dates_in_numerical_form;
 
-    public Decades $decades;
+    public DatesAndTimesDecades $decades;
 
-    public HoursMinutesSecondsSeparator $hours_minutes_seconds_separator;
+    public DatesAndTimesHoursMinutesSecondsSeparator $hours_minutes_seconds_separator;
 
-    public HoursMinutesSeparator $hours_minutes_separator;
+    public DatesAndTimesHoursMinutesSeparator $hours_minutes_separator;
 
-    public MidnightInNumerals $midnight_in_numerals;
+    public DatesAndTimesMidnightInNumerals $midnight_in_numerals;
 
-    public SingleDigitDaysAndMonths $single_digit_days_and_months;
+    public DatesAndTimesSingleDigitDaysAndMonths $single_digit_days_and_months;
 
-    public SingleDigitHours $single_digit_hours;
+    public DatesAndTimesSingleDigitHours $single_digit_hours;
 
-    public TimeFormat $time_format;
+    public DatesAndTimesTimeFormat $time_format;
 
-    public WritingDates $writing_dates;
+    public DatesAndTimesWritingDates $writing_dates;
 
-    public Years $years;
+    public DatesAndTimesYears $years;
 }

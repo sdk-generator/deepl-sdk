@@ -15,7 +15,7 @@ Translate text and documents, manage glossaries, read usage and languages, and u
 
 Import [`Post`](docs/OPERATIONS.md#dto-imports) from `DeepLSDK\DTOs\V2\Translate`.
 
-Use [`EntriesFormat`](docs/OPERATIONS.md#enum-example) for `CreateGlossaryParameters::$entries_format`. The sections below describe the published Runtime 3 package.
+Use [`CreateGlossaryParametersEntriesFormat`](docs/OPERATIONS.md#enum-example) for `CreateGlossaryParameters::$entries_format`. The sections below describe the published Runtime 3 package.
 
 ## Why this SDK
 

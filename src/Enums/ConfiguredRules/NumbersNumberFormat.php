@@ -1,0 +1,9 @@
+<?php
+declare(strict_types=1);
+
+namespace DeepLSDK\Enums\ConfiguredRules;
+
+enum NumbersNumberFormat: string
+{
+    case UseHalfWidthCommaToSeparateLargeNumbersIntoUnitsOfThreeExceptForCalendarYearsAndUseHalfWidthPeri8b3f8b7b4c4bdb81 = 'use_half_width_comma_to_separate_large_numbers_into_units_of_three_except_for_calendar_years_and_use_half_width_period_as_decimal_separator';
+}

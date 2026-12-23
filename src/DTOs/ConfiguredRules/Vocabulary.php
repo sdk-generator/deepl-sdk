@@ -3,12 +3,12 @@ declare(strict_types=1);
 
 namespace DeepLSDK\DTOs\ConfiguredRules;
 
-use \DeepLSDK\Enums\{Abbreviations3, Loanwords};
+use \DeepLSDK\Enums\ConfiguredRules\{VocabularyAbbreviations, VocabularyLoanwords};
 use \SDKRuntime\Models\DTO;
 
 final class Vocabulary extends DTO
 {
-    public Abbreviations3 $abbreviations;
+    public VocabularyAbbreviations $abbreviations;
 
-    public Loanwords $loanwords;
+    public VocabularyLoanwords $loanwords;
 }

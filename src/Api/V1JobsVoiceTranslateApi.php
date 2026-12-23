@@ -8,7 +8,7 @@ use \DeepLSDK\DeepLSDK;
 use \DeepLSDK\DTOs\{
     ErrorResponse, VoiceTranslateCreateJobRequest, VoiceTranslateCreateJobResponse, VoiceTranslateJobStatusResponse
 };
-use \DeepLSDK\Query\IncludeModelQuery;
+use \DeepLSDK\Query\{CreateVoiceTranslateJobQuery, GetVoiceTranslateJobStatusQuery};
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
@@ -17,7 +17,7 @@ final class V1JobsVoiceTranslateApi extends DeepLSDK
 {
     public static function post(
         VoiceTranslateCreateJobRequest $body,
-        ?IncludeModelQuery $query = null,
+        ?CreateVoiceTranslateJobQuery $query = null,
         ?Connector $connector = null,
         string|int|null $server = null,
     ): VoiceTranslateCreateJobResponse {
@@ -41,7 +41,7 @@ final class V1JobsVoiceTranslateApi extends DeepLSDK
 
     public static function getByJobId(
         string $job_id,
-        ?IncludeModelQuery $query = null,
+        ?GetVoiceTranslateJobStatusQuery $query = null,
         ?Connector $connector = null,
         string|int|null $server = null,
     ): VoiceTranslateJobStatusResponse {

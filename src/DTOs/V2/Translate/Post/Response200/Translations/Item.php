@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace DeepLSDK\DTOs\V2\Translate\Post\Response200\Translations;
 
-use \DeepLSDK\Enums\TagHandlingVersion;
+use \DeepLSDK\Enums\V2\Translate\Post\Response200\Translations\ItemTagHandlingVersion;
 use \SDKRuntime\Models\DTO;
 
 final class Item extends DTO
@@ -14,7 +14,7 @@ final class Item extends DTO
 
     public string $model_type_used;
 
-    public TagHandlingVersion $tag_handling_version;
+    public ItemTagHandlingVersion $tag_handling_version;
 
     public string $text;
 }

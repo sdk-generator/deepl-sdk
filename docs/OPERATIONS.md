@@ -10,12 +10,12 @@ use \DeepLSDK\DTOs\V2\Translate\Post;
 
 ## Enum example
 
-For [`CreateGlossaryParameters`](../src/DTOs/CreateGlossaryParameters.php), check that `entries_format` is set before comparing it with [`EntriesFormat`](../src/Enums/EntriesFormat.php). The following Runtime 4 example uses the wire value `csv`.
+For [`CreateGlossaryParameters`](../src/DTOs/CreateGlossaryParameters.php), check that `entries_format` is set before comparing it with [`CreateGlossaryParametersEntriesFormat`](../src/Enums/CreateGlossaryParametersEntriesFormat.php). The following Runtime 4 example uses the wire value `csv`.
 
 ```php
-use \DeepLSDK\Enums\EntriesFormat;
+use \DeepLSDK\Enums\CreateGlossaryParametersEntriesFormat;
 
-$matches = isset($record->entries_format) && $record->entries_format === EntriesFormat::Csv;
+$matches = isset($record->entries_format) && $record->entries_format === CreateGlossaryParametersEntriesFormat::Csv;
 ```
 
 ## Published Runtime 3 operations

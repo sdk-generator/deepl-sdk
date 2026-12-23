@@ -8,7 +8,7 @@ use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
 use \DeepLSDK\DTOs\{DocumentKey, DocumentTranslationError, ErrorResponse};
-use \DeepLSDK\Enums\DownloadDocumentContentType;
+use \DeepLSDK\Enums\V2\Document\ByDocumentId\Result\PostContentType;
 use \DeepLSDK\Headers\DownloadDocumentResponse200Headers;
 use \Psr\Http\Message\ResponseInterface;
 use \SDKClient\Methods;
@@ -24,7 +24,7 @@ final class V2DocumentResultApi extends DeepLSDK
     public static function postByDocumentId(
         string $document_id,
         DocumentKey $body,
-        ?DownloadDocumentContentType $contentType = null,
+        ?PostContentType $contentType = null,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,

@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace DeepLSDK\DTOs;
 
 use \DeepLSDK\Collections\{QualityEvaluationIssueSourceSpans, QualityEvaluationIssueTargetSpans};
-use \DeepLSDK\Enums\{Severity, SubType, Type};
+use \DeepLSDK\Enums\{QualityEvaluationIssueSeverity, QualityEvaluationIssueSubType, QualityEvaluationIssueType};
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -14,17 +14,17 @@ final class QualityEvaluationIssue extends DTO
     public string $explanation;
 
     #[Required]
-    public Severity $severity;
+    public QualityEvaluationIssueSeverity $severity;
 
     #[Required]
     public QualityEvaluationIssueSourceSpans $source_spans;
 
     #[Required]
-    public SubType $sub_type;
+    public QualityEvaluationIssueSubType $sub_type;
 
     #[Required]
     public QualityEvaluationIssueTargetSpans $target_spans;
 
     #[Required]
-    public Type $type;
+    public QualityEvaluationIssueType $type;
 }

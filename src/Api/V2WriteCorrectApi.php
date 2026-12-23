@@ -10,7 +10,7 @@ use \DeepLSDK\DeepLSDK;
 use \DeepLSDK\DTOs\ErrorResponse;
 use \DeepLSDK\DTOs\V2\Write\Correct\Post;
 use \DeepLSDK\DTOs\V2\Write\Correct\Post\Response200;
-use \DeepLSDK\Enums\CorrectTextContentType;
+use \DeepLSDK\Enums\V2\Write\Correct\PostContentType;
 use \DeepLSDK\Headers\CorrectTextResponse200Headers;
 use \Psr\Http\Message\ResponseInterface;
 use \SDKClient\Methods;
@@ -24,7 +24,7 @@ final class V2WriteCorrectApi extends DeepLSDK
      */
     public static function post(
         Post $body,
-        ?CorrectTextContentType $contentType = null,
+        ?PostContentType $contentType = null,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,

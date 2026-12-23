@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace DeepLSDK\Collections;
 
-use \DeepLSDK\Enums\VoiceTargetMediaLanguagesItem;
+use \DeepLSDK\Enums\VoiceTargetMediaLanguages\Item;
 use \TypedArray\TypedCollection;
 
 final class VoiceTargetMediaLanguages extends TypedCollection
 {
-    protected VoiceTargetMediaLanguagesItem $type;
+    protected Item $type;
 }
