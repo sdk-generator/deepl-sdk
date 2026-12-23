@@ -7,7 +7,7 @@ use \Closure;
 use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{CreateTranslationMemoryExport, ErrorResponse};
+use \DeepLSDK\DTOs\{CreateTranslationMemoryExport, ErrorResponse};
 use \DeepLSDK\Headers\{
     CreateTranslationMemoryExportResponse200Headers, CreateTranslationMemoryExportResponse202Headers
 };

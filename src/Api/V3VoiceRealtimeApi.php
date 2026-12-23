@@ -7,7 +7,8 @@ use \Closure;
 use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{ErrorResponse, GetVoiceStreamingUrlBody, VoiceStreamingResponse};
+use \DeepLSDK\DTOs\{ErrorResponse, VoiceStreamingResponse};
+use \DeepLSDK\DTOs\V3\Voice\Realtime\Post;
 use \DeepLSDK\Headers\{
     GetVoiceStreamingUrlResponse200Headers, RequestReconnectionResponse200Headers, XDeepLReportingTagHeaders
 };
@@ -50,7 +51,7 @@ final class V3VoiceRealtimeApi extends DeepLSDK
      * @see GetVoiceStreamingUrlResponse200Headers::fromResponse() HTTP 200
      */
     public static function post(
-        GetVoiceStreamingUrlBody $body,
+        Post $body,
         XDeepLReportingTagHeaders $headers = new XDeepLReportingTagHeaders(),
         ?Closure $onResponse = null,
         ?Connector $connector = null,

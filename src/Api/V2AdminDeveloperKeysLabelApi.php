@@ -7,7 +7,8 @@ use \Closure;
 use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{AdminRenameDeveloperKeyBody, ApiKey, ErrorResponse};
+use \DeepLSDK\DTOs\{ApiKey, ErrorResponse};
+use \DeepLSDK\DTOs\V2\Admin\DeveloperKeys\Label\Put;
 use \DeepLSDK\Headers\AdminRenameDeveloperKeyResponse200Headers;
 use \Psr\Http\Message\ResponseInterface;
 use \SDKClient\Methods;
@@ -20,7 +21,7 @@ final class V2AdminDeveloperKeysLabelApi extends DeepLSDK
      * @see AdminRenameDeveloperKeyResponse200Headers::fromResponse() HTTP 200
      */
     public static function put(
-        AdminRenameDeveloperKeyBody $body,
+        Put $body,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,

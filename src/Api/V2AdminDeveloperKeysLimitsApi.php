@@ -7,7 +7,8 @@ use \Closure;
 use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{AdminSetDeveloperKeyUsageLimitsBody, ApiKey, ErrorResponse};
+use \DeepLSDK\DTOs\{ApiKey, ErrorResponse};
+use \DeepLSDK\DTOs\V2\Admin\DeveloperKeys\Limits\Put;
 use \DeepLSDK\Headers\AdminSetDeveloperKeyUsageLimitsResponse200Headers;
 use \Psr\Http\Message\ResponseInterface;
 use \SDKClient\Methods;
@@ -20,7 +21,7 @@ final class V2AdminDeveloperKeysLimitsApi extends DeepLSDK
      * @see AdminSetDeveloperKeyUsageLimitsResponse200Headers::fromResponse() HTTP 200
      */
     public static function put(
-        AdminSetDeveloperKeyUsageLimitsBody $body,
+        Put $body,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,

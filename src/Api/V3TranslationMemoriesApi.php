@@ -7,7 +7,8 @@ use \Closure;
 use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{ErrorResponse, ListTranslationMemoriesResponse200, TranslationMemory};
+use \DeepLSDK\DTOs\{ErrorResponse, TranslationMemory};
+use \DeepLSDK\DTOs\V3\TranslationMemories\Get\Response200;
 use \DeepLSDK\Headers\{
     DeleteTranslationMemoryResponse204Headers, GetTranslationMemoryResponse200Headers,
     ListTranslationMemoriesResponse200Headers
@@ -29,8 +30,8 @@ final class V3TranslationMemoriesApi extends DeepLSDK
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListTranslationMemoriesResponse200 {
-        /** @var ListTranslationMemoriesResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/translation_memories',
@@ -40,7 +41,7 @@ final class V3TranslationMemoriesApi extends DeepLSDK
                     'auth_header' => [],
                 ],
             ],
-            responses: [200 => ListTranslationMemoriesResponse200::class, 400 => ErrorResponse::class, 401 => ErrorResponse::class, 403 => ErrorResponse::class, 429 => ErrorResponse::class, 500 => stdClass::class, 503 => stdClass::class],
+            responses: [200 => Response200::class, 400 => ErrorResponse::class, 401 => ErrorResponse::class, 403 => ErrorResponse::class, 429 => ErrorResponse::class, 500 => stdClass::class, 503 => stdClass::class],
             onResponse: $onResponse,
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');

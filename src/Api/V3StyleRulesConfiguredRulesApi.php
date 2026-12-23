@@ -7,7 +7,7 @@ use \Closure;
 use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{ConfiguredRules, ErrorResponse, StyleRuleList};
+use \DeepLSDK\DTOs\{ConfiguredRules, ErrorResponse, StyleRuleList};
 use \DeepLSDK\Headers\UpdateStyleRuleConfiguredRulesResponse200Headers;
 use \Psr\Http\Message\ResponseInterface;
 use \SDKClient\Methods;

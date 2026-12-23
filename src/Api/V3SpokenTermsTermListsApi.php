@@ -6,7 +6,7 @@ namespace DeepLSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{ErrorResponse, PutSpokenTermsListParameters, SpokenTermsList};
+use \DeepLSDK\DTOs\{ErrorResponse, PutSpokenTermsListParameters, SpokenTermsList};
 use \DeepLSDK\Enums\PutSpokenTermsListContentType;
 use \DeepLSDK\Headers\PutSpokenTermsListResponse200Headers;
 use \DeepLSDK\Query\DeleteSpokenTermsListQuery;

@@ -7,7 +7,8 @@ use \Closure;
 use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{ErrorResponse, GetGlossaryEntriesResponse400};
+use \DeepLSDK\DTOs\ErrorResponse;
+use \DeepLSDK\DTOs\V2\Glossaries\ByGlossaryId\Entries\Get\Response400;
 use \DeepLSDK\Headers\{AcceptHeaders, GetGlossaryEntriesResponse200Headers};
 use \Psr\Http\Message\ResponseInterface;
 use \SDKClient\Methods;
@@ -39,7 +40,7 @@ final class V2GlossariesEntriesApi extends DeepLSDK
                 ],
             ],
             stream: true,
-            responses: [200 => ResponseInterface::class, 400 => GetGlossaryEntriesResponse400::class, 401 => ErrorResponse::class, 403 => ErrorResponse::class, 404 => ErrorResponse::class, 413 => ErrorResponse::class, 415 => ErrorResponse::class, 429 => ErrorResponse::class, 456 => ErrorResponse::class, 500 => stdClass::class, 503 => stdClass::class, 529 => ErrorResponse::class],
+            responses: [200 => ResponseInterface::class, 400 => Response400::class, 401 => ErrorResponse::class, 403 => ErrorResponse::class, 404 => ErrorResponse::class, 413 => ErrorResponse::class, 415 => ErrorResponse::class, 429 => ErrorResponse::class, 456 => ErrorResponse::class, 500 => stdClass::class, 503 => stdClass::class, 529 => ErrorResponse::class],
             onResponse: $onResponse,
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');

@@ -7,7 +7,8 @@ use \Closure;
 use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{ErrorResponse, GetTranslationMemorySegmentsResponse200};
+use \DeepLSDK\DTOs\ErrorResponse;
+use \DeepLSDK\DTOs\V3\TranslationMemories\ByTranslationMemoryId\Segments\Get\Response200;
 use \DeepLSDK\Headers\GetTranslationMemorySegmentsResponse200Headers;
 use \DeepLSDK\Query\GetTranslationMemorySegmentsQuery;
 use \Psr\Http\Message\ResponseInterface;
@@ -27,8 +28,8 @@ final class V3TranslationMemoriesSegmentsApi extends DeepLSDK
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): GetTranslationMemorySegmentsResponse200 {
-        /** @var GetTranslationMemorySegmentsResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/translation_memories/{translation_memory_id}/segments',
@@ -39,7 +40,7 @@ final class V3TranslationMemoriesSegmentsApi extends DeepLSDK
                     'auth_header' => [],
                 ],
             ],
-            responses: [200 => GetTranslationMemorySegmentsResponse200::class, 400 => ErrorResponse::class, 401 => ErrorResponse::class, 403 => ErrorResponse::class, 404 => ErrorResponse::class, 429 => ErrorResponse::class, 500 => stdClass::class, 503 => stdClass::class],
+            responses: [200 => Response200::class, 400 => ErrorResponse::class, 401 => ErrorResponse::class, 403 => ErrorResponse::class, 404 => ErrorResponse::class, 429 => ErrorResponse::class, 500 => stdClass::class, 503 => stdClass::class],
             onResponse: $onResponse,
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');

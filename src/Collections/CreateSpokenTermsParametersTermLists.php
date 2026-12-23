@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace DeepLSDK\Collections;
 
-use \DeepLSDK\DTO\SpokenTermsListInput;
+use \DeepLSDK\DTOs\SpokenTermsListInput;
 use \TypedArray\TypedCollection;
 
 final class CreateSpokenTermsParametersTermLists extends TypedCollection

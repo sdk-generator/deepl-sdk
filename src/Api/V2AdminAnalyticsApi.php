@@ -7,7 +7,8 @@ use \Closure;
 use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{AdminGetAnalyticsResponse400, AdminUsageReport, ErrorResponse};
+use \DeepLSDK\DTOs\{AdminUsageReport, ErrorResponse};
+use \DeepLSDK\DTOs\V2\Admin\Analytics\Get\Response400;
 use \DeepLSDK\Headers\{AdminGetAnalyticsResponse200Headers, AdminGetAnalyticsResponse400Headers};
 use \DeepLSDK\Query\AdminGetAnalyticsQuery;
 use \Psr\Http\Message\ResponseInterface;
@@ -37,7 +38,7 @@ final class V2AdminAnalyticsApi extends DeepLSDK
                     'auth_header' => [],
                 ],
             ],
-            responses: [200 => AdminUsageReport::class, 400 => AdminGetAnalyticsResponse400::class, 403 => ErrorResponse::class, 404 => ErrorResponse::class, 500 => stdClass::class],
+            responses: [200 => AdminUsageReport::class, 400 => Response400::class, 403 => ErrorResponse::class, 404 => ErrorResponse::class, 500 => stdClass::class],
             onResponse: $onResponse,
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');

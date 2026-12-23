@@ -7,7 +7,7 @@ use \Closure;
 use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{DocumentKey, DocumentTranslationError, ErrorResponse};
+use \DeepLSDK\DTOs\{DocumentKey, DocumentTranslationError, ErrorResponse};
 use \DeepLSDK\Enums\DownloadDocumentContentType;
 use \DeepLSDK\Headers\DownloadDocumentResponse200Headers;
 use \Psr\Http\Message\ResponseInterface;

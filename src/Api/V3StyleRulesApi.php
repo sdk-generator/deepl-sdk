@@ -7,9 +7,10 @@ use \Closure;
 use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{
-    CreateStyleRuleListBody, ErrorResponse, GetStyleRuleListsResponse200, StyleRuleList, UpdateStyleRuleListBody
-};
+use \DeepLSDK\DTOs\{ErrorResponse, StyleRuleList};
+use \DeepLSDK\DTOs\V3\StyleRules\Post;
+use \DeepLSDK\DTOs\V3\StyleRules\ByStyleId\Patch;
+use \DeepLSDK\DTOs\V3\StyleRules\Get\Response200;
 use \DeepLSDK\Headers\{
     CreateStyleRuleListResponse201Headers, DeleteStyleRuleListResponse204Headers, GetStyleRuleListResponse200Headers,
     GetStyleRuleListsResponse200Headers, UpdateStyleRuleListResponse200Headers
@@ -31,8 +32,8 @@ final class V3StyleRulesApi extends DeepLSDK
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): GetStyleRuleListsResponse200 {
-        /** @var GetStyleRuleListsResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/style_rules',
@@ -42,7 +43,7 @@ final class V3StyleRulesApi extends DeepLSDK
                     'auth_header' => [],
                 ],
             ],
-            responses: [200 => GetStyleRuleListsResponse200::class, 400 => ErrorResponse::class, 401 => ErrorResponse::class, 403 => ErrorResponse::class, 429 => ErrorResponse::class, 500 => stdClass::class, 503 => stdClass::class],
+            responses: [200 => Response200::class, 400 => ErrorResponse::class, 401 => ErrorResponse::class, 403 => ErrorResponse::class, 429 => ErrorResponse::class, 500 => stdClass::class, 503 => stdClass::class],
             onResponse: $onResponse,
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
@@ -54,7 +55,7 @@ final class V3StyleRulesApi extends DeepLSDK
      * @see CreateStyleRuleListResponse201Headers::fromResponse() HTTP 201
      */
     public static function post(
-        CreateStyleRuleListBody $body,
+        Post $body,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,
@@ -135,7 +136,7 @@ final class V3StyleRulesApi extends DeepLSDK
      */
     public static function patchByStyleId(
         string $style_id,
-        UpdateStyleRuleListBody $body,
+        Patch $body,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,

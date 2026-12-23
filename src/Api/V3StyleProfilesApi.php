@@ -7,9 +7,10 @@ use \Closure;
 use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{
-    CreateStyleProfileBody, ErrorResponse, ListStyleProfilesResponse200, StyleProfile, UpdateStyleProfileBody
-};
+use \DeepLSDK\DTOs\{ErrorResponse, StyleProfile};
+use \DeepLSDK\DTOs\V3\StyleProfiles\Post;
+use \DeepLSDK\DTOs\V3\StyleProfiles\ByStyleProfileId\Patch;
+use \DeepLSDK\DTOs\V3\StyleProfiles\Get\Response200;
 use \DeepLSDK\Headers\{
     CreateStyleProfileResponse201Headers, DeleteStyleProfileResponse204Headers, GetStyleProfileResponse200Headers,
     ListStyleProfilesResponse200Headers, UpdateStyleProfileResponse200Headers
@@ -31,8 +32,8 @@ final class V3StyleProfilesApi extends DeepLSDK
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListStyleProfilesResponse200 {
-        /** @var ListStyleProfilesResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/style_profiles',
@@ -42,7 +43,7 @@ final class V3StyleProfilesApi extends DeepLSDK
                     'auth_header' => [],
                 ],
             ],
-            responses: [200 => ListStyleProfilesResponse200::class, 400 => ErrorResponse::class, 401 => ErrorResponse::class, 403 => ErrorResponse::class, 429 => ErrorResponse::class, 500 => stdClass::class, 503 => stdClass::class],
+            responses: [200 => Response200::class, 400 => ErrorResponse::class, 401 => ErrorResponse::class, 403 => ErrorResponse::class, 429 => ErrorResponse::class, 500 => stdClass::class, 503 => stdClass::class],
             onResponse: $onResponse,
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
@@ -54,7 +55,7 @@ final class V3StyleProfilesApi extends DeepLSDK
      * @see CreateStyleProfileResponse201Headers::fromResponse() HTTP 201
      */
     public static function post(
-        CreateStyleProfileBody $body,
+        Post $body,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,
@@ -135,7 +136,7 @@ final class V3StyleProfilesApi extends DeepLSDK
      */
     public static function patchByStyleProfileId(
         string $style_profile_id,
-        UpdateStyleProfileBody $body,
+        Patch $body,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,

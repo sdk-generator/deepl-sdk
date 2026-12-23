@@ -7,9 +7,10 @@ use \Closure;
 use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{
-    DocumentKey, ErrorResponse, GetDocumentStatusResponse200, TranslateDocumentBody, TranslateDocumentResponse200
-};
+use \DeepLSDK\DTOs\{DocumentKey, ErrorResponse};
+use \DeepLSDK\DTOs\V2\Document\Post;
+use \DeepLSDK\DTOs\V2\Document\ByDocumentId\Post\Response200 as Response2002;
+use \DeepLSDK\DTOs\V2\Document\Post\Response200;
 use \DeepLSDK\Enums\GetDocumentStatusContentType;
 use \DeepLSDK\Headers\{GetDocumentStatusResponse200Headers, TranslateDocumentResponse200Headers};
 use \Psr\Http\Message\ResponseInterface;
@@ -24,12 +25,12 @@ final class V2DocumentApi extends DeepLSDK
      * @see TranslateDocumentResponse200Headers::fromResponse() HTTP 200
      */
     public static function post(
-        TranslateDocumentBody $body,
+        Post $body,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): TranslateDocumentResponse200 {
-        /** @var TranslateDocumentResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v2/document',
@@ -40,7 +41,7 @@ final class V2DocumentApi extends DeepLSDK
                     'auth_header' => [],
                 ],
             ],
-            responses: [200 => TranslateDocumentResponse200::class, 400 => ErrorResponse::class, 403 => ErrorResponse::class, 404 => ErrorResponse::class, 413 => ErrorResponse::class, 429 => ErrorResponse::class, 456 => ErrorResponse::class, 500 => stdClass::class, 504 => stdClass::class, 529 => ErrorResponse::class],
+            responses: [200 => Response200::class, 400 => ErrorResponse::class, 403 => ErrorResponse::class, 404 => ErrorResponse::class, 413 => ErrorResponse::class, 429 => ErrorResponse::class, 456 => ErrorResponse::class, 500 => stdClass::class, 504 => stdClass::class, 529 => ErrorResponse::class],
             onResponse: $onResponse,
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
@@ -58,8 +59,8 @@ final class V2DocumentApi extends DeepLSDK
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): GetDocumentStatusResponse200 {
-        /** @var GetDocumentStatusResponse200 $result */
+    ): Response2002 {
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v2/document/{document_id}',
@@ -71,7 +72,7 @@ final class V2DocumentApi extends DeepLSDK
                     'auth_header' => [],
                 ],
             ],
-            responses: [200 => GetDocumentStatusResponse200::class, 400 => ErrorResponse::class, 403 => ErrorResponse::class, 404 => ErrorResponse::class, 413 => ErrorResponse::class, 429 => ErrorResponse::class, 456 => ErrorResponse::class, 500 => stdClass::class, 504 => stdClass::class, 529 => ErrorResponse::class],
+            responses: [200 => Response2002::class, 400 => ErrorResponse::class, 403 => ErrorResponse::class, 404 => ErrorResponse::class, 413 => ErrorResponse::class, 429 => ErrorResponse::class, 456 => ErrorResponse::class, 500 => stdClass::class, 504 => stdClass::class, 529 => ErrorResponse::class],
             onResponse: $onResponse,
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');

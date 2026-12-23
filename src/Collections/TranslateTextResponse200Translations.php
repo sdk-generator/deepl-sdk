@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace DeepLSDK\Collections;
 
-use \DeepLSDK\DTO\TranslateTextResponse200TranslationsItem;
+use \DeepLSDK\DTOs\V2\Translate\Post\Response200\Translations\Item;
 use \TypedArray\TypedCollection;
 
 final class TranslateTextResponse200Translations extends TypedCollection
 {
-    protected TranslateTextResponse200TranslationsItem $type;
+    protected Item $type;
 }

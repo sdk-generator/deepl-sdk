@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace DeepLSDK\Collections;
 
-use \DeepLSDK\DTO\RephraseTextResponse200ImprovementsItem;
+use \DeepLSDK\DTOs\V2\Write\Rephrase\Post\Response200\Improvements\Item;
 use \TypedArray\TypedCollection;
 
 final class RephraseTextResponse200Improvements extends TypedCollection
 {
-    protected RephraseTextResponse200ImprovementsItem $type;
+    protected Item $type;
 }

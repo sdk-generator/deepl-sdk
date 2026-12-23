@@ -7,7 +7,8 @@ use \Closure;
 use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{ErrorResponse, GetMultilingualGlossaryEntriesResponse200, GetMultilingualGlossaryEntriesResponse400};
+use \DeepLSDK\DTOs\ErrorResponse;
+use \DeepLSDK\DTOs\V3\Glossaries\ByGlossaryId\Entries\Get\{Response200, Response400};
 use \DeepLSDK\Headers\GetMultilingualGlossaryEntriesResponse200Headers;
 use \DeepLSDK\Query\SourceLangTargetLangQuery;
 use \Psr\Http\Message\ResponseInterface;
@@ -27,8 +28,8 @@ final class V3GlossariesEntriesApi extends DeepLSDK
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): GetMultilingualGlossaryEntriesResponse200 {
-        /** @var GetMultilingualGlossaryEntriesResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/glossaries/{glossary_id}/entries',
@@ -39,7 +40,7 @@ final class V3GlossariesEntriesApi extends DeepLSDK
                     'auth_header' => [],
                 ],
             ],
-            responses: [200 => GetMultilingualGlossaryEntriesResponse200::class, 400 => GetMultilingualGlossaryEntriesResponse400::class, 401 => ErrorResponse::class, 403 => ErrorResponse::class, 404 => ErrorResponse::class, 413 => ErrorResponse::class, 415 => ErrorResponse::class, 429 => ErrorResponse::class, 456 => ErrorResponse::class, 500 => stdClass::class, 503 => stdClass::class, 529 => ErrorResponse::class],
+            responses: [200 => Response200::class, 400 => Response400::class, 401 => ErrorResponse::class, 403 => ErrorResponse::class, 404 => ErrorResponse::class, 413 => ErrorResponse::class, 415 => ErrorResponse::class, 429 => ErrorResponse::class, 456 => ErrorResponse::class, 500 => stdClass::class, 503 => stdClass::class, 529 => ErrorResponse::class],
             onResponse: $onResponse,
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');

@@ -5,7 +5,7 @@ namespace DeepLSDK\Api;
 
 use \UnexpectedValueException;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{
+use \DeepLSDK\DTOs\{
     ErrorResponse, VoiceTranslateCreateJobRequest, VoiceTranslateCreateJobResponse, VoiceTranslateJobStatusResponse
 };
 use \DeepLSDK\Query\IncludeModelQuery;

@@ -7,7 +7,7 @@ use \Closure;
 use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{ErrorResponse, TranslationMemoryJob};
+use \DeepLSDK\DTOs\{ErrorResponse, TranslationMemoryJob};
 use \DeepLSDK\Headers\GetTranslationMemoryJobResponse200Headers;
 use \Psr\Http\Message\ResponseInterface;
 use \SDKClient\Methods;

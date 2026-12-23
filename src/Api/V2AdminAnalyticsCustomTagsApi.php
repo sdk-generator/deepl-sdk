@@ -7,7 +7,8 @@ use \Closure;
 use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{AdminGetCustomTagAnalyticsResponse400, CustomTagUsageReport, ErrorResponse};
+use \DeepLSDK\DTOs\{CustomTagUsageReport, ErrorResponse};
+use \DeepLSDK\DTOs\V2\Admin\Analytics\CustomTags\Get\Response400;
 use \DeepLSDK\Headers\{AdminGetCustomTagAnalyticsResponse200Headers, AdminGetCustomTagAnalyticsResponse400Headers};
 use \DeepLSDK\Query\AdminGetCustomTagAnalyticsQuery;
 use \Psr\Http\Message\ResponseInterface;
@@ -37,7 +38,7 @@ final class V2AdminAnalyticsCustomTagsApi extends DeepLSDK
                     'auth_header' => [],
                 ],
             ],
-            responses: [200 => CustomTagUsageReport::class, 400 => AdminGetCustomTagAnalyticsResponse400::class, 403 => ErrorResponse::class, 404 => ErrorResponse::class, 500 => stdClass::class],
+            responses: [200 => CustomTagUsageReport::class, 400 => Response400::class, 403 => ErrorResponse::class, 404 => ErrorResponse::class, 500 => stdClass::class],
             onResponse: $onResponse,
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');

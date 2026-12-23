@@ -6,9 +6,8 @@ namespace DeepLSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{
-    CreateSpokenTermsParameters, ErrorResponse, ListSpokenTermsResponse200, PatchSpokenTermsParameters, SpokenTerms
-};
+use \DeepLSDK\DTOs\{CreateSpokenTermsParameters, ErrorResponse, PatchSpokenTermsParameters, SpokenTerms};
+use \DeepLSDK\DTOs\V3\SpokenTerms\Get\Response200;
 use \DeepLSDK\Enums\{CreateSpokenTermsContentType, PatchSpokenTermsContentType};
 use \DeepLSDK\Headers\{
     CreateSpokenTermsResponse201Headers, GetSpokenTermsResponse200Headers, ListSpokenTermsResponse200Headers,
@@ -29,8 +28,8 @@ final class V3SpokenTermsApi extends DeepLSDK
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListSpokenTermsResponse200 {
-        /** @var ListSpokenTermsResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/spoken-terms',
@@ -39,7 +38,7 @@ final class V3SpokenTermsApi extends DeepLSDK
                     'auth_header' => [],
                 ],
             ],
-            responses: [200 => ListSpokenTermsResponse200::class, 401 => ErrorResponse::class, 403 => ErrorResponse::class, 429 => ErrorResponse::class],
+            responses: [200 => Response200::class, 401 => ErrorResponse::class, 403 => ErrorResponse::class, 429 => ErrorResponse::class],
             onResponse: $onResponse,
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');

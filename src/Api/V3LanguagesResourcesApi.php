@@ -8,7 +8,7 @@ use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
 use \DeepLSDK\Collections\GetLanguageResourcesResponse200;
-use \DeepLSDK\DTO\ErrorResponse;
+use \DeepLSDK\DTOs\ErrorResponse;
 use \DeepLSDK\Headers\GetLanguageResourcesResponse200Headers;
 use \Psr\Http\Message\ResponseInterface;
 use \SDKClient\Methods;

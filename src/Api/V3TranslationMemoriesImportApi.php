@@ -7,7 +7,9 @@ use \Closure;
 use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{CreateTranslationMemoryImportBody, CreateTranslationMemoryImportResponse202, ErrorResponse};
+use \DeepLSDK\DTOs\ErrorResponse;
+use \DeepLSDK\DTOs\V3\TranslationMemories\Import\Post;
+use \DeepLSDK\DTOs\V3\TranslationMemories\Import\Post\Response202;
 use \DeepLSDK\Headers\CreateTranslationMemoryImportResponse202Headers;
 use \Psr\Http\Message\ResponseInterface;
 use \SDKClient\Methods;
@@ -20,12 +22,12 @@ final class V3TranslationMemoriesImportApi extends DeepLSDK
      * @see CreateTranslationMemoryImportResponse202Headers::fromResponse() HTTP 202
      */
     public static function post(
-        CreateTranslationMemoryImportBody $body,
+        Post $body,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): CreateTranslationMemoryImportResponse202 {
-        /** @var CreateTranslationMemoryImportResponse202 $result */
+    ): Response202 {
+        /** @var Response202 $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v3/translation_memories/import',
@@ -36,7 +38,7 @@ final class V3TranslationMemoriesImportApi extends DeepLSDK
                     'auth_header' => [],
                 ],
             ],
-            responses: [202 => CreateTranslationMemoryImportResponse202::class, 400 => ErrorResponse::class, 401 => ErrorResponse::class, 403 => ErrorResponse::class, 429 => ErrorResponse::class, 456 => ErrorResponse::class, 500 => stdClass::class, 503 => stdClass::class],
+            responses: [202 => Response202::class, 400 => ErrorResponse::class, 401 => ErrorResponse::class, 403 => ErrorResponse::class, 429 => ErrorResponse::class, 456 => ErrorResponse::class, 500 => stdClass::class, 503 => stdClass::class],
             onResponse: $onResponse,
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');

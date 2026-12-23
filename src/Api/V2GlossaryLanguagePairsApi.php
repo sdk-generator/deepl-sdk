@@ -7,7 +7,8 @@ use \Closure;
 use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{ErrorResponse, ListGlossaryLanguagesResponse200, ListGlossaryLanguagesResponse400};
+use \DeepLSDK\DTOs\ErrorResponse;
+use \DeepLSDK\DTOs\V2\GlossaryLanguagePairs\Get\{Response200, Response400};
 use \DeepLSDK\Headers\ListGlossaryLanguagesResponse200Headers;
 use \Psr\Http\Message\ResponseInterface;
 use \SDKClient\Methods;
@@ -23,8 +24,8 @@ final class V2GlossaryLanguagePairsApi extends DeepLSDK
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListGlossaryLanguagesResponse200 {
-        /** @var ListGlossaryLanguagesResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v2/glossary-language-pairs',
@@ -33,7 +34,7 @@ final class V2GlossaryLanguagePairsApi extends DeepLSDK
                     'auth_header' => [],
                 ],
             ],
-            responses: [200 => ListGlossaryLanguagesResponse200::class, 400 => ListGlossaryLanguagesResponse400::class, 401 => ErrorResponse::class, 403 => ErrorResponse::class, 404 => ErrorResponse::class, 413 => ErrorResponse::class, 415 => ErrorResponse::class, 429 => ErrorResponse::class, 456 => ErrorResponse::class, 500 => stdClass::class, 503 => stdClass::class, 529 => ErrorResponse::class],
+            responses: [200 => Response200::class, 400 => Response400::class, 401 => ErrorResponse::class, 403 => ErrorResponse::class, 404 => ErrorResponse::class, 413 => ErrorResponse::class, 415 => ErrorResponse::class, 429 => ErrorResponse::class, 456 => ErrorResponse::class, 500 => stdClass::class, 503 => stdClass::class, 529 => ErrorResponse::class],
             onResponse: $onResponse,
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');

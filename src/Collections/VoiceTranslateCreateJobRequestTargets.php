@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace DeepLSDK\Collections;
 
-use \DeepLSDK\DTO\VoiceTranslateJobTargetRequest;
+use \DeepLSDK\DTOs\VoiceTranslateJobTargetRequest;
 use \TypedArray\TypedCollection;
 
 final class VoiceTranslateCreateJobRequestTargets extends TypedCollection

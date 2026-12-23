@@ -7,10 +7,9 @@ use \Closure;
 use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{
-    DeleteDictionaryResponse400, ErrorResponse, MultilingualGlossaryEntries, MultilingualGlossaryEntriesInformation,
-    ReplaceDictionaryResponse400
-};
+use \DeepLSDK\DTOs\{ErrorResponse, MultilingualGlossaryEntries, MultilingualGlossaryEntriesInformation};
+use \DeepLSDK\DTOs\V3\Glossaries\ByGlossaryId\Dictionaries\Delete\Response400;
+use \DeepLSDK\DTOs\V3\Glossaries\ByGlossaryId\Dictionaries\Put\Response400 as Response4002;
 use \DeepLSDK\Headers\ReplaceDictionaryResponse200Headers;
 use \DeepLSDK\Query\SourceLangTargetLangQuery;
 use \Psr\Http\Message\ResponseInterface;
@@ -36,7 +35,7 @@ final class V3GlossariesDictionariesApi extends DeepLSDK
                     'auth_header' => [],
                 ],
             ],
-            responses: [204 => null, 400 => DeleteDictionaryResponse400::class, 401 => ErrorResponse::class, 403 => ErrorResponse::class, 404 => ErrorResponse::class, 413 => ErrorResponse::class, 415 => ErrorResponse::class, 429 => ErrorResponse::class, 456 => ErrorResponse::class, 500 => stdClass::class, 503 => stdClass::class, 529 => ErrorResponse::class],
+            responses: [204 => null, 400 => Response400::class, 401 => ErrorResponse::class, 403 => ErrorResponse::class, 404 => ErrorResponse::class, 413 => ErrorResponse::class, 415 => ErrorResponse::class, 429 => ErrorResponse::class, 456 => ErrorResponse::class, 500 => stdClass::class, 503 => stdClass::class, 529 => ErrorResponse::class],
             connector: self::connection($connector, $server),
         );
     }
@@ -64,7 +63,7 @@ final class V3GlossariesDictionariesApi extends DeepLSDK
                     'auth_header' => [],
                 ],
             ],
-            responses: [200 => MultilingualGlossaryEntriesInformation::class, 400 => ReplaceDictionaryResponse400::class, 401 => ErrorResponse::class, 403 => ErrorResponse::class, 404 => ErrorResponse::class, 413 => ErrorResponse::class, 415 => ErrorResponse::class, 429 => ErrorResponse::class, 456 => ErrorResponse::class, 500 => stdClass::class, 503 => stdClass::class, 529 => ErrorResponse::class],
+            responses: [200 => MultilingualGlossaryEntriesInformation::class, 400 => Response4002::class, 401 => ErrorResponse::class, 403 => ErrorResponse::class, 404 => ErrorResponse::class, 413 => ErrorResponse::class, 415 => ErrorResponse::class, 429 => ErrorResponse::class, 456 => ErrorResponse::class, 500 => stdClass::class, 503 => stdClass::class, 529 => ErrorResponse::class],
             onResponse: $onResponse,
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');

@@ -1,8 +1,16 @@
 # DeepL SDK for PHP: operations
 
+## DTO imports
+
+In the Runtime 4 preview, named DTOs follow the schema hierarchy. Inline DTOs follow the route and HTTP verb. See [`Post`](../src/DTOs/V2/Translate/Post.php) in this SDK.
+
+```php
+use \DeepLSDK\DTOs\V2\Translate\Post;
+```
+
 ## Enum example
 
-For [`CreateGlossaryParameters`](../src/DTO/CreateGlossaryParameters.php), check that `entries_format` is set before comparing it with [`EntriesFormat`](../src/Enums/EntriesFormat.php). The following Runtime 4 example uses the wire value `csv`.
+For [`CreateGlossaryParameters`](../src/DTOs/CreateGlossaryParameters.php), check that `entries_format` is set before comparing it with [`EntriesFormat`](../src/Enums/EntriesFormat.php). The following Runtime 4 example uses the wire value `csv`.
 
 ```php
 use \DeepLSDK\Enums\EntriesFormat;

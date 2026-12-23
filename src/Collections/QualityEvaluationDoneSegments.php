@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace DeepLSDK\Collections;
 
-use \DeepLSDK\DTO\QualityEvaluationSegment;
+use \DeepLSDK\DTOs\QualityEvaluationSegment;
 use \TypedArray\TypedCollection;
 
 final class QualityEvaluationDoneSegments extends TypedCollection

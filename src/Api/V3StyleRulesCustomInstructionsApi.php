@@ -7,7 +7,9 @@ use \Closure;
 use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{CreateCustomInstructionBody, CustomInstruction, ErrorResponse, UpdateCustomInstructionBody};
+use \DeepLSDK\DTOs\{CustomInstruction, ErrorResponse};
+use \DeepLSDK\DTOs\V3\StyleRules\ByStyleId\CustomInstructions\Post;
+use \DeepLSDK\DTOs\V3\StyleRules\ByStyleId\CustomInstructions\ByInstructionId\Put;
 use \DeepLSDK\Headers\{
     CreateCustomInstructionResponse201Headers, DeleteCustomInstructionResponse204Headers,
     GetCustomInstructionResponse200Headers, UpdateCustomInstructionResponse200Headers
@@ -26,7 +28,7 @@ final class V3StyleRulesCustomInstructionsApi extends DeepLSDK
      */
     public static function postByStyleId(
         string $style_id,
-        CreateCustomInstructionBody $body,
+        Post $body,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,
@@ -108,7 +110,7 @@ final class V3StyleRulesCustomInstructionsApi extends DeepLSDK
      */
     public static function putByStyleIdAndInstructionId(
         InstructionIdStyleIdPath $path,
-        UpdateCustomInstructionBody $body,
+        Put $body,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,

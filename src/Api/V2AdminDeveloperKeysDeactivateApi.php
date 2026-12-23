@@ -7,7 +7,8 @@ use \Closure;
 use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{AdminDeactivateDeveloperKeyBody, ApiKey, ErrorResponse};
+use \DeepLSDK\DTOs\{ApiKey, ErrorResponse};
+use \DeepLSDK\DTOs\V2\Admin\DeveloperKeys\Deactivate\Put;
 use \DeepLSDK\Headers\AdminDeactivateDeveloperKeyResponse200Headers;
 use \Psr\Http\Message\ResponseInterface;
 use \SDKClient\Methods;
@@ -20,7 +21,7 @@ final class V2AdminDeveloperKeysDeactivateApi extends DeepLSDK
      * @see AdminDeactivateDeveloperKeyResponse200Headers::fromResponse() HTTP 200
      */
     public static function put(
-        AdminDeactivateDeveloperKeyBody $body,
+        Put $body,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,

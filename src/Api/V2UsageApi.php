@@ -7,7 +7,7 @@ use \Closure;
 use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{ErrorResponse, UsageResponse};
+use \DeepLSDK\DTOs\{ErrorResponse, UsageResponse};
 use \DeepLSDK\Headers\GetUsageResponse200Headers;
 use \Psr\Http\Message\ResponseInterface;
 use \SDKClient\Methods;

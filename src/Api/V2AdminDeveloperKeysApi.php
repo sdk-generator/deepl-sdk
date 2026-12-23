@@ -8,7 +8,8 @@ use \UnexpectedValueException;
 use \stdClass;
 use \DeepLSDK\DeepLSDK;
 use \DeepLSDK\Collections\AdminGetDeveloperKeysResponse200;
-use \DeepLSDK\DTO\{AdminCreateDeveloperKeyBody, ApiKey, ErrorResponse};
+use \DeepLSDK\DTOs\{ApiKey, ErrorResponse};
+use \DeepLSDK\DTOs\V2\Admin\DeveloperKeys\Post;
 use \DeepLSDK\Headers\{AdminCreateDeveloperKeyResponse200Headers, AdminGetDeveloperKeysResponse200Headers};
 use \Psr\Http\Message\ResponseInterface;
 use \SDKClient\Methods;
@@ -46,7 +47,7 @@ final class V2AdminDeveloperKeysApi extends DeepLSDK
      * @see AdminCreateDeveloperKeyResponse200Headers::fromResponse() HTTP 200
      */
     public static function post(
-        AdminCreateDeveloperKeyBody $body,
+        Post $body,
         ?Closure $onResponse = null,
         ?Connector $connector = null,
         string|int|null $server = null,

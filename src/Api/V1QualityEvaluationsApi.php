@@ -6,7 +6,7 @@ namespace DeepLSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{
+use \DeepLSDK\DTOs\{
     ErrorResponse, QualityEvaluationApiError, QualityEvaluationDone, QualityEvaluationFailed,
     QualityEvaluationProcessing
 };

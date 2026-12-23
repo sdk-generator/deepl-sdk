@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace DeepLSDK\Collections;
 
-use \DeepLSDK\DTO\UsageResponseProductsItem;
+use \DeepLSDK\DTOs\UsageResponse\Products\Item;
 use \TypedArray\TypedCollection;
 
 final class UsageResponseProducts extends TypedCollection
 {
-    protected UsageResponseProductsItem $type;
+    protected Item $type;
 }

@@ -6,7 +6,7 @@ namespace DeepLSDK\Api;
 use \Closure;
 use \UnexpectedValueException;
 use \DeepLSDK\DeepLSDK;
-use \DeepLSDK\DTO\{ErrorResponse, SpokenTermsEntries};
+use \DeepLSDK\DTOs\{ErrorResponse, SpokenTermsEntries};
 use \DeepLSDK\Headers\GetSpokenTermsEntriesResponse200Headers;
 use \DeepLSDK\Query\GetSpokenTermsEntriesQuery;
 use \Psr\Http\Message\ResponseInterface;
