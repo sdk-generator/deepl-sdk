@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace DeepLSDK\DTOs;
 
-use \DeepLSDK\Collections\{VoiceTranslateJobStatusResponseResults, VoiceTranslateJobStatusResponseTargets};
+use \DeepLSDK\Collections\{VoiceTranslateJobTargetResponseArray, VoiceTranslateJobTargetResultArray};
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -25,13 +25,13 @@ final class VoiceTranslateJobStatusResponse extends DTO
     public string $product;
 
     #[Required]
-    public VoiceTranslateJobStatusResponseResults $results;
+    public VoiceTranslateJobTargetResultArray $results;
 
     #[Required]
     public JobSourceFileResponse $source_file;
 
     #[Required]
-    public VoiceTranslateJobStatusResponseTargets $targets;
+    public VoiceTranslateJobTargetResponseArray $targets;
 
     #[Required]
     public string $updated_at;

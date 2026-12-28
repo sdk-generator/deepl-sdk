@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace DeepLSDK\DTOs;
 
-use \DeepLSDK\Collections\CreateSpokenTermsParametersTermLists;
+use \DeepLSDK\Collections\SpokenTermsListInputArray;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -13,5 +13,5 @@ final class CreateSpokenTermsParameters extends DTO
     public string $name;
 
     #[Required]
-    public CreateSpokenTermsParametersTermLists $term_lists;
+    public SpokenTermsListInputArray $term_lists;
 }

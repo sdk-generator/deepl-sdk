@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace DeepLSDK\DTOs;
 
-use \DeepLSDK\Collections\QualityEvaluationAppliedGlossaryTermPairRanges;
+use \DeepLSDK\Collections\QualityEvaluationSpanArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class QualityEvaluationAppliedGlossaryTermPair extends DTO
 {
     #[Required]
-    public QualityEvaluationAppliedGlossaryTermPairRanges $ranges;
+    public QualityEvaluationSpanArray $ranges;
 
     #[Required]
     public string $source_term;

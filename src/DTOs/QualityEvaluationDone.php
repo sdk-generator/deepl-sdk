@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace DeepLSDK\DTOs;
 
-use \DeepLSDK\Collections\QualityEvaluationDoneSegments;
+use \DeepLSDK\Collections\QualityEvaluationSegmentArray;
 use \SDKRuntime\Attributes\{Required, Wire};
 use \SDKRuntime\Models\DTO;
 
@@ -13,7 +13,7 @@ final class QualityEvaluationDone extends DTO
     public string $job_id;
 
     #[Required]
-    public QualityEvaluationDoneSegments $segments;
+    public QualityEvaluationSegmentArray $segments;
 
     #[Wire('status')]
     public const string STATUS = 'done';

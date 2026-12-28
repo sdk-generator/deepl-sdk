@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace DeepLSDK\DTOs;
 
-use \DeepLSDK\Collections\StyleRuleListCustomInstructions;
+use \DeepLSDK\Collections\CustomInstructionArray;
 use \DeepLSDK\Enums\StyleRuleLanguage;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
@@ -15,7 +15,7 @@ final class StyleRuleList extends DTO
     #[Required]
     public string $creation_time;
 
-    public StyleRuleListCustomInstructions $custom_instructions;
+    public CustomInstructionArray $custom_instructions;
 
     #[Required]
     public StyleRuleLanguage $language;

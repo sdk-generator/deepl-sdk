@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace DeepLSDK\DTOs\V2\GlossaryLanguagePairs\Get;
 
-use \DeepLSDK\Collections\ListGlossaryLanguagesResponse200SupportedLanguages;
+use \DeepLSDK\Collections\V2\GlossaryLanguagePairs\Get\Response200\SupportedLanguages;
 use \SDKRuntime\Models\DTO;
 
 final class Response200 extends DTO
 {
-    public ListGlossaryLanguagesResponse200SupportedLanguages $supported_languages;
+    public SupportedLanguages $supported_languages;
 }

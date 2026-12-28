@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace DeepLSDK\DTOs;
 
-use \DeepLSDK\Collections\UsageResponseProducts;
+use \DeepLSDK\Collections\UsageResponse\Products;
 use \SDKRuntime\Models\DTO;
 
 final class UsageResponse extends DTO
@@ -22,7 +22,7 @@ final class UsageResponse extends DTO
 
     public string $end_time;
 
-    public UsageResponseProducts $products;
+    public Products $products;
 
     public int $speech_to_speech_minutes_count;
 

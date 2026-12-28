@@ -8,7 +8,7 @@ use \DeepLSDK\Enums\{
     VoiceFormality, VoiceMessageFormat, VoiceSourceLanguage, VoiceSourceLanguageMode, VoiceSourceMediaContentType,
     VoiceTargetMediaContentType, VoiceTargetMediaVoice
 };
-use \SDKRuntime\Attributes\{Items, Required};
+use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
 final class Post extends DTO
@@ -30,12 +30,12 @@ final class Post extends DTO
 
     public string $spoken_terms_id;
 
-    #[Items(max: 5)]
+    #[Length(max: 5)]
     public VoiceTargetLanguages $target_languages;
 
     public VoiceTargetMediaContentType $target_media_content_type;
 
-    #[Items(max: 1)]
+    #[Length(max: 1)]
     public VoiceTargetMediaLanguages $target_media_languages;
 
     public VoiceTargetMediaVoice $target_media_voice;

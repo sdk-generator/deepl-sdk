@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace DeepLSDK\DTOs;
 
-use \DeepLSDK\Collections\TranslationMemorySegmentTargets;
+use \DeepLSDK\Collections\TranslationMemoryTargetSegmentArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -20,7 +20,7 @@ final class TranslationMemorySegment extends DTO
     public string $source_text;
 
     #[Required]
-    public TranslationMemorySegmentTargets $targets;
+    public TranslationMemoryTargetSegmentArray $targets;
 
     public string $updated_time;
 }

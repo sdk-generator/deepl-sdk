@@ -6,7 +6,7 @@ namespace DeepLSDK\DTOs\V2\Document;
 use \DeepLSDK\Collections\Strings;
 use \DeepLSDK\Enums\Formality;
 use \Psr\Http\Message\UploadedFileInterface;
-use \SDKRuntime\Attributes\{Items, Range, Required};
+use \SDKRuntime\Attributes\{Length, Range, Required};
 use \SDKRuntime\Models\DTO;
 
 final class Post extends DTO
@@ -28,7 +28,7 @@ final class Post extends DTO
 
     public string $glossary_id;
 
-    #[Items(max: 5)]
+    #[Length(max: 5)]
     public Strings $glossary_ids;
 
     public string $input_conversion_options;

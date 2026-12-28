@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace DeepLSDK\DTOs;
 
-use \DeepLSDK\Collections\TranslationMemoryJobResults;
+use \DeepLSDK\Collections\TranslationMemoryJobResultArray;
 use \DeepLSDK\DTOs\TranslationMemoryJob\{Parameters, SourceFile};
 use \DeepLSDK\Enums\TranslationMemoryJobOperation;
 use \SDKRuntime\Attributes\Required;
@@ -27,7 +27,7 @@ final class TranslationMemoryJob extends DTO
     public string $product;
 
     #[Required]
-    public TranslationMemoryJobResults $results;
+    public TranslationMemoryJobResultArray $results;
 
     public SourceFile $source_file;
 

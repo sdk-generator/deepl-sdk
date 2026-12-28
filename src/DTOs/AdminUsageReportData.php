@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace DeepLSDK\DTOs;
 
-use \DeepLSDK\Collections\{AdminUsageReportDataKeyAndDayUsages, AdminUsageReportDataKeyUsages};
+use \DeepLSDK\Collections\{KeyAndDayUsageItemArray, KeyUsageItemArray};
 use \DeepLSDK\Enums\AdminUsageReportDataGroupBy;
 use \SDKRuntime\Models\DTO;
 
@@ -13,9 +13,9 @@ final class AdminUsageReportData extends DTO
 
     public AdminUsageReportDataGroupBy $group_by;
 
-    public AdminUsageReportDataKeyAndDayUsages $key_and_day_usages;
+    public KeyAndDayUsageItemArray $key_and_day_usages;
 
-    public AdminUsageReportDataKeyUsages $key_usages;
+    public KeyUsageItemArray $key_usages;
 
     public string $start_date;
 

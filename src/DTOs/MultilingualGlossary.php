@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace DeepLSDK\DTOs;
 
-use \DeepLSDK\Collections\MultilingualGlossaryDictionaries;
+use \DeepLSDK\Collections\GlossaryDictionaryArray;
 use \SDKRuntime\Models\DTO;
 
 final class MultilingualGlossary extends DTO
 {
     public string $creation_time;
 
-    public MultilingualGlossaryDictionaries $dictionaries;
+    public GlossaryDictionaryArray $dictionaries;
 
     public string $glossary_id;
 

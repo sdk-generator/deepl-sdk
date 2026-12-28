@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace DeepLSDK\DTOs;
 
-use \DeepLSDK\Collections\SpokenTermsTermLists;
+use \DeepLSDK\Collections\SpokenTermsListArray;
 use \SDKRuntime\Models\DTO;
 
 final class SpokenTerms extends DTO
@@ -14,5 +14,5 @@ final class SpokenTerms extends DTO
 
     public string $spoken_terms_id;
 
-    public SpokenTermsTermLists $term_lists;
+    public SpokenTermsListArray $term_lists;
 }

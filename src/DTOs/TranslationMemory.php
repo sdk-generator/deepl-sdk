@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace DeepLSDK\DTOs;
 
-use \DeepLSDK\Collections\TranslationMemoryTargetLanguages;
+use \DeepLSDK\Collections\TranslationMemory\TargetLanguages;
 use \DeepLSDK\Enums\TranslationMemorySourceLanguage;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
@@ -22,7 +22,7 @@ final class TranslationMemory extends DTO
     public TranslationMemorySourceLanguage $source_language;
 
     #[Required]
-    public TranslationMemoryTargetLanguages $target_languages;
+    public TargetLanguages $target_languages;
 
     #[Required]
     public string $translation_memory_id;

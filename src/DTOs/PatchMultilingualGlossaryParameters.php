@@ -3,12 +3,12 @@ declare(strict_types=1);
 
 namespace DeepLSDK\DTOs;
 
-use \DeepLSDK\Collections\PatchMultilingualGlossaryParametersDictionaries;
+use \DeepLSDK\Collections\GlossaryDictionaryArray;
 use \SDKRuntime\Models\DTO;
 
 final class PatchMultilingualGlossaryParameters extends DTO
 {
-    public PatchMultilingualGlossaryParametersDictionaries $dictionaries;
+    public GlossaryDictionaryArray $dictionaries;
 
     public string $name;
 }
