@@ -11,54 +11,55 @@ Translate text and documents, manage glossaries, read usage and languages, and u
 
 > Unofficial. Not affiliated with, endorsed by or supported by DeepL. See [NOTICE.md](NOTICE.md).
 
-## Runtime 4 preview
-
-Import [`Post`](docs/OPERATIONS.md#dto-imports) from `DeepLSDK\DTOs\V2\Translate`.
-
-Use [`CreateGlossaryParametersEntriesFormat`](docs/OPERATIONS.md#enum-example) for `CreateGlossaryParameters::$entries_format`. The sections below describe the published Runtime 3 package.
-
-## Why this SDK
-
-- 66 operations: translate, document, glossaries, languages, usage, admin and write.
-- Free and Pro plans: switch with one setting.
-- Typed requests catch a misspelled parameter before the network does.
-- **Generated from the contract, never edited by hand.** `src/` is produced from `contract/deepl-openapi.yaml` by [sdk-generator](https://github.com/sdk-generator/sdk-generator) on top of the shared [sdk-runtime](https://github.com/sdk-generator/sdk-runtime): when the contract changes you regenerate, you do not patch.
-- **Typed end to end.** 66 operations with typed inputs and responses. A request is a model whose fields are checked where you assign them (PHP 8.4 property hooks); an answer is a model; a list is a typed collection. PHPStan at the maximum level reports no error on the whole SDK.
-- **One way to fail.** An HTTP answer the contract does not declare as success is an `ApiException` that keeps the raw response and, when the API documents it, the decoded error as a model. Network failures keep their own type.
-- **Production controls included.** PSR-18 HTTP client (Guzzle by default), timeouts (30 s / 10 s by default), retries with `Retry-After`, redirect policy, middleware and per-environment servers, all in one `Configuration` object.
-
 ## Install
 
-PHP 8.4 or later. The package uses sdk-runtime 3.x.
+Version `0.6.0` requires PHP 8.4 or later. Composer installs [SDK Runtime 5](https://github.com/sdk-generator/sdk-runtime/tree/v5.0.0), [SDK Client](https://github.com/sdk-generator/sdk-client) and [Typed Array 2](https://github.com/sdk-generator/typed-array) with the SDK.
 
 ```bash
-composer require sdk-generator/deepl-sdk
+composer require "sdk-generator/deepl-sdk:^0.6.0"
 ```
 
 ## Quick start
 
+Check character usage for a DeepL API Pro account. For API Free, select the second server with `UsageApi::SERVERS[1]`. Set `DEEPL_AUTH_KEY` in your environment.
+
 ```php
 <?php
-use DeepLSDK\Configuration;
-use DeepLSDK\DeepLAPIDocumentationSDK;
-use DeepLSDK\DTOs\V2\Translate\Post as TranslateRequest;
-use DeepLSDK\V2\Translate;
-use SDKGenerator\Runtime\Security\SecurityCredentials;
+require __DIR__ . '/vendor/autoload.php';
 
-$configuration = new Configuration(); // Free plan: $configuration->baseUrl = 'https://api-free.deepl.com';
-$configuration->securityCredentials = new SecurityCredentials(['auth_header' => 'DeepL-Auth-Key ' . (getenv('DEEPL_AUTH_KEY') ?: '')]);
-DeepLAPIDocumentationSDK::configure($configuration);
+use \DeepLSDK\Api\V2\UsageApi;
+use \SDKClient\Authentication\{ApiKey, Security};
+use \SDKRuntime\Connector;
 
-$translation = Translate::post(new TranslateRequest((object) ['text' => ['Hello, world'], 'target_lang' => 'ES']));
+$key = getenv('DEEPL_AUTH_KEY') ?: throw new RuntimeException('Set DEEPL_AUTH_KEY.');
+$connector = new Connector(
+    UsageApi::SERVERS[0]['url'],
+    http_errors: true,
+    security: new Security(['auth_header' => ApiKey::header('Authorization', 'DeepL-Auth-Key ' . $key)]),
+);
 
-echo json_encode($translation), "\n";
+$usage = UsageApi::get(connector: $connector);
+echo $usage->character_count, " characters used\n";
 ```
 
-The same example is in [examples/quickstart.php](examples/quickstart.php). Every operation is listed in [docs/OPERATIONS.md](docs/OPERATIONS.md).
+Run [examples/quickstart.php](examples/quickstart.php) from a checkout after `composer install`. Browse the [operation index](docs/OPERATIONS.md#operation-index) for all 66 calls and their signatures.
+
+## Upgrading from 0.5.0
+
+The generated classes and method signatures have changed. The [previous guide](https://github.com/sdk-generator/deepl-sdk/blob/v0.5.0/README.md) covers the earlier release.
+
+- Import resources from `DeepLSDK\Api` and check the [DTO imports](docs/OPERATIONS.md#dto-imports). Named DTOs follow the schema hierarchy. Inline DTOs follow their route.
+- Replace `Configuration` with `SDKRuntime\Connector`. Pass `connector:` to keep accounts separate, or call `\DeepLSDK\DeepLSDK::connect($connector)` once to set a default for this SDK.
+- PHP checks native types on assignment. The runtime checks request constraints before sending. Extra JSON fields on a response DTO can appear in its next payload. Review them before reusing a response as input.
+- Use the enum declared on the property. See the [example](docs/OPERATIONS.md#enum-example).
+
+## Handling errors
+
+Keep `http_errors: true` on the connector. Catch `SDKRuntime\ApiException` for HTTP errors and failed response decoding. Read the status with `$error->response->getStatusCode()`. When available, `$error->error` contains the decoded error. A request that fails model validation raises `SDKRuntime\Models\ValidationException` before any HTTP call.
 
 ## What it covers
 
-66 operations. The biggest areas:
+66 operations. The table lists the largest areas.
 
 | Area | Operations |
 | --- | --- |
@@ -77,29 +78,10 @@ The same example is in [examples/quickstart.php](examples/quickstart.php). Every
 
 …and 3 more areas; the full list is in [docs/OPERATIONS.md](docs/OPERATIONS.md).
 
-## Handling errors
-
-```php
-use SDKGenerator\Runtime\ApiException;
-
-try {
-    // ... any call from the quick start
-} catch (ApiException $e) {
-    echo $e->response->status, "\n";   // the HTTP status
-    echo $e->response->body, "\n";     // the raw body, always kept
-    var_dump($e->error);                // the decoded error model, when the API documents one
-}
-```
-
-## Configuration
-
-`Configuration` is the only place to set anything: `baseUrl`, `securityCredentials`, `headers`, `timeout`, `connectTimeout`, `retryPolicy`, `redirectPolicy`, `middleware`, `httpClient` (any PSR-18 client), `serverVariables`. Use `Client::connect($configuration)` instead of the static facades when you need several independent connections.
-
 ## Good to know
 
 - DeepL publishes official libraries; this one is generated from the contract and is unofficial.
-- The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
-- The SDK has been checked against its contract (generation, static analysis, serialization of requests); it has not been run against the live service unless the section above says so. Use test credentials first.
+- The quick start was checked with a simulated HTTP response. Run it against a test account or development endpoint before using real data.
 
 ## Documentation
 

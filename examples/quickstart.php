@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use DeepLSDK\Configuration;
-use DeepLSDK\DeepLAPIDocumentationSDK;
-use DeepLSDK\DTOs\V2\Translate\Post as TranslateRequest;
-use DeepLSDK\V2\Translate;
-use SDKGenerator\Runtime\Security\SecurityCredentials;
+use \DeepLSDK\Api\V2\UsageApi;
+use \SDKClient\Authentication\{ApiKey, Security};
+use \SDKRuntime\Connector;
 
-$configuration = new Configuration(); // Free plan: $configuration->baseUrl = 'https://api-free.deepl.com';
-$configuration->securityCredentials = new SecurityCredentials(['auth_header' => 'DeepL-Auth-Key ' . (getenv('DEEPL_AUTH_KEY') ?: '')]);
-DeepLAPIDocumentationSDK::configure($configuration);
+$key = getenv('DEEPL_AUTH_KEY') ?: throw new RuntimeException('Set DEEPL_AUTH_KEY.');
+$connector = new Connector(
+    UsageApi::SERVERS[0]['url'],
+    http_errors: true,
+    security: new Security(['auth_header' => ApiKey::header('Authorization', 'DeepL-Auth-Key ' . $key)]),
+);
 
-$translation = Translate::post(new TranslateRequest((object) ['text' => ['Hello, world'], 'target_lang' => 'ES']));
-
-echo json_encode($translation), "\n";
+$usage = UsageApi::get(connector: $connector);
+echo $usage->character_count, " characters used\n";
