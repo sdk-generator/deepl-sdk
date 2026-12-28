@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace DeepLSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\DeepLSDK\DTOs\KeyAndDayUsageItem> */
-final class KeyAndDayUsageItemArray extends \TypedArray\TypedArray
+use \DeepLSDK\DTOs\KeyAndDayUsageItem;
+use \TypedArray\TypedCollection;
+
+final class KeyAndDayUsageItemArray extends TypedCollection
 {
-    protected string $expected_type = \DeepLSDK\DTOs\KeyAndDayUsageItem::class;
+    protected KeyAndDayUsageItem $type;
 }

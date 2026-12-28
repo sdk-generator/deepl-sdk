@@ -1,21 +1,11 @@
 <?php
-
 declare(strict_types=1);
 
 namespace DeepLSDK\DTOs\V3\StyleRules\ByStyleId;
 
-final class Patch extends \SDKGenerator\Runtime\DTO
-{
-    /**
-     * Name associated with the style rule list.
-     */
-    public string $name;
+use \SDKRuntime\Models\DTO;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+final class Patch extends DTO
+{
+    public string $name;
 }

@@ -1,15 +1,16 @@
 <?php
-
 declare(strict_types=1);
 
 namespace DeepLSDK\DTOs\V3\TranslationMemories\Import;
 
-final class Post extends \SDKGenerator\Runtime\DTO
-{
-    public const array REQUIRED_FIELDS = [
-        'source_file',
-    ];
+use \DeepLSDK\DTOs\V3\TranslationMemories\Import\Post\{Parameters, SourceFile};
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
 
-    public \DeepLSDK\DTOs\V3\TranslationMemories\Import\Post\ImportParametersDTO $parameters;
-    public \DeepLSDK\DTOs\V3\TranslationMemories\Import\Post\SourceFileDTO $source_file;
+final class Post extends DTO
+{
+    public Parameters $parameters;
+
+    #[Required]
+    public SourceFile $source_file;
 }

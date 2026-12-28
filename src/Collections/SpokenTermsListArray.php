@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace DeepLSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\DeepLSDK\DTOs\SpokenTermsList> */
-final class SpokenTermsListArray extends \TypedArray\TypedArray
+use \DeepLSDK\DTOs\SpokenTermsList;
+use \TypedArray\TypedCollection;
+
+final class SpokenTermsListArray extends TypedCollection
 {
-    protected string $expected_type = \DeepLSDK\DTOs\SpokenTermsList::class;
+    protected SpokenTermsList $type;
 }

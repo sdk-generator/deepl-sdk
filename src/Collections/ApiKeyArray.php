@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace DeepLSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\DeepLSDK\DTOs\ApiKey> */
-final class ApiKeyArray extends \TypedArray\TypedArray
+use \DeepLSDK\DTOs\ApiKey;
+use \TypedArray\TypedCollection;
+
+final class ApiKeyArray extends TypedCollection
 {
-    protected string $expected_type = \DeepLSDK\DTOs\ApiKey::class;
+    protected ApiKey $type;
 }

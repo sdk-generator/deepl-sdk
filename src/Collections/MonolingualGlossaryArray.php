@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace DeepLSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\DeepLSDK\DTOs\MonolingualGlossary> */
-final class MonolingualGlossaryArray extends \TypedArray\TypedArray
+use \DeepLSDK\DTOs\MonolingualGlossary;
+use \TypedArray\TypedCollection;
+
+final class MonolingualGlossaryArray extends TypedCollection
 {
-    protected string $expected_type = \DeepLSDK\DTOs\MonolingualGlossary::class;
+    protected MonolingualGlossary $type;
 }

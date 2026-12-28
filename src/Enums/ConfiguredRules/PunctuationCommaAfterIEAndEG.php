@@ -1,0 +1,10 @@
+<?php
+declare(strict_types=1);
+
+namespace DeepLSDK\Enums\ConfiguredRules;
+
+enum PunctuationCommaAfterIEAndEG: string
+{
+    case DoNotUse = 'do_not_use';
+    case UseModel = 'use';
+}

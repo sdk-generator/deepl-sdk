@@ -1,45 +1,24 @@
 <?php
-
 declare(strict_types=1);
 
 namespace DeepLSDK\DTOs\V3\StyleRules;
 
-final class Post extends \SDKGenerator\Runtime\DTO
+use \DeepLSDK\Collections\V3\StyleRules\Post\CustomInstructions;
+use \DeepLSDK\DTOs\ConfiguredRules;
+use \DeepLSDK\Enums\StyleRuleLanguage;
+use \SDKRuntime\Attributes\{Length, Required};
+use \SDKRuntime\Models\DTO;
+
+final class Post extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'language',
-        'name',
-    ];
+    public ConfiguredRules $configured_rules;
 
-    protected const array VALIDATION = [
-        'custom_instructions' => [
-            'maxItems' => 200,
-        ],
-    ];
+    #[Length(max: 200)]
+    public CustomInstructions $custom_instructions;
 
-    public \DeepLSDK\DTOs\ConfiguredRules $configured_rules;
-    /**
-     * Array of custom instruction objects
-     */
-    public \DeepLSDK\Collections\V3\StyleRules\Post\CustomInstructionsArray $custom_instructions {
-        set {
-            $this->assigning('custom_instructions', $value);
-            $this->custom_instructions = $value;
-        }
-    }
-    public \DeepLSDK\Enums\RuleLanguageEnum $language;
-    /**
-     * Name associated with the style rule list.
-     */
+    #[Required]
+    public StyleRuleLanguage $language;
+
+    #[Required]
     public string $name;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'configured_rules' => $value instanceof \stdClass ? $this->configured_rules = new \DeepLSDK\DTOs\ConfiguredRules($value) : parent::assignMember($name, $value),
-            'language' => is_string($value) ? $this->language = \DeepLSDK\Enums\RuleLanguageEnum::from($value) : parent::assignMember($name, $value),
-            'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

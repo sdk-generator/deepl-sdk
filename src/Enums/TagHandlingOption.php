@@ -1,0 +1,10 @@
+<?php
+declare(strict_types=1);
+
+namespace DeepLSDK\Enums;
+
+enum TagHandlingOption: string
+{
+    case Html = 'html';
+    case Xml = 'xml';
+}

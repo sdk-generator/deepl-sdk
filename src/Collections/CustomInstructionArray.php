@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace DeepLSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\DeepLSDK\DTOs\CustomInstruction> */
-final class CustomInstructionArray extends \TypedArray\TypedArray
+use \DeepLSDK\DTOs\CustomInstruction;
+use \TypedArray\TypedCollection;
+
+final class CustomInstructionArray extends TypedCollection
 {
-    protected string $expected_type = \DeepLSDK\DTOs\CustomInstruction::class;
+    protected CustomInstruction $type;
 }
